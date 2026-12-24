@@ -1181,7 +1181,7 @@ config.libs = [
         Object(NonMatching, "game/act_chief_soldier.cpp"),
         Object(Matching, "game/act_stalfos.cpp"),
         Object(NonMatching, "game/act_wizzrobe.cpp"),
-        Object(NonMatching, "game/act_searchlight.cpp"),
+        Object(Matching, "game/act_searchlight.cpp"),
         Object(NonMatching, "game/act_unknown_swbm_8017A44C.cpp"),
         Object(NonMatching, "game/act_cheep_cheep.cpp"),
         Object(NonMatching, "game/act_phantom_ganon_8017C01C.cpp"),
