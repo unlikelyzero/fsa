@@ -1202,7 +1202,7 @@ config.libs = [
         Object(NonMatching, "game/act_enemy_spawn_area.cpp"),
         Object(NonMatching, "game/actor_base_801A3C50.cpp"),
         Object(NonMatching, "game/act_zora_fish_herder.cpp"),
-        Object(NonMatching, "game/act_keese_swarm_801A8194.cpp"),
+        Object(Matching, "game/act_keese_swarm_801A8194.cpp"),
         Object(NonMatching, "game/act_manhandla_801A908C.cpp"),
         Object(NonMatching, "game/act_gohma.cpp"),
         Object(NonMatching, "game/act_dodongo.cpp"),
