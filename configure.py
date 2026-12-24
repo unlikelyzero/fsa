@@ -1347,7 +1347,7 @@ config.libs = [
         Object(NonMatching, "game/bg_rewrite_8029D898.cpp"),
         Object(Matching, "game/act_heart_container.cpp"),
         Object(NonMatching, "game/act_goal_802A4654.cpp"),
-        Object(NonMatching, "game/act_switch.cpp"),
+        Object(Matching, "game/act_switch.cpp"),
         Object(NonMatching, "game/act_explosion.cpp"),
         Object(NonMatching, "game/act_force_gem_rain.cpp"),
         Object(NonMatching, "game/act_four_switch_monitor.cpp"),
