@@ -1517,7 +1517,7 @@ config.libs = [
         Object(NonMatching, "game/act_navi_maiden_crystal.cpp"),
         Object(NonMatching, "game/act_crystal_demo_2.cpp"),
         Object(NonMatching, "game/act_four_person_pull_switch.cpp"),
-        Object(NonMatching, "game/act_leaf_effect_npc_generator.cpp"),
+        Object(Matching, "game/act_leaf_effect_npc_generator.cpp"),
         Object(NonMatching, "game/act_leaf_effect_npc.cpp"),
         Object(NonMatching, "game/act_link_ending_2.cpp"),
         Object(NonMatching, "game/act_four_girls_control_8036FB60.cpp"),
