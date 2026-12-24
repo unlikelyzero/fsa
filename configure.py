@@ -1417,7 +1417,7 @@ config.libs = [
         Object(Matching, "game/act_wave_se.cpp"),
         Object(Matching, "game/act_play_specified_se.cpp"),
         Object(Matching, "game/act_panel_rewrite_npc_2.cpp"),
-        Object(NonMatching, "game/act_magic_circle_generator.cpp"),
+        Object(Matching, "game/act_magic_circle_generator.cpp"),
         Object(Matching, "game/act_local_switch.cpp"),
         Object(Matching, "game/act_global_switch.cpp"),
         Object(NonMatching, "game/act_unknown_endm_802E9428.cpp"),
