@@ -24,12 +24,6 @@
 #include <string.h>
 #include <math.h>
 
-// Auto-inlining is off for the whole file (docs/INLINING.md, pragma rule 2): the
-// original inlines no same-unit plain function. Checked: built with inlining off,
-// every written function's calls to this unit's functions equal the original's
-// `bl`s. The callers that need it: fn_8043E7CC calls fn_80440928 out of line.
-#pragma auto_inline off
-
 // The panel offsets and the box test the panel checks inline (fn_8043D514 / fn_8043D57C /
 // fn_8043DF24 as written out in fn_8043E398).
 static inline f32 topOffset(HudMgr_804B1920* m) {
@@ -448,7 +442,6 @@ void HudMgr_804B1920::fn_8043EDE8(s32 arg) {
     field_0xe4 = 30;
 }
 
-// FIXME(shotgun): 99.99 %, reloc-name; behaviour drift.
 void HudMgr_804B1920::fn_8043E80C(u32 digit, u8 alpha, u32 top, u32 bottom, f32 x, f32 y, f32 scale) {
     f32 px;
     f32 py;
@@ -873,9 +866,6 @@ void HudMgr_804B1920::fn_8043D39C() {
     }
 }
 
-// FIXME: 99.98 %, reloc-name; behaviour clean.
-// The 1.0 / 16.0 / 100.0 / 13.0 literals sit early in our .sdata2 pool because fn_8043A638..fn_8043CB24
-// (the earlier first uses) are unwritten.
 void HudMgr_804B1920::fn_8043D034() {
     if (lbl_8053AED0->field_0x10a) {
         Vec originScreen;
@@ -989,11 +979,12 @@ void HudMgr_804B1920::fn_8043CDA0() {
     }
 }
 
-// FIXME(shotgun): 99.91 %, reloc-name; behaviour clean.
+f32 pool_80543CB8(f32 pos, f32 size);
+
 bool HudMgr_804B1920::fn_8043CB24(s32 value, u8 arg2, u8 arg3, u8 digits, bool flag, f32 x, f32 y, f32 scale) {
     if (field_0x252 < 10) {
-        field_0x118[field_0x252] = x - 0.5f * (19.0f * (digits % 2) * scale) - 16.0f * (digits >> 1) * scale;
-        field_0x140[field_0x252] = y - 0.5f * (19.0f * scale);
+        field_0x118[field_0x252] = pool_80543CB8(x, 19.0f * (digits % 2) * scale) - 16.0f * (digits >> 1) * scale;
+        field_0x140[field_0x252] = pool_80543CB8(y, 19.0f * scale);
         field_0x168[field_0x252] = scale;
         field_0x244[field_0x252] = arg2;
         field_0x226[field_0x252] = digits;
@@ -1041,7 +1032,6 @@ bool HudMgr_804B1920::fn_8043CB24(s32 value, u8 arg2, u8 arg3, u8 digits, bool f
     return false;
 }
 
-// FIXME: 99.89 %, reloc-name; behaviour drift.
 void HudMgr_804B1920::fn_8043BB84() {
     static JUtility::TColor lbl_8052C5D8[6] = {
         JUtility::TColor(0xFF, 0xD2, 0x00, 0xFF),
@@ -1163,6 +1153,12 @@ void HudMgr_804B1920::fn_8043BB84() {
         }
         field_0x252 = 0;
     }
+}
+
+// R2 pool helper (inlined at 2 call sites; one-statement body): a plain function whose own copy the
+// linker dropped. The original's .sdata2 has its 0.5f ahead of fn_8043BB84's literals (tools/pool.py).
+f32 pool_80543CB8(f32 pos, f32 size) {
+    return pos - 0.5f * size;
 }
 
 void HudMgr_804B1920::fn_8043ACE4() {
