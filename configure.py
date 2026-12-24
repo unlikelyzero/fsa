@@ -1490,7 +1490,7 @@ config.libs = [
         Object(NonMatching, "game/act_carrot.cpp"),
         Object(Matching, "game/act_zelda_scroll_lock.cpp"),
         Object(Matching, "game/act_special_bg_draw_object.cpp"),
-        Object(NonMatching, "game/act_bee_formation_803489A4.cpp"),
+        Object(Matching, "game/act_bee_formation_803489A4.cpp"),
         Object(NonMatching, "game/act_bee_manager.cpp"),
         Object(Matching, "game/act_unknown_htmk_8034A6B0.cpp"),
         Object(NonMatching, "game/act_cucco_herding_npc_8034AA40.cpp"),
