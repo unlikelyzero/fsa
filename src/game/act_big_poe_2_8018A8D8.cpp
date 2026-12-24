@@ -1588,7 +1588,7 @@ void BigPoe2_804A1E50::draw() {
         }
         params.field_0x1f = 0;
         void* res = getBossArchiveResource_804032E8('BIGP', "boss_p_rantan.bti");
-        setRotScaleMtx(mtx, JGeometry::TVec3f(0.0f, field_0x28c, 0.0f), 1.0f);
+        setRotScaleMtx(mtx, 1.0f, JGeometry::TVec3f(0.0f, field_0x28c, 0.0f));
         params.field_0x1d = 2;
         params.field_0x1c = 1;
         params.mMtx = mtx;
@@ -1631,7 +1631,7 @@ void BigPoe2_804A1E50::draw() {
         }
         drawShadow(mLayer_0x4, &pos, JUtility::TColor(0, 0, 0, (u8)(s32)(0.5f * field_0x280)), 120.0f);
 
-        setRotScaleMtx(mtx, JGeometry::TVec3f(0.0f, 0.0f, 0.0f), field_0x294);
+        setRotScaleMtx(mtx, field_0x294, JGeometry::TVec3f(0.0f, 0.0f, 0.0f));
         params.mMtx = mtx;
         res = getBossArchiveResource_804032E8('BIGP', lbl_804A1D24[field_0x270 + field_0x264]);
         drawSpriteRes_801EFD34(res, &params, -1, 0.0f, -8.0f, 0.0f);

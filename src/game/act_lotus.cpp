@@ -172,10 +172,10 @@ void Lotus_804AC330::draw() {
     PSMTXIdentity(mtx);
     if (field_0x244 == 0) {
         JGeometry::TVec3f rot(0.0f, 2.0f * (3.14f * (1.0f - field_0x240)), 0.0f);
-        setRotScaleMtx(mtx, rot, 1.4f * field_0x240);
+        setRotScaleMtx(mtx, 1.4f * field_0x240, rot);
     } else {
         JGeometry::TVec3f rot(0.0f, 2.0f * (3.14f * (1.0f - field_0x240)), 0.0f);
-        setRotScaleMtx(mtx, rot, field_0x240);
+        setRotScaleMtx(mtx, field_0x240, rot);
     }
     params.mMtx = mtx;
     params.field_0x20 = 0;

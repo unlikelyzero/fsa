@@ -474,7 +474,6 @@ bool Boulder_8049C4C0::isBlocked_0x4C(s32 layer, const JGeometry::TVec3f* pos) {
     return fn_802265DC(pos, layer, false);
 }
 
-// FIXME(shotgun): 99.51 %, regalloc-only; behaviour clean.
 void Boulder_8049C4C0::draw() {
     SpriteParams_801F5AE0 params;
     Mtx mtx;
@@ -572,7 +571,7 @@ void Boulder_8049C4C0::draw() {
         mtx[0][3] = 0.0f;
         mtx[1][3] = 0.0f;
         mtx[2][3] = 0.0f;
-        setRotScaleMtx(mtx, JGeometry::TVec3f(0.0f, (f32)field_0x244 / -10430.228f, 0.0f), 1.0f);
+        setRotScaleMtx(mtx, 1.0f, JGeometry::TVec3f(0.0f, (f32)field_0x244 / -10430.228f, 0.0f));
         params.mMtx = mtx;
         void* res = getBossArchiveResource_804032E8('TIMG', lbl_8049C458[field_0x240]);
         drawSpriteRes_801EFD34(res, &params, -1, 0.0f, 0.0f, 0.0f);

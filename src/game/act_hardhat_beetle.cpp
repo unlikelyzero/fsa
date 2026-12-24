@@ -190,10 +190,6 @@ void HardhatBeetle_804A06C0::update() {
     }
 }
 
-// FIXME: 99.01 %, regalloc-only; behaviour clean.
-// regalloc-only: the original keeps mScale in f29 and cos x
-// in f31, ours the other way round, and sin x / sin z get f28 / f26 there,
-// f26 / f28 here.
 void HardhatBeetle_804A06C0::draw() {
     if (mState == 2) {
         SpriteParams_801F5AE0 params;
@@ -205,7 +201,7 @@ void HardhatBeetle_804A06C0::draw() {
         // and after the rotation (0x80167B44).
         params.mMtx = mtx;
         JGeometry::TVec3f rot(0.0f, mAngle, 0.0f);
-        setRotScaleMtx(mtx, rot, mScale);
+        setRotScaleMtx(mtx, mScale, rot);
         params.mMtx = mtx;
         s32 frame = mFrame + 0x92;
         if (mLayer_0x4 < 8) {

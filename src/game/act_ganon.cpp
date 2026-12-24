@@ -474,7 +474,6 @@ Ganon_804A25F0::~Ganon_804A25F0() {
 
 // Steps the body animation (field_0x25c / field_0x234[0]) and the second layer (field_0x260 /
 // field_0x234[1]) through the frame tables.
-// FIXME(shotgun): 99.73 %, same-text; behaviour clean.
 void Ganon_804A25F0::fn_801964AC() {
     if (field_0x28c != field_0x290) {
         field_0x290 = field_0x28c;
@@ -1829,7 +1828,7 @@ void Ganon_804A25F0::draw() {
             mtx[1][3] = 0.0f;
             mtx[2][3] = 0.0f;
             JGeometry::TVec3f rot(0.0f, (f32)field_0x2b4 / -10430.228f, 0.0f);
-            setRotScaleMtx(mtx, rot, 1.4f);
+            setRotScaleMtx(mtx, 1.4f, rot);
             void* res = getBossArchiveResource_804032E8('GANO', "boss_butag_yari_mawashi_01.bti");
             params.mMtx = mtx;
             params.field_0x10.a = (u8)field_0x2b0;
@@ -1854,7 +1853,7 @@ void Ganon_804A25F0::draw() {
             mtx[1][3] = 0.0f;
             mtx[2][3] = 0.0f;
             JGeometry::TVec3f rot(0.0f, (f32)field_0x2b4 / -10430.228f, 0.0f);
-            setRotScaleMtx(mtx, rot, 1.4f);
+            setRotScaleMtx(mtx, 1.4f, rot);
             res2 = static_cast<ResTIMG*>(getBossArchiveResource_804032E8('GANO', "boss_butag_yari_mawashi_01.bti"));
         } else {
             setScaleMtx(mtx, field_0x2d0.x, field_0x2d0.y, field_0x2d0.y);

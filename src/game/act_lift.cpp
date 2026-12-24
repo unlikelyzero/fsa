@@ -20,14 +20,17 @@ static inline void setRotScaleMtxS16(Mtx m, s16 x, s16 y, s16 z, f32 scale) {
     f32 cx = JMath::sincosTable_.cosShort(x);
     f32 cy = JMath::sincosTable_.cosShort(y);
     f32 cz = JMath::sincosTable_.cosShort(z);
+    f32 cxcz = cx * cz;
+    f32 sxsy = sx * sy;
+    f32 cxsz = cx * sz;
     m[0][0] = scale * (cy * cz);
     m[1][0] = scale * (cy * sz);
     m[2][0] = scale * -sy;
-    m[0][1] = scale * (sx * sy * cz - cx * sz);
-    m[1][1] = scale * (sx * sy * sz + cx * cz);
+    m[0][1] = scale * (sxsy * cz - cxsz);
+    m[1][1] = scale * (sxsy * sz + cxcz);
     m[2][1] = scale * (sx * cy);
-    m[0][2] = scale * (cx * cz * sy + sx * sz);
-    m[1][2] = scale * (cx * sz * sy - sx * cz);
+    m[0][2] = scale * (cxcz * sy + sx * sz);
+    m[1][2] = scale * (cxsz * sy - sx * cz);
     m[2][2] = scale * (cx * cy);
 }
 
@@ -201,7 +204,6 @@ void Lift_804A6F6C::update() {
 }
 
 // Float regalloc in setRotScaleMtxS16 (f8-f12) still differs.
-// FIXME: 99.23 %, regalloc-only; behaviour clean.
 void Lift_804A6F6C::draw() {
     SpriteParams_801F5AE0 params;
     Mtx mtx;

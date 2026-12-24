@@ -222,10 +222,6 @@ void Bumper_804A0260::update() {
     }
 }
 
-// FIXME: 96.68 %, scheduling+regalloc; behaviour clean.
-// scheduling+regalloc only: the original keeps sin x in f29,
-// sin z in f27 and the angle in f30, ours sin x in f27, sin z in f29 and the
-// angle in f31 (the same setRotScaleMtx arithmetic, same call order).
 void Bumper_804A0260::draw() {
     Mtx mtx;
     mtx[0][3] = 0.0f;
@@ -234,7 +230,7 @@ void Bumper_804A0260::draw() {
     SpriteParams_801F5AE0 params;
     f32 angle = (f32)field_0x25c / -10430.228f;
     JGeometry::TVec3f rot(0.0f, angle, 0.0f);
-    setRotScaleMtx(mtx, rot, 1.0f);
+    setRotScaleMtx(mtx, 1.0f, rot);
     params.mMtx = mtx;
     drawSprite_801F06F0("enemy_gc_sob.bin", field_0x258 + 0x70, &params, 0, 1.0f, 1.0f);
 }

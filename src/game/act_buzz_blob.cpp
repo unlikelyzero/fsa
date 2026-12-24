@@ -247,7 +247,7 @@ void BuzzBlob_8049F444::draw() {
         mtx2[1][3] = 0.0f;
         mtx2[2][3] = 0.0f;
         JGeometry::TVec3f rot(0.0f, field_0x254, 0.0f);
-        setRotScaleMtx(mtx2, rot, field_0x250);
+        setRotScaleMtx(mtx2, field_0x250, rot);
         params2.mMtx = mtx2;
         s32 frame = lbl_8049F408[field_0x244] + 0x10;
         if (mLayer_0x4 < 8) {

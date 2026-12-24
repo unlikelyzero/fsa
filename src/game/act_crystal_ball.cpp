@@ -882,7 +882,7 @@ void CrystalBall_804AB308::draw() {
     if (field_0x2a8 == 1) {
         PSMTXIdentity(mtx);
         JGeometry::TVec3f rot(0.0f, field_0x238, 0.0f);
-        setRotScaleMtx(mtx, rot, field_0x234);
+        setRotScaleMtx(mtx, field_0x234, rot);
         params.mMtx = mtx;
         params.field_0x1d = 0;
         params.field_0x1c = 0;

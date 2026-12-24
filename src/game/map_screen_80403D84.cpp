@@ -2731,10 +2731,6 @@ void MapScreen_804B1288::fn_80406F68(f32 x, f32 y) {
     gGameRoot2_8053AB10->field_0x20->drawSobSprite_802F86CC(&pos, res, celRight, &params, 1.0f, 1.0f);
 }
 
-// FIXME(shotgun): 96.50 %, scheduling+regalloc; behaviour clean.
-// setRotScaleMtx's six sin / cos results land in
-// other saved FPRs (target sx f28, sy f27, sz f26, cx f31, cy f30, scale f29) and its
-// products are scheduled differently (unproven inline, see game/RotMatrix.h).
 void MapScreen_804B1288::fn_804069E8() {
     SpriteParams_801F5AE0 params;
     s32 picked = -1;
@@ -2747,7 +2743,7 @@ void MapScreen_804B1288::fn_804069E8() {
     }
     Mtx mtx;
     JGeometry::TVec3f rot(0.0f, 0.0f, 0.0f);
-    setRotScaleMtx(mtx, rot, lbl_8050DB0C.field_0x8);
+    setRotScaleMtx(mtx, lbl_8050DB0C.field_0x8, rot);
     mtx[0][3] = 0.0f;
     mtx[1][3] = 0.0f;
     mtx[2][3] = 0.0f;

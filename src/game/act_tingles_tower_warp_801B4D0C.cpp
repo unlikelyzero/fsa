@@ -367,7 +367,6 @@ void TinglesTowerWarp_804A38D4::update() {
 }
 
 // 0x801B4EC8.
-// FIXME(shotgun): 96.97 %, scheduling+regalloc; behaviour clean.
 void TinglesTowerWarp_804A38D4::fn_801B4EC8() {
     SpriteParams_801F5AE0 params;
     Mtx mtx;
@@ -385,7 +384,7 @@ void TinglesTowerWarp_804A38D4::fn_801B4EC8() {
         params.field_0x0[2] = 4;
         break;
     }
-    setRotScaleMtx(mtx, JGeometry::TVec3f(0.0f, (f32)field_0x260 / -10430.228f, 0.0f), 1.0f);
+    setRotScaleMtx(mtx, 1.0f, JGeometry::TVec3f(0.0f, (f32)field_0x260 / -10430.228f, 0.0f));
     params.mMtx = mtx;
     drawSprite_801F06F0("enemy_both2_sob.bin", field_0x24c + 0xC0, &params, 7, 1.0f, 1.0f);
 }

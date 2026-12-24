@@ -183,9 +183,6 @@ void MojamojaUnidentifiedEnemy_804A0668::update() {
     }
 }
 
-// FIXME: 98.99 %, regalloc-only; behaviour clean.
-// Register allocation only: the scale (0x258) sits in f31 and
-// the first sin result in f26 where the original has f29 and f28.
 void MojamojaUnidentifiedEnemy_804A0668::draw() {
     if (field_0x230 == 3) {
         SpriteParams_801F5AE0 params;
@@ -194,7 +191,7 @@ void MojamojaUnidentifiedEnemy_804A0668::draw() {
         mtx[1][3] = 0.0f;
         mtx[2][3] = 0.0f;
         JGeometry::TVec3f rot(0.0f, field_0x25c, 0.0f);
-        setRotScaleMtx(mtx, rot, field_0x258);
+        setRotScaleMtx(mtx, field_0x258, rot);
         params.mMtx = mtx;
         s32 frame = field_0x250 + 0x9d;
         if (mLayer_0x4 < 8) {

@@ -308,15 +308,13 @@ void Fish_804AC658::update() {
     }
 }
 
-// FIXME(shotgun): 96.79 %, scheduling+regalloc; behaviour clean.
-// (the SpriteParams stores and the matrix are scheduled differently)
 void Fish_804AC658::draw() {
     SpriteParams_801F5AE0 params;
     Mtx mtx;
     mtx[0][3] = 0.0f;
     mtx[1][3] = 0.0f;
     mtx[2][3] = 0.0f;
-    setRotScaleMtx(mtx, JGeometry::TVec3f(0.0f, (f32)field_0x252 / -10430.228f, 0.0f), 1.0f);
+    setRotScaleMtx(mtx, 1.0f, JGeometry::TVec3f(0.0f, (f32)field_0x252 / -10430.228f, 0.0f));
     params.mMtx = mtx;
     params.field_0x21 = 1;
     params.field_0x1c = -1;

@@ -996,7 +996,7 @@ void OBJLift_804ACA00::draw() {
     } else if (field_0x258 == 5) {
         f32 angle = 2.0f * (3.14f * (1.0f - field_0x28c));
         JGeometry::TVec3f rot(0.0f, angle, 0.0f);
-        setRotScaleMtx(mtx, rot, field_0x28c);
+        setRotScaleMtx(mtx, field_0x28c, rot);
     } else {
         mtx[0][0] = field_0x28c;
         mtx[0][1] = 0.0f;

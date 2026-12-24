@@ -103,7 +103,7 @@ void GBAAppear_804B16E0::draw() {
             params.field_0x1c = 2;
             params.field_0x2d = 1;
             JGeometry::TVec3f rot(0.0f, 0.0f, 0.0f);
-            setRotScaleMtx(mtx, rot, lbl_8050DB0C.field_0x30[0]);
+            setRotScaleMtx(mtx, lbl_8050DB0C.field_0x30[0], rot);
             mtx[0][3] = 0.0f;
             mtx[1][3] = 0.0f;
             mtx[2][3] = 0.0f;

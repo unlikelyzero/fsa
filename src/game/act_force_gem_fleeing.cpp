@@ -517,7 +517,6 @@ void FleeingForceGem_804AB170::update() {
 }
 
 // 0x8031C0B0.
-// FIXME(shotgun): 99.39 %, regalloc-only; behaviour clean.
 void FleeingForceGem_804AB170::draw() {
     SpriteParams_801F5AE0 params;
     params.field_0x2d = 1;
@@ -530,7 +529,7 @@ void FleeingForceGem_804AB170::draw() {
         Mtx mtx;
         PSMTXIdentity(mtx);
         JGeometry::TVec3f rot(0.0f, field_0x23c, 0.0f);
-        setRotScaleMtx(mtx, rot, field_0x238);
+        setRotScaleMtx(mtx, field_0x238, rot);
         params.mMtx = mtx;
         s32 frame = field_0x254 + lbl_804AB130[field_0x268];
         if (mLayer_0x4 < 8) {

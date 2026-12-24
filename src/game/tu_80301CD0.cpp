@@ -1645,9 +1645,9 @@ void fn_80302F9C(const GbaSprite_80506F88* sprite, f32 scale, u8 flag, bool set)
         PSMTXScale(mtx, 1.0f, 1.0f, 1.0f);
         JGeometry::TVec3f rot(0.0f, scale, 0.0f);
         if (sprite->f.field_0x3_4 == 1) {
-            setRotScaleMtx(mtx, rot, 1.5f);
+            setRotScaleMtx(mtx, 1.5f, rot);
         } else {
-            setRotScaleMtx(mtx, rot, 0.75f);
+            setRotScaleMtx(mtx, 0.75f, rot);
         }
         params.field_0x0[0] = 7;
         params.field_0x0[1] = 7;

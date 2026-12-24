@@ -283,7 +283,7 @@ void Keese_804A02B8::draw() {
     }
     params.field_0x30 = mSpriteParams.field_0x30;
     JGeometry::TVec3f rot(0.0f, (f32)field_0x25c / -10430.228f, 0.0f);
-    setRotScaleMtx(mtx, rot, 1.0f);
+    setRotScaleMtx(mtx, 1.0f, rot);
     params.mMtx = mtx;
     s32 mode = 0;
     if (field_0x260 != 0) {
@@ -291,7 +291,7 @@ void Keese_804A02B8::draw() {
     }
     if (mLayer_0x4 == 8 && field_0x260 != 0) {
         JGeometry::TVec3f rot2(0.0f, (f32)field_0x25c / -10430.228f, 0.0f);
-        setRotScaleMtx(mtx, rot2, 2.0f);
+        setRotScaleMtx(mtx, 2.0f, rot2);
         params.mMtx = mtx;
         drawSprite_801F06F0("enemy_both2_sob.bin", field_0x258 + 0x155, &params, -1, 1.0f, 1.0f);
         showGbaSprite_803075AC(mSerial, mLayer_0x4, &mPos, 0x176, 0, 2, -1, false, 0, 0);

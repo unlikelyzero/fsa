@@ -369,7 +369,7 @@ void GiantBomb_804AC588::draw() {
         mtx[1][3] = 0.0f;
         mtx[2][3] = 0.0f;
         JGeometry::TVec3f rot(0.0f, 0.0f, 0.0f);
-        setRotScaleMtx(mtx, rot, 0.5f);
+        setRotScaleMtx(mtx, 0.5f, rot);
         params.mMtx = mtx;
         params.field_0x2c = 0;
         void* numberRes = getMain2DResource_804030C4('TIMG', lbl_804AC558[count]);

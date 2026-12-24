@@ -1097,7 +1097,6 @@ void BowSoldier_804A00C8::update() {
     }
 }
 
-// FIXME(shotgun): 99.09 %, scheduling+regalloc; behaviour clean.
 void BowSoldier_804A00C8::draw() {
     if (field_0x94 == 2) {
         return;
@@ -1114,7 +1113,7 @@ void BowSoldier_804A00C8::draw() {
         params.field_0x0[2] = 4;
     }
     if (mState == 0xD) {
-        setRotScaleMtx(mtx, JGeometry::TVec3f(0.0f, field_0x29c, 0.0f), field_0x2a0);
+        setRotScaleMtx(mtx, field_0x2a0, JGeometry::TVec3f(0.0f, field_0x29c, 0.0f));
         params.mMtx = mtx;
         if (mSpawnParam_0x90 == 2) {
             drawSprite_801F06F0("enemy_gc_sob.bin", field_0x274 + 0x114, &params, 0, 1.0f, 1.0f);

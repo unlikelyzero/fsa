@@ -1698,7 +1698,7 @@ void SwordSoldier_8049FCA0::draw() {
         }
         if (mState == 0xE) {
             JGeometry::TVec3f rot(0.0f, field_0x294, 0.0f);
-            setRotScaleMtx(mtx, rot, field_0x298);
+            setRotScaleMtx(mtx, field_0x298, rot);
             params.mMtx = mtx;
             if (mSpawnParam_0x90 == 2 || mSpawnParam_0x90 == 3 || mSpawnParam_0x90 == 1) {
                 drawSpriteScaled_801F02BC("enemy_both2_sob.bin", field_0x274 + 0x1F4, &params, 0, 0, false, 1.0f, 1.0f);

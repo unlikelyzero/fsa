@@ -80,20 +80,24 @@ void RoomTransferLift_8049CC40::update() {
 
 // Variant of game/RotMatrix.h's setRotScaleMtx with a scale per column (inlined twice in draw).
 static inline void setRotScaleMtx(Mtx m, const JGeometry::TVec3f& rot, f32 scaleX, f32 scaleY, f32 scaleZ) {
-    f32 sx = sin(rot.x);
-    f32 sy = sin(rot.y);
-    f32 sz = sin(rot.z);
-    f32 cx = cos(rot.x);
-    f32 cy = cos(rot.y);
-    f32 cz = cos(rot.z);
+    f32 cz, cy, cx, sz, sy, sx;
+    sx = sin(rot.x);
+    sy = sin(rot.y);
+    sz = sin(rot.z);
+    cx = cos(rot.x);
+    cy = cos(rot.y);
+    cz = cos(rot.z);
+    f32 cxcz = cx * cz;
+    f32 sxsy = sx * sy;
+    f32 cxsz = cx * sz;
     m[0][0] = scaleX * (cy * cz);
     m[1][0] = scaleX * (cy * sz);
     m[2][0] = scaleX * -sy;
-    m[0][1] = scaleY * (sx * sy * cz - cx * sz);
-    m[1][1] = scaleY * (sx * sy * sz + cx * cz);
+    m[0][1] = scaleY * (sxsy * cz - cxsz);
+    m[1][1] = scaleY * (sxsy * sz + cxcz);
     m[2][1] = scaleY * (sx * cy);
-    m[0][2] = scaleZ * (cx * cz * sy + sx * sz);
-    m[1][2] = scaleZ * (cx * sz * sy - sx * cz);
+    m[0][2] = scaleZ * (cxcz * sy + sx * sz);
+    m[1][2] = scaleZ * (cxsz * sy - sx * cz);
     m[2][2] = scaleZ * (cx * cy);
 }
 

@@ -567,8 +567,6 @@ void ForceGem_804AB6D8::update() {
 }
 
 // 0x8032BFB0.
-// FIXME(shotgun): 99.56 %, regalloc-only; behaviour clean.
-// literal table offsets, register order.
 void ForceGem_804AB6D8::draw() {
     s32 state = field_0x230;
     if (state == 7) {
@@ -606,7 +604,7 @@ void ForceGem_804AB6D8::draw() {
     Mtx mtx;
     PSMTXIdentity(mtx);
     JGeometry::TVec3f rot(0.0f, field_0x23c, 0.0f);
-    setRotScaleMtx(mtx, rot, scale);
+    setRotScaleMtx(mtx, scale, rot);
     params.mMtx = mtx;
     params.field_0x2d = 1;
     params.field_0x20 = 0;

@@ -704,7 +704,7 @@ void ShootingGallery_804A2B18::fn_8019E480() {
     mtx[1][3] = 0.0f;
     mtx[2][3] = 0.0f;
     JGeometry::TVec3f rot(0.0f, field_0x294 / -10430.228f, 0.0f);
-    setRotScaleMtx(mtx, rot, field_0x290);
+    setRotScaleMtx(mtx, field_0x290, rot);
     params.mMtx = mtx;
 
     switch (field_0x268) {

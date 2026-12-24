@@ -1247,7 +1247,7 @@ void HelmarocKing_804A1630::draw() {
         }
         JGeometry::TVec3f rot(0.0f, 0.0f, 0.0f);
         f32 x = -16.0f;
-        setRotScaleMtx(mtx, rot, 1.0f);
+        setRotScaleMtx(mtx, 1.0f, rot);
         if (mSpawnParam_0x90 == 3) {
             x = 16.0f;
             setRotScaleMtx3(mtx, rot, -1.0f, 1.0f, 1.0f);
@@ -1328,7 +1328,7 @@ void HelmarocKing_804A1630::draw() {
         res = getBossArchiveResource_804032E8('GROC', lbl_804A1550[frame]);
         offset = lbl_804A15C0[frame];
     }
-    setRotScaleMtx(mtx, rot, 1.0f);
+    setRotScaleMtx(mtx, 1.0f, rot);
     if (mDir_0x98 == 0) {
         setRotScaleMtx3(mtx, rot, -1.0f, 1.0f, 1.0f);
     }
@@ -1348,7 +1348,7 @@ void HelmarocKing_804A1630::draw() {
     params.field_0x10.g = 0xFF;
     params.field_0x10.b = 0xFF;
     params.field_0x10.a = 0xFF;
-    setRotScaleMtx(mtx, rot, 1.0f);
+    setRotScaleMtx(mtx, 1.0f, rot);
     anim = field_0x26c;
     frame = anim;
     if (lbl_80539F98 <= 0) {

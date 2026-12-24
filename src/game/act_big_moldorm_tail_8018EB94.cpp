@@ -195,7 +195,6 @@ void BigMoldormTail_804A1FA0::update() {
     }
 }
 
-// FIXME(shotgun): 98.14 %, regalloc-only; behaviour clean.
 void BigMoldormTail_804A1FA0::draw() {
     SpriteParams_801F5AE0 params;
     Mtx mtx;
@@ -205,14 +204,14 @@ void BigMoldormTail_804A1FA0::draw() {
     }
     params.field_0x1d = 1;
     PSMTXIdentity(mtx);
-    setRotScaleMtx(mtx, JGeometry::TVec3f(0.0f, field_0x270, 0.0f), 0.5f);
+    setRotScaleMtx(mtx, 0.5f, JGeometry::TVec3f(0.0f, field_0x270, 0.0f));
     params.mMtx = mtx;
     mPos = field_0x288[2];
     mPos.z = z0;
     drawSprite_801F06F0("enemy_gc_sob.bin", 0x29, &params, -1, 1.0f, 1.0f);
 
     PSMTXIdentity(mtx);
-    setRotScaleMtx(mtx, JGeometry::TVec3f(0.0f, field_0x270, 0.0f), 0.5f);
+    setRotScaleMtx(mtx, 0.5f, JGeometry::TVec3f(0.0f, field_0x270, 0.0f));
     params.mMtx = mtx;
     mPos = field_0x288[1];
     mPos.z = z0;
@@ -220,7 +219,7 @@ void BigMoldormTail_804A1FA0::draw() {
     drawSprite_801F06F0("enemy_gc_sob.bin", 0x27, &params, -1, 1.0f, 1.0f);
 
     PSMTXIdentity(mtx);
-    setRotScaleMtx(mtx, JGeometry::TVec3f(0.0f, field_0x270, 0.0f), 0.5f);
+    setRotScaleMtx(mtx, 0.5f, JGeometry::TVec3f(0.0f, field_0x270, 0.0f));
     params.mMtx = mtx;
     mPos = field_0x288[0];
     mPos.z = z0;
@@ -229,14 +228,14 @@ void BigMoldormTail_804A1FA0::draw() {
 
     params.field_0x1d = 4;
     PSMTXIdentity(mtx);
-    setRotScaleMtx(mtx, JGeometry::TVec3f(0.0f, field_0x274, 0.0f), 0.5f);
+    setRotScaleMtx(mtx, 0.5f, JGeometry::TVec3f(0.0f, field_0x274, 0.0f));
     params.mMtx = mtx;
     mPos = field_0x288[3];
     mPos.z = z0;
     drawSprite_801F06F0("enemy_gc_sob.bin", 0x2A, &params, -1, 1.0f, 1.0f);
 
     PSMTXIdentity(mtx);
-    setRotScaleMtx(mtx, JGeometry::TVec3f(0.0f, -field_0x274, 0.0f), 0.5f);
+    setRotScaleMtx(mtx, 0.5f, JGeometry::TVec3f(0.0f, -field_0x274, 0.0f));
     params.mMtx = mtx;
     mPos = field_0x288[4];
     mPos.z = z0;

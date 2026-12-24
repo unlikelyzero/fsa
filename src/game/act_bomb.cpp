@@ -933,7 +933,7 @@ void Bomb_8049F784::draw() {
     }
 
     JGeometry::TVec3f rot(0.0f, field_0x278, 0.0f);
-    setRotScaleMtx(mtx, rot, scale);
+    setRotScaleMtx(mtx, scale, rot);
     params.mMtx = mtx;
     params.field_0x1d = 1;
     params.field_0x1c = 1;
