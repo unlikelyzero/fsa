@@ -1508,7 +1508,7 @@ config.libs = [
         Object(NonMatching, "game/act_npc_ride_switch.cpp"),
         Object(NonMatching, "game/act_log_monitor_npc.cpp"),
         Object(NonMatching, "game/act_seesaw_lift.cpp"),
-        Object(NonMatching, "game/act_enemy_for_ending_control.cpp"),
+        Object(Matching, "game/act_enemy_for_ending_control.cpp"),
         Object(Matching, "game/act_maiden_ending.cpp"),
         Object(Matching, "game/act_princess_zelda_ending.cpp"),
         Object(Matching, "game/act_link_ending.cpp"),
