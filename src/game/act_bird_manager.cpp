@@ -49,8 +49,8 @@ static inline bool stepArc(BirdManager_804A5C88::Path* path, bool atTarget) {
             done = true;
         }
     }
-    f32 sinVal = JMath::sincosTable_.sinShort(path->mAngle) * 125.0f;
     f32 cosVal = JMath::sincosTable_.cosShort(path->mAngle) * 125.0f;
+    f32 sinVal = JMath::sincosTable_.sinShort(path->mAngle) * 125.0f;
     if (atTarget) {
         path->mPos.x = path->mTarget.x;
         path->mPos.y = path->mTarget.y;

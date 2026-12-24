@@ -77,7 +77,7 @@ static inline s32 findNearestBomb(Bee_804AC600* self) {
     s32 found = -1;
     s32 count = getActorManager_801F856C()->mActorEnd;
     for (s32 i = 0; i < count; i++) {
-        ActorBase_804A5770* actor = getActorManager_801F856C()->mActors[i];
+        ActorBase_804A5770* actor = getActorManager_801F856C()->getActor(i);
         if (actor != NULL && actor->mActorId == ACTOR_HBMB && actor->mAlive == 1 && actor->mSpawnParam_0x90 != 1 &&
             actor->mSpawnParam_0x90 != 2 && actor->mSpawnParam_0x90 != 4) {
             f32 d = PSVECDistance(&self->mPos, &actor->mPos);

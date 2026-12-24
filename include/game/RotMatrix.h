@@ -43,8 +43,8 @@ inline void setRotScaleMtx(Mtx m, f32 scale, const JGeometry::TVec3f& rot) {
 // is the caller's.
 inline void setScaleMtx(Mtx m, const JGeometry::TVec3f& scale) {
     f32 x = scale.x;
-    f32 y = scale.y;
     f32 z = scale.z;
+    f32 y = scale.y;
     m[0][0] = x;
     m[0][1] = 0.0f;
     m[0][2] = 0.0f;
