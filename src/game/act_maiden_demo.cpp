@@ -87,7 +87,6 @@ void MaidenCutscene_8049D740::vfunc_0x10() {
     }
 }
 
-// FIXME: 97.94 %, scheduling+regalloc; behaviour drift.
 void MaidenCutscene_8049D740::update() {
     DemoActorBase_8049D140::update();
     JGeometry::TBox2f box = mBox;
@@ -108,7 +107,7 @@ void MaidenCutscene_8049D740::update() {
         if (player >= 0 && player < 4 && isPlayerBitSet(gGameRoot_8053AAF8, player)) {
             JGeometry::TVec3f pos = mPos;
             pos.y += -32.0f;
-            if (openMessage_8038AD24(player, 0x23E, mSerial, mLayer_0x4, pos, 0x20)) {
+            if (openMessage_8038AD24(player, 0x23E, getSerial(), getField_0x4(), pos, 0x20)) {
                 field_0x240 = player;
                 fn_80112654(1);
             }
