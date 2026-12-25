@@ -306,7 +306,12 @@ public:
     // from `from` to `to`; mode 1 eases in and out, any other mode goes up and back.
     bool pulseAlpha_8040245C(s16 frames, u8 from, u8 to, u8 mode);
 
+    // The pane's own position; defined in game/PaneCtrl.h (needs J2DPane).
+    inline f32 getPaneX() const;
+    inline f32 getPaneY() const;
+    f32 getX() const { return field_0x8; }
     f32 getY() const { return field_0xc; }
+    f32 getHeight() const { return field_0x1c; }
     // Inlined setters (MapScreen_804B1288::fn_804049DC / fn_80404648: one 0 shared by
     // every store up to the end of the route-pane loop).
     void setField_0x20(s16 value) { field_0x20 = value; }

@@ -21,6 +21,7 @@
 #include "JSystem/JUtility/JUTVideo.h"
 #include "game/Message.h"
 #include "game/Player.h"
+#include "game/PaneCtrl.h"
 #include <string.h>
 #include <math.h>
 
@@ -29,7 +30,7 @@
 static inline f32 topOffset(HudMgr_804B1920* m) {
     f32 result = 0.0f;
     if (m->field_0x10b != 0 && m->field_0x10c == 1) {
-        result = -66.0f * (-87.0f - (m->field_0x40[9]->mPane->getBounds()->i.y - 13.0f)) / 100.0f;
+        result = -66.0f * (-87.0f - (m->field_0x40[9]->getPaneY() - 13.0f)) / 100.0f;
     }
     return result;
 }
@@ -530,8 +531,6 @@ static inline f32 maxf(f32 a, f32 b) {
     return (a >= b) ? a : b;
 }
 
-// FIXME(shotgun): 99.76 %, regalloc-only + reloc-name; behaviour clean.
-// (the cx / cy and box bounds live in fewer float registers)
 void HudMgr_804B1920::fn_8043E398(JGeometry::TVec3f a, JGeometry::TVec3f b) {
     Vec screenA;
     Vec screenB;
@@ -554,7 +553,6 @@ void HudMgr_804B1920::fn_8043E398(JGeometry::TVec3f a, JGeometry::TVec3f b) {
     }
 }
 
-// FIXME(shotgun): 99.75 %, regalloc-only + reloc-name; behaviour clean.
 void HudMgr_804B1920::fn_8043DF8C(f32 x, f32 y) {
     Vec screenOrigin;
     Vec screenUnit;
@@ -834,12 +832,10 @@ f32 HudMgr_804B1920::fn_8043D57C() {
     return result;
 }
 
-// FIXME: 98.85 %, regalloc-only; behaviour clean.
-// Registers differ: the original keeps the bounds value in f1 (the 0.0 default is dead there).
 f32 HudMgr_804B1920::fn_8043D514() {
     f32 result = 0.0f;
     if (field_0x10b != 0 && field_0x10c == 1) {
-        result = -66.0f * (-87.0f - (field_0x40[9]->mPane->getBounds()->i.y - 13.0f)) / 100.0f;
+        result = -66.0f * (-87.0f - (field_0x40[9]->getPaneY() - 13.0f)) / 100.0f;
     }
     return result;
 }
