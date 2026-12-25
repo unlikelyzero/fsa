@@ -10,8 +10,6 @@
 #include "game/cls_804AE9B0.h"
 #include "game/act/act_vaati_time_up.h"
 
-// FIXME: 99.92 %, scheduling; behaviour clean.
-// The epilogue reloads r0 and r31 in the other order.
 void VaatiTimeUp_804ACCC0::init() {
     cls_801EBA14 rec;
 
@@ -45,7 +43,7 @@ void VaatiTimeUp_804ACCC0::init() {
     field_0x2f8 = 1;
 
     field_0x2d4 = getShadowColor_8018330C().toUInt32();
-    field_0x2d8 = (f32)(field_0x2d4 >> 24);
+    field_0x2d8 = (f32)((field_0x2d4 & 0xFF000000) >> 24);
     field_0x2dc = (f32)((field_0x2d4 >> 16) & 0xFF);
     field_0x2e0 = (f32)((field_0x2d4 >> 8) & 0xFF);
     field_0x2e4 = (f32)(field_0x2d4 & 0xFF);
@@ -88,7 +86,7 @@ void VaatiTimeUp_804ACCC0::update() {
             mVel_0x3c.x = 0.0f;
             field_0x2c0 = 0;
             field_0x2b8 = 2;
-            field_0x2d8 = 0.6f * (f32)(field_0x2d4 >> 24);
+            field_0x2d8 = 0.6f * (f32)((field_0x2d4 & 0xFF000000) >> 24);
             field_0x2dc = 0.6f * (f32)((field_0x2d4 >> 16) & 0xFF);
             field_0x2e0 = 0.6f * (f32)((field_0x2d4 >> 8) & 0xFF);
         } else {
