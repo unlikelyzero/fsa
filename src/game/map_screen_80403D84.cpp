@@ -1466,9 +1466,6 @@ void MapScreen_804B1288::fn_8040E838() {
     }
 }
 
-// FIXME: 92.84 %, scheduling+regalloc; behaviour clean.
-// scheduling+regalloc only: the original keeps `this` in r31 and the
-// counter in r29 (loaded in the prologue after the saves); ours swaps them.
 void MapScreen_804B1288::fn_8040E720() {
     int gone = 0;
     field_0x35c++;
@@ -1479,7 +1476,7 @@ void MapScreen_804B1288::fn_8040E720() {
         for (int i = 0; i < 3; i++) {
             if (field_0x2ec[i] != NULL) {
                 if (field_0x2ec[i]->isEnableDeleteEmitter()) {
-                    JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+                    JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
                     manager->forceDeleteEmitter(field_0x2ec[i]);
                     gone++;
                     field_0x2ec[i] = NULL;
@@ -2504,9 +2501,6 @@ void MapScreen_804B1288::fn_8040873C() {
     loadStageInfo();
 }
 
-// FIXME: 99.94 %, scheduling; behaviour clean.
-// Scheduling: in the else branch the original loads the second float argument of
-// resize (f2) before the first (f1); ours loads f1 first.
 void MapScreen_804B1288::fn_804083D8() {
     f32 boundsY;
     f32 iconY;
@@ -2530,7 +2524,7 @@ void MapScreen_804B1288::fn_804083D8() {
             ((J2DTextBox*)mLevelRowPanes_0x28[i][2]->mPane)->setBlackWhite(mRowBlackColors_0x328[1][2], mRowWhiteColors_0x310[1][2]);
         } else {
             mLevelRowPanes_0x28[i][0]->scaleKeepCentre_80402CE0(1.0f, 1.0f);
-            mLevelRowPanes_0x28[i][1]->mPane->resize(mLevelRowPanes_0x28[i][1]->field_0x18, mLevelRowPanes_0x28[i][1]->field_0x1c);
+            mLevelRowPanes_0x28[i][1]->mPane->resize(mLevelRowPanes_0x28[i][1]->field_0x18, mLevelRowPanes_0x28[i][1]->getHeight());
             mLevelRowPanes_0x28[i][2]->mPane->move(mLevelRowPanes_0x28[i][2]->field_0x8, mLevelRowPanes_0x28[i][2]->getY());
             ((J2DPicture*)mLevelRowPanes_0x28[i][0]->mPane)->setBlackWhite(mRowBlackColors_0x328[0][0], mRowWhiteColors_0x310[0][0]);
             ((J2DPicture*)mLevelRowPanes_0x28[i][1]->mPane)->setBlackWhite(mRowBlackColors_0x328[0][1], mRowWhiteColors_0x310[0][1]);
