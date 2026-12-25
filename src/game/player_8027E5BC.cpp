@@ -1279,7 +1279,7 @@ void Player_804A6F38::fn_8028286C() {
     field_0xcea = 0;
 }
 
-// FIXME: 99.33 %, scheduling+regalloc; behaviour clean.
+// FIXME: 99.40 %, scheduling+regalloc; behaviour clean.
 // Scheduling only: before the ground mark (startHeightGridEffect_802F601C) the original computes &mPos
 // (addi r4) ahead of the layer compare, ours after loading gGameRoot2_8053AB10.
 // Update of state 0x4D (fired from a cannon): sound 0x10003 at frame 72 (0x394); while the landing
