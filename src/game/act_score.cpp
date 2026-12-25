@@ -10,11 +10,10 @@
 #include "JSystem/JMath/JMath.h"
 #include "game/act/act_score.h"
 
-// FIXME(shotgun): 98.99 %, scheduling; behaviour clean.
 void Score_804AF4C0::init() {
     mValue = mSpawnParam_0x90 & 0xFFFF;
     mPlayer = (mSpawnParam_0x90 >> 16) & 0xFF;
-    mState = mSpawnParam_0x90 >> 24;
+    mState = (mSpawnParam_0x90 & 0xFF000000) >> 24;
     field_0x248 = mPos.x - getPlayerPos_8023E724(mPlayer)->x;
     field_0x24c = mPos.y - getPlayerPos_8023E724(mPlayer)->y - 24.0f;
     field_0x240 = mValue;
