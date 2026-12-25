@@ -103,7 +103,7 @@ void Link2Ending_804AE338::init() {
     }
 }
 
-// FIXME(shotgun): 98.05 %, scheduling+regalloc + reloc-name; behaviour drift.
+// FIXME(shotgun): 98.09 %, scheduling+regalloc + reloc-name; behaviour drift.
 void Link2Ending_804AE338::update() {
     if (field_0x234 != 0) {
         field_0x234--;
@@ -118,8 +118,8 @@ void Link2Ending_804AE338::update() {
     JGeometry::TVec3f pos;
     s32 i;
     s32 live = 0;
-    JGeometry::TVec3f center((s32)JUTVideo::getManager()->getFbWidth() * 0.5f,
-                             (s32)JUTVideo::getManager()->getEfbHeight() * 0.5f, 0.0f);
+    JGeometry::TVec3f center((s32)JUTVideo::getManager()->getFbWidth() / 2.0f,
+                             (s32)JUTVideo::getManager()->getEfbHeight() / 2.0f, 0.0f);
     for (i = 0; i < 20; i++) {
         if (field_0x258[i] != NULL) {
             live++;
