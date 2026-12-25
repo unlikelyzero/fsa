@@ -10,6 +10,7 @@
 #include "game/BgRewrite.h"
 #include "game/GameMath.h"
 #include "dolphin/mtx.h"
+#include "game/BoxTest.h"
 
 // The point in front of a player, by its facing (getPlayerFacing_80230CFC): (x, y) offsets.
 static const f32 lbl_80472190[4][2] = {{16.0f, 0.0f}, {-16.0f, 0.0f}, {0.0f, 16.0f}, {0.0f, -16.0f}};
@@ -65,8 +66,6 @@ void TwoPersonLiftableRock_804AC950::init() {
     field_0x380[2] = 0;
 }
 
-// FIXME: 99.33 %, regalloc-only; behaviour clean.
-// FIXME(shotgun): float register assignment differs
 void TwoPersonLiftableRock_804AC950::vfunc_0x10() {
     s32 tile = getRawTile_80226850(&mPos, mLayer_0x4);
     if ((u32)(tile - 0x64) <= 3 || (u32)(tile - 0x2C2) <= 1 || tile == 0x2D2 || tile == 0x2D3) {
@@ -74,22 +73,18 @@ void TwoPersonLiftableRock_804AC950::vfunc_0x10() {
         field_0x380[5] = 1;
     }
     if (field_0x370 == 1) {
-        f32 x0 = mMapBox_0x80.i.x + mPos.x;
-        f32 y0 = mMapBox_0x80.i.y + mPos.y;
-        f32 x1 = mMapBox_0x80.f.x + mPos.x;
-        f32 y1 = mMapBox_0x80.f.y + mPos.y;
+        JGeometry::TBox2f box = mMapBox_0x80;
+        box.i.x += mPos.x;
+        box.i.y += mPos.y;
+        box.f.x += mPos.x;
+        box.f.y += mPos.y;
         s32 count = getActorManager_801F856C()->getActorEnd();
         for (s32 i = 0; i < count; i++) {
             ActorBase_804A5770* actor = getActorManager_801F856C()->mActors[i];
             if (actor == NULL || mSerial == actor->mSerial || actor->mAlive != 1 || mLayer_0x4 != actor->mLayer_0x4) {
                 continue;
             }
-            bool inside = false;
-            if (actor->mSpawnPos.x >= x0 && actor->mSpawnPos.y >= y0 && actor->mSpawnPos.x < x1 &&
-                actor->mSpawnPos.y < y1) {
-                inside = true;
-            }
-            if (inside != true) {
+            if (containsPoint(box, actor->mSpawnPos) != true) {
                 continue;
             }
             if (field_0x374 >= 8) {
