@@ -364,7 +364,7 @@ f32 WarningWindow_804B1634::fn_80430368(u8 noun, s32 count, char* out) {
     return 0.0f;
 }
 
-// FIXME(shotgun): 99.12 %, scheduling+regalloc; behaviour clean.
+// FIXME(shotgun): 99.20 %, scheduling+regalloc; behaviour clean.
 // WarningWindow_804B1634
 void WarningWindow_804B1634::fn_8042F6DC() {
     f32 w = field_0xb8[0] + 48.0f;
@@ -466,30 +466,30 @@ void WarningWindow_804B1634::fn_8042F6DC() {
         f32 y;
         f32 x;
         J2DPane* textX = field_0x8->search(0x0000005477743031ull);
-        x = ((J2DTextBox*)field_0x8->search(0x0000005477743031ull))->getBounds()->i.x + textX->getWidth() * 0.5f;
+        x = ((J2DTextBox*)field_0x8->search(0x0000005477743031ull))->getBounds()->i.x + textX->getWidth() / 2.0f;
         J2DPane* textY = field_0x8->search(0x0000005477743031ull);
-        y = ((J2DTextBox*)field_0x8->search(0x0000005477743031ull))->getBounds()->i.y + textY->getHeight() * 0.5f;
+        y = ((J2DTextBox*)field_0x8->search(0x0000005477743031ull))->getBounds()->i.y + textY->getHeight() / 2.0f;
         if (cursor == 0) {
-            x += (field_0xb8[1] - field_0xc8 - field_0x8->search(0x0050776375723031ull)->getWidth()) * 0.5f;
+            x += (field_0xb8[1] - field_0xc8 - field_0x8->search(0x0050776375723031ull)->getWidth()) / 2.0f;
         } else {
-            x += (field_0xb8[2] - field_0xc8 - field_0x8->search(0x0050776375723031ull)->getWidth()) * 0.5f +
+            x += (field_0xb8[2] - field_0xc8 - field_0x8->search(0x0050776375723031ull)->getWidth()) / 2.0f +
                  (field_0xcc[1] - field_0xcc[0]);
         }
         f32 curHeight = field_0x8->search(0x0050776375723031ull)->getHeight();
         f32 ls1 = ((J2DTextBox*)field_0x8->search(0x0000005477743031ull))->getLineSpace();
-        y += (field_0xd8[cursor] - (f32)field_0xe4 * 0.5f - 1.0f) *
+        y += (field_0xd8[cursor] - (f32)field_0xe4 / 2.0f - 1.0f) *
                  ((J2DTextBox*)field_0x8->search(0x0000005477743031ull))->getLineSpace() +
-             (ls1 - curHeight) * 0.5f;
+             (ls1 - curHeight) / 2.0f;
         field_0x8->search(0x0050776375723031ull)->move(x, y);
         field_0x8->search(0x0050776375723032ull)->move(x, y);
         f32 height1 = field_0x8->search(0x0050776375723031ull)->getHeight();
         J2DPane* cur1 = field_0x8->search(0x0050776375723031ull);
         field_0x8->search(0x0050776375723031ull)
-            ->rotate(0.5f * cur1->getWidth(), 0.5f * height1, J2DROTATE_Z, lbl_80543AE8[field_0xeb]);
+            ->rotate(cur1->getWidth() / 2.0f, height1 / 2.0f, J2DROTATE_Z, lbl_80543AE8[field_0xeb]);
         f32 height2 = field_0x8->search(0x0050776375723032ull)->getHeight();
         J2DPane* cur2 = field_0x8->search(0x0050776375723032ull);
         field_0x8->search(0x0050776375723032ull)
-            ->rotate(0.5f * cur2->getWidth(), 0.5f * height2, J2DROTATE_Z, lbl_80543AF0[field_0xeb]);
+            ->rotate(cur2->getWidth() / 2.0f, height2 / 2.0f, J2DROTATE_Z, lbl_80543AF0[field_0xeb]);
     }
 }
 
@@ -520,7 +520,7 @@ void WarningWindow_804B1634::scaleFrames(f32 w, f32 h) {
     field_0x10[4]->scaleKeepCentre_80402CE0((w + (w_bb4 - w4)) / w_bb4, sy_bb2);
 }
 
-// FIXME(shotgun): 98.77 %, missing/extra; behaviour clean.
+// FIXME(shotgun): 98.94 %, missing/extra; behaviour clean.
 // Lays message `id` out into `str` with each line centred in 428 (a "\x1BCR[n]" prefix), the
 // 0x1A size-3 commands replaced by the digit `value` and its counted noun; on the way it
 // measures the lines and the two choices (0x1A size-2 commands) into field_0xb8-field_0xe4.
@@ -634,7 +634,7 @@ void WarningWindow_804B1634::fn_8042EF9C(char* str, s32 id, u8 value) {
     ch[0] = 0;
     str[0] = 0;
     char prefix[16];
-    s32 pad = (s32)((428.0f - widths[field_0xe4 - 1]) * 0.5f + 0.5f);
+    s32 pad = (s32)((428.0f - widths[field_0xe4 - 1]) / 2.0f + 0.5f);
     if (pad > 0) {
         snprintf(prefix, 15, "\x1B" "CR[%d]", pad);
         strcat(str, prefix);
@@ -648,7 +648,7 @@ void WarningWindow_804B1634::fn_8042EF9C(char* str, s32 id, u8 value) {
             strcat(str, ch);
             i++;
             field_0xe4++;
-            pad = (s32)((428.0f - widths[field_0xe4 - 1]) * 0.5f + 0.5f);
+            pad = (s32)((428.0f - widths[field_0xe4 - 1]) / 2.0f + 0.5f);
             if (pad > 0) {
                 snprintf(prefix, 15, "\x1B" "CR[%d]", pad);
                 strcat(str, prefix);
