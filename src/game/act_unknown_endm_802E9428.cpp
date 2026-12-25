@@ -141,7 +141,7 @@ static inline bool contains(const JGeometry::TBox2f& b, const JGeometry::TVec3f&
 }
 
 // Still differs: cases 0 and 7 lay their shared block out first and branch back to it.
-// FIXME: 94.62 %, missing/extra + reloc-name; behaviour drift.
+// FIXME: 94.73 %, missing/extra + reloc-name; behaviour drift.
 void UnknownENDM_804AA0FC::update() {
     field_0x234++;
     switch (field_0x23c) {
@@ -235,7 +235,9 @@ void UnknownENDM_804AA0FC::update() {
                     field_0x23c = 5;
                     field_0x244 = field_0x240->mPos;
                     field_0x250 = lbl_804D5730[field_0x230];
-                    JGeometry::TVec2f focus(field_0x250.x, field_0x250.y + -30.0f);
+                    JGeometry::TVec2f focus;
+                    focus.x = field_0x250.x;
+                    focus.y = field_0x250.y + -30.0f;
                     gGameRoot2_8053AB10->field_0x24->requestBox_8030C7C4(&focus, (f32)(s32)field_0x270);
                     field_0x290 = (u8*)lbl_804AA0B8[field_0x230];
                     field_0x260 = (f32)(s32)(field_0x250.x / 512.0f) * 512.0f;
@@ -502,7 +504,7 @@ bool UnknownENDM_804AA0FC::fn_802E9884(JGeometry::TVec3f pos) {
 
 // Follows the target focus: closes in on (field_0x244, field_0x248) by easing, keeps the camera box inside the limits, eases the zoom to its target and hands both to the camera.
 // Still differs: register choice and instruction order only.
-// FIXME: 99.06 %, scheduling+regalloc; behaviour clean.
+// FIXME: 99.10 %, scheduling+regalloc; behaviour clean.
 void UnknownENDM_804AA0FC::fn_802E94F4() {
     f32 ty = field_0x244.y;
     f32 tx = field_0x244.x;
