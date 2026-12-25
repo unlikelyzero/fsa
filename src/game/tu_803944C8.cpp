@@ -21,6 +21,11 @@
 #include "JSystem/JMessage/TParse.h"
 #include "JSystem/JMessage/TControl.h"
 
+// A text width without its trailing 3 pixels; the name is ours.
+static inline f32 trimWidth(f32 width) {
+    return width - 3.0f;
+}
+
 // The window frames' pane tags: 'PNar' per player (fn_80395BE8, fn_80398700).
 static const u64 lbl_80475768[5] = {'P1ar', 'P2ar', 'P3ar', 'P4ar', 'P5ar'};
 // Per player the 'PNb02', 'PNb01', 'PNn02', 'PNn01' panes (fn_80395BE8); player 5 has no 'P5n02'.
@@ -1793,7 +1798,7 @@ void cls_804AF72C::do_character(int c) {
                         pos = field_0x38.field_0x4c[index];
                     } else {
                         base = window->field_0xf0;
-                        pos = (field_0x38.field_0xf4[index] - 3.0f) + field_0x38.field_0x4c[index];
+                        pos = trimWidth(field_0x38.field_0xf4[index]) + field_0x38.field_0x4c[index];
                     }
                     s32 offset = (s32)((base - pos) * 0.5f + 0.5f);
                     if (offset > 0) {
@@ -2431,7 +2436,7 @@ void cls_804AF72C::fn_8039D30C(u8 value) {
     field_0x2d4++;
 }
 
-// FIXME(shotgun): 98.53 %, scheduling+regalloc; behaviour clean.
+// FIXME(shotgun): 98.64 %, scheduling+regalloc; behaviour clean.
 // (float registers of the pos / base computation)
 void cls_804AF72C::fn_8039D0DC(u8 value) {
     s32 offset = 0;
@@ -2446,7 +2451,7 @@ void cls_804AF72C::fn_8039D0DC(u8 value) {
             base = field_0x2d8->field_0xf0;
             pos = field_0x38.field_0x4c[index] + (field_0x38.field_0xf4[index] - 3.0f);
         }
-        offset = (s32)((base - pos) * 0.5f + 0.5f);
+        offset = (s32)((base - pos) / 2.0f + 0.5f);
     }
     field_0x2d8->setSlotPos(
         field_0x2d4,
@@ -2456,7 +2461,6 @@ void cls_804AF72C::fn_8039D0DC(u8 value) {
     field_0x2d4++;
 }
 
-// FIXME(shotgun): 99.59 %, regalloc-only; behaviour clean.
 void cls_804AF72C::fn_8039CDF8(u8 value) {
     if (field_0x2cc > (s8)field_0x38.field_0x202[field_0x2d8->field_0x15c]) {
         strcat(field_0x2c0, "  ");
@@ -2476,18 +2480,17 @@ void cls_804AF72C::fn_8039CDF8(u8 value) {
             pos = field_0x38.field_0x4c[index];
         } else {
             base = field_0x2d8->field_0xf0;
-            pos = (field_0x38.field_0xf4[index] - 3.0f) + field_0x38.field_0x4c[index];
+            pos = trimWidth(field_0x38.field_0xf4[index]) + field_0x38.field_0x4c[index];
         }
-        offset = (s32)((base - pos) * 0.5f + 0.5f);
+        offset = (s32)((base - pos) / 2.0f + 0.5f);
     }
     field_0x2d8->setEntry0x68(
         (f32)offset + field_0x38.field_0x19c[field_0x2d5 + 3],
-        (f32)(field_0x38.field_0x1ee[field_0x2d5 + 3] - (s8)field_0x38.field_0x202[field_0x2d8->field_0x15c] - 1),
+        (f32)(field_0x38.getRow(field_0x2d5) - (s8)field_0x38.field_0x202[field_0x2d8->field_0x15c] - 1),
         value);
     field_0x2d5++;
 }
 
-// FIXME(shotgun): 99.96 %, regalloc-only; behaviour clean.
 void cls_804AF72C::fn_8039C9A0(s32 number) {
     bool started = false;
     bool negative = false;
@@ -2506,7 +2509,7 @@ void cls_804AF72C::fn_8039C9A0(s32 number) {
                     pos = field_0x38.field_0x4c[index];
                 } else {
                     base = field_0x2d8->field_0xf0;
-                    pos = (field_0x38.field_0xf4[index] - 3.0f) + field_0x38.field_0x4c[index];
+                    pos = trimWidth(field_0x38.field_0xf4[index]) + field_0x38.field_0x4c[index];
                 }
                 s32 offset = (s32)((base - pos) / 2.0f + 0.5f);
                 if (offset > 0) {
@@ -2783,7 +2786,7 @@ void cls_804AF72C::fn_8039B3EC(u8 noun, s32 count) {
 }
 
 // The play time (minutes, seconds) of the message manager as text (mode 0) or glyph codes.
-// FIXME: 99.43 %, missing/extra; behaviour clean.
+// FIXME: 99.48 %, missing/extra; behaviour clean.
 void cls_804AF72C::fn_8039ACD0(s16 mode) {
     char ch[3];
     ch[2] = 0;
@@ -2807,9 +2810,9 @@ void cls_804AF72C::fn_8039ACD0(s16 mode) {
                         pos = field_0x38.field_0x4c[index];
                     } else {
                         base = field_0x2d8->field_0xf0;
-                        pos = (field_0x38.field_0xf4[index] - 3.0f) + field_0x38.field_0x4c[index];
+                        pos = trimWidth(field_0x38.field_0xf4[index]) + field_0x38.field_0x4c[index];
                     }
-                    s32 offset = (s32)((base - pos) * 0.5f + 0.5f);
+                    s32 offset = (s32)((base - pos) / 2.0f + 0.5f);
                     if (offset > 0) {
                         snprintf(lbl_8050E538, 15, "\033CR[%d]", offset);
                         strcat(field_0x2c0, lbl_8050E538);
@@ -2874,7 +2877,6 @@ void cls_804AF72C::fn_8039ACD0(s16 mode) {
     }
 }
 
-// FIXME: 99.98 %, regalloc-only; behaviour clean.
 void cls_804AF72C::fn_8039A638(s16 mode) {
     char ch[3];
     ch[2] = 0;
@@ -2893,7 +2895,7 @@ void cls_804AF72C::fn_8039A638(s16 mode) {
                     pos = field_0x38.field_0x4c[index];
                 } else {
                     base = field_0x2d8->field_0xf0;
-                    pos = (field_0x38.field_0xf4[index] - 3.0f) + field_0x38.field_0x4c[index];
+                    pos = trimWidth(field_0x38.field_0xf4[index]) + field_0x38.field_0x4c[index];
                 }
                 s32 offset = (s32)((base - pos) / 2.0f + 0.5f);
                 if (offset > 0) {

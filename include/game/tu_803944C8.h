@@ -110,6 +110,9 @@ public:
         field_0x1e4 = d;
     }
 
+    // The text row of window line `line`; the first three entries are not lines.
+    u8 getRow(int line) const { return field_0x1ee[line + 3]; }
+
     // Whether bit `index` (0..63) of the two mask words at 0x3C / 0x40 is set.
     int isMasked(int index) const {
         if (index < 32) {
