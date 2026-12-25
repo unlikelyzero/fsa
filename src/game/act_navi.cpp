@@ -179,7 +179,7 @@ void Navi_804A6708::init() {
 }
 
 
-// FIXME: 98.86 %, different; behaviour near.
+// FIXME: 99.31 %, different; behaviour near.
 // Still differs: the original keeps the local TVec2fs in stack slots (dead stores), ours in registers.
 void Navi_804A6708::fn_8021E4F8() {
     switch (mState) {
@@ -246,7 +246,10 @@ void Navi_804A6708::fn_8021E4F8() {
     s16 neg = -angle;
     f32 s = sincos.sinShort(neg);
     f32 co = sincos.cosShort(neg);
-    field_0x2c0 = field_0x2c8 + JGeometry::TVec2f(e.x * co - e.y * s, e.x * s + e.y * co);
+    JGeometry::TVec2f rotated;
+    rotated.x = e.x * co - e.y * s;
+    rotated.y = e.x * s + e.y * co;
+    field_0x2c0 = field_0x2c8 + rotated;
 }
 
 // FIXME(shotgun): 98.98 %, scheduling+regalloc; behaviour drift.
