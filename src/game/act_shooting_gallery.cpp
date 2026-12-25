@@ -694,8 +694,6 @@ void ShootingGallery_804A2B18::fn_8019E7A4() {
 }
 #pragma auto_inline reset
 
-// FIXME: 98.68 %, regalloc-only; behaviour clean.
-// regalloc-only: r30/r31 and f28-f31 in setRotScaleMtx.
 void ShootingGallery_804A2B18::fn_8019E480() {
     SpriteParams_801F5AE0 params;
     s32 frame = 0;
@@ -722,10 +720,10 @@ void ShootingGallery_804A2B18::fn_8019E480() {
 
     params.field_0x10.a = field_0x298;
 
-    frame += field_0x264;
+    s32 spriteFrame = frame + field_0x264;
     if (mLayer_0x4 < 8) {
         void* res = gGameRoot_8053AAF8->field_0xa4->getResource('SOB ', "enemy_both2_sob.bin");
-        gGameRoot2_8053AB10->field_0x20->drawSobSprite_802F86CC(&mPos, res, frame, &params, 1.0f, 1.0f);
+        gGameRoot2_8053AB10->field_0x20->drawSobSprite_802F86CC(&mPos, res, spriteFrame, &params, 1.0f, 1.0f);
     }
 }
 
