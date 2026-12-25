@@ -1206,7 +1206,7 @@ config.libs = [
         Object(NonMatching, "game/act_manhandla_801A908C.cpp"),
         Object(NonMatching, "game/act_gohma.cpp"),
         Object(NonMatching, "game/act_dodongo.cpp"),
-        Object(NonMatching, "game/act_okame_san_801AE9C4.cpp"),
+        Object(Matching, "game/act_okame_san_801AE9C4.cpp"),
         Object(NonMatching, "game/act_eyegore.cpp"),
         Object(Matching, "game/act_princess_zelda_spawner_801B0A00.cpp"),
         Object(NonMatching, "game/act_princess_zelda_spawner_escape_801B27DC.cpp"),
