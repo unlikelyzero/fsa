@@ -16,8 +16,6 @@
 #include "game/act/act_tingle_time_up_803536C4.h"
 #include "game/act/act_tingle_time_up_manager.h"
 
-// FIXME: 99.85 %, scheduling; behaviour clean.
-// Epilogue reloads r0 and r31 in the other order.
 void TingleTimeUpManager_804ACBF0::init() {
     mTimer = 0;
     field_0x238 = 0;
@@ -25,7 +23,7 @@ void TingleTimeUpManager_804ACBF0::init() {
     mState = 0;
     field_0x23c = getShadowColor_8018330C().toUInt32();
     field_0x240 = field_0x23c;
-    field_0x244 = (f32)(field_0x23c >> 24);
+    field_0x244 = (f32)((field_0x23c & 0xFF000000) >> 24);
     field_0x248 = (f32)((field_0x23c >> 16) & 0xFF);
     field_0x24c = (f32)((field_0x23c >> 8) & 0xFF);
     field_0x250 = (f32)(field_0x23c & 0xFF);
@@ -117,7 +115,7 @@ void TingleTimeUpManager_804ACBF0::update() {
                     mState = 3;
                 }
             }
-            field_0x244 = 0.6f * (f32)(field_0x23c >> 24);
+            field_0x244 = 0.6f * (f32)((field_0x23c & 0xFF000000) >> 24);
             field_0x248 = 0.6f * (f32)((field_0x23c >> 16) & 0xFF);
             field_0x24c = 0.6f * (f32)((field_0x23c >> 8) & 0xFF);
         } else {
