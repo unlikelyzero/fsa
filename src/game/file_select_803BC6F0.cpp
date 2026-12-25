@@ -1805,7 +1805,7 @@ void FileSelect_804AFF60::fn_803CABAC() {
     }
 }
 
-// FIXME: 99.13 %, scheduling+regalloc; behaviour clean.
+// FIXME: 99.17 %, scheduling+regalloc; behaviour clean.
 // (try.py: different, same length; registers shift from it).
 // As fn_803C2E24: the original keeps &others in r27 from the fill loop on
 // (`mr r3, r27`, a separate fill pointer) and walks it in the row loop.
@@ -1865,8 +1865,8 @@ void FileSelect_804AFF60::fn_803C9F80() {
         }
     }
     // The middle of the second and third rows' places.
-    f32 midRow = (field_0x38[1]->field_0xc + field_0x38[2]->field_0xc) * 0.5f;
-    f32 midTab = (field_0x44[1]->field_0xc + field_0x44[2]->field_0xc) * 0.5f;
+    f32 midRow = (field_0x38[1]->field_0xc + field_0x38[2]->field_0xc) / 2.0f;
+    f32 midTab = (field_0x44[1]->field_0xc + field_0x44[2]->field_0xc) / 2.0f;
     for (s32 i = 0; i < 2; i++, other++) {
         if (field_0xd8 > rowDelay + i * rowStep) {
             if (*other == 0) {
