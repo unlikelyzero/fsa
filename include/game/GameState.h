@@ -311,6 +311,7 @@ public:
     inline f32 getPaneY() const;
     f32 getX() const { return field_0x8; }
     f32 getY() const { return field_0xc; }
+    f32 getWidth() const { return field_0x18; }
     f32 getHeight() const { return field_0x1c; }
     // Inlined setters (MapScreen_804B1288::fn_804049DC / fn_80404648: one 0 shared by
     // every store up to the end of the route-pane loop).
