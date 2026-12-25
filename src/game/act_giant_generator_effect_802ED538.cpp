@@ -168,7 +168,7 @@ static inline void notifySlr4(s32 slot, u8 arg) {
     }
 }
 
-// FIXME(shotgun): 99.72 %, scheduling+regalloc; behaviour near.
+// FIXME(shotgun): 99.95 %, scheduling+regalloc; behaviour near.
 void GiantGeneratorEffect_804AA350::update() {
     switch (field_0x24c) {
     case 0:
@@ -407,7 +407,7 @@ void GiantGeneratorEffect_804AA350::fn_802ED7D8() {
     field_0x24c++;
 }
 
-// FIXME: 98.59 %, missing/extra; behaviour near.
+// FIXME: 98.90 %, missing/extra; behaviour near.
 // JMAFastSqrtNewton's frsqrte result gets an frsp the original does not have
 bool GiantGeneratorEffect_804AA350::fn_802ED538() {
     bool result = true;
@@ -416,7 +416,10 @@ bool GiantGeneratorEffect_804AA350::fn_802ED538() {
             if (!isPlayerDead_80236B50(p) && !fn_8023EA28(p) && !fn_80230188(p) && !fn_8022D534(p) &&
                 !field_0x27c[p].mActive && fn_802300EC(p)) {
                 const JGeometry::TVec3f* playerPos = getPlayerPos_8023E724(p);
-                JGeometry::TVec3f pos(playerPos->x, playerPos->y, playerPos->z);
+                JGeometry::TVec3f pos;
+                pos.x = playerPos->x;
+                pos.y = playerPos->y;
+                pos.z = playerPos->z;
                 if (pos.z == 0.0f) {
                     f32 dx = mPos.x - pos.x;
                     f32 dy = (32.0f + mPos.y) - pos.y;
