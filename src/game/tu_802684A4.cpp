@@ -1426,7 +1426,7 @@ void cls_804A71A8::fn_8026B81C(u16 tile) {
     }
 }
 
-// FIXME: 99.30 %, missing/extra; behaviour clean.
+// FIXME: 99.31 %, missing/extra; behaviour clean.
 // Ours is 3 instructions shorter. The gotos at
 // blockMarked50, liftOn60, the counter and the near-'WARP' exit are
 // FAKEMATCH(crack-pass) (docs/CRACK_PASS.md). Left: the near-'WARP'
@@ -1506,7 +1506,9 @@ warp: // the counter runs: look for a 'WARP' actor
                 {
                     continue;
                 }
-                JGeometry::TVec2f d(field_0x4->mPos.x - warp->mPos.x, field_0x4->mPos.y - warp->mPos.y);
+                JGeometry::TVec2f d;
+                d.x = field_0x4->mPos.x - warp->mPos.x;
+                d.y = field_0x4->mPos.y - warp->mPos.y;
                 if (JGeometry::TUtil<f32>::sqrt(square(d.x) + square(d.y)) < 7.0f) {
                     field_0xbc = 0;
                     goto slowFloor; // FAKEMATCH(crack-pass): unrolled test exits straight into a block the loop's normal exit skips (docs/CRACK_PASS.md)
