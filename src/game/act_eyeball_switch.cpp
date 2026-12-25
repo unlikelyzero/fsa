@@ -63,9 +63,10 @@ void EyeballSwitch_804AE678::init() {
     }
 }
 
-// FIXME: 98.54 %, regalloc-only; behaviour clean.
-// Regalloc only: the target keeps this/end in r29/r28 (we swap
-// them) and params/table/params >> 27 in r27/r26/r25 (we have r25/r27/r26).
+static inline u32 getSpawnParam(ActorBase_804A5770* actor) {
+    return actor->mSpawnParam_0x90;
+}
+
 void EyeballSwitch_804AE678::vfunc_0x10() {
     s32 i;
     s32 end = getActorManager_801F856C()->getActorEnd();
@@ -74,7 +75,7 @@ void EyeballSwitch_804AE678::vfunc_0x10() {
         if (monitor != NULL && (monitor->mActorId == ACTOR_SWT4 || monitor->mActorId == ACTOR_LOSW) &&
             field_0x170 == monitor->field_0x170)
         {
-            u32 params = monitor->mSpawnParam_0x90;
+            u32 params = getSpawnParam(monitor);
             for (s32 j = 0; j < 4; j++) {
                 if (field_0x248 == ((params >> lbl_80475138[j]) & 0x1F)) {
                     field_0x254 = params >> 27;
