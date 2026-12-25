@@ -217,7 +217,7 @@ static const s32 lbl_8046D7E8[4] = {0, 0, -16, 16};
 // second layer cell offset y [dir]
 static const s32 lbl_8046D7F8[4] = {16, -16, 0, 0};
 
-// FIXME(shotgun): 98.80 %, missing/extra; behaviour near.
+// FIXME(shotgun): 99.42 %, missing/extra; behaviour near.
 void Door_804A8D88::update() {
     JGeometry::TVec2f pos(field_0x258.x, field_0x258.y);
     s32 cell = getCellIndex_80226BC4(&pos, mLayer_0x4);
@@ -239,7 +239,7 @@ void Door_804A8D88::update() {
             }
             switch (field_0x23c) {
             case 0: {
-                gBgRewrite_8053AC98->writeTilePair_8029DEBC(layer, cell, (field_0x238 >> 1) & 1, lbl_8046D598[field_0x234][field_0x238][0], lbl_8046D598[field_0x234][field_0x238][1]);
+                gBgRewrite_8053AC98->writeTilePair_8029DEBC(layer, cell, (field_0x238 & 0x2) >> 1, lbl_8046D598[field_0x234][field_0x238][0], lbl_8046D598[field_0x234][field_0x238][1]);
                 if (field_0x234 == 0 && field_0x230 == 3) {
                     if (field_0x238 == 0) {
                         spawnEmitter_8013CC50(mLayer_0x4, &JGeometry::TVec3f(16.0f + field_0x258.x, 16.0f + field_0x258.y, 0.0f), 0x443, 0, 0, NULL, NULL, true, 1.0f);
@@ -264,7 +264,7 @@ void Door_804A8D88::update() {
             }
             case 1: {
                 gBgRewrite_8053AC98->writeFourTiles_8029DD50(
-                    layer, cell, (field_0x238 >> 1) & 1,
+                    layer, cell, (field_0x238 & 0x2) >> 1,
                     lbl_8046D628[field_0x234][field_0x238][0],
                     lbl_8046D628[field_0x234][field_0x238][1],
                     lbl_8046D628[field_0x234][field_0x238][2],
@@ -284,7 +284,7 @@ void Door_804A8D88::update() {
                     JGeometry::TVec2f pos2(field_0x258.x + lbl_8046D7E8[field_0x238], field_0x258.y + lbl_8046D7F8[field_0x238]);
                     s32 cell2 = getCellIndex_80226BC4(&pos2, mLayer_0x4);
                     gBgRewrite_8053AC98->writeFourTiles_8029DD50(
-                        mLayer_0x4 + upper, cell2, (field_0x238 >> 1) & 1,
+                        mLayer_0x4 + upper, cell2, (field_0x238 & 0x2) >> 1,
                         lbl_8046D738[field_0x238][0],
                         lbl_8046D738[field_0x238][1],
                         lbl_8046D738[field_0x238][2],
@@ -542,7 +542,7 @@ void Door_804A8D88::update() {
         }
         case 1: {
             gBgRewrite_8053AC98->writeFourTiles_8029DD50(
-                mLayer_0x4, cell, (field_0x238 >> 1) & 1,
+                mLayer_0x4, cell, (field_0x238 & 0x2) >> 1,
                 lbl_8046D798[field_0x238][0],
                 lbl_8046D798[field_0x238][1],
                 lbl_8046D798[field_0x238][2],
