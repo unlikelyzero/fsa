@@ -161,7 +161,7 @@ void Lotus_804AC330::update() {
     }
 }
 
-// FIXME: 98.22 %, regalloc-only; behaviour clean.
+// FIXME: 99.48 %, regalloc-only; behaviour clean.
 // (regalloc-only). Float register allocation in setRotScaleMtx (f26/f28/f29/f31).
 void Lotus_804AC330::draw() {
     if (field_0x240 <= 0.0f) {
@@ -174,7 +174,10 @@ void Lotus_804AC330::draw() {
         JGeometry::TVec3f rot(0.0f, 2.0f * (3.14f * (1.0f - field_0x240)), 0.0f);
         setRotScaleMtx(mtx, 1.4f * field_0x240, rot);
     } else {
-        JGeometry::TVec3f rot(0.0f, 2.0f * (3.14f * (1.0f - field_0x240)), 0.0f);
+        JGeometry::TVec3f rot;
+        rot.x = 0.0f;
+        rot.y = 2.0f * (3.14f * (1.0f - field_0x240));
+        rot.z = 0.0f;
         setRotScaleMtx(mtx, field_0x240, rot);
     }
     params.mMtx = mtx;
