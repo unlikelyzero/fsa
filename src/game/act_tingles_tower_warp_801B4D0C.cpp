@@ -101,7 +101,7 @@ TinglesTowerWarp_804A38D4::~TinglesTowerWarp_804A38D4() {
 }
 
 // 0x801B56A0.
-// FIXME(shotgun): 89.37 %, missing/extra; behaviour drift.
+// FIXME(shotgun): 90.46 %, missing/extra; behaviour drift.
 void TinglesTowerWarp_804A38D4::fn_801B56A0() {
     JGeometry::TVec3f target;
     JGeometry::TBox2f box = mBox;
@@ -135,7 +135,7 @@ void TinglesTowerWarp_804A38D4::fn_801B56A0() {
             break;
         }
         pos.y -= 64.0f;
-        if (!openMessage_8038AD24(field_0x244, lbl_804A3848[field_0x254], mSerial, mLayer_0x4, pos, 0x100)) {
+        if (!openMessage_8038AD24(field_0x244, lbl_804A3848[field_0x254], getSerial(), getField_0x4(), pos, 0x100)) {
             break;
         }
         field_0x230 = 2;
