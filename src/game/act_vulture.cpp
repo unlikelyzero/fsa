@@ -63,7 +63,7 @@ void Vulture_804A4230::init() {
     mAnim.startAnim_801D22DC(0, 0, false);
 }
 
-// FIXME: 99.36 %, regalloc-only; behaviour clean.
+// FIXME: 99.45 %, regalloc-only; behaviour clean.
 void Vulture_804A4230::fn_801C0634() {
     JGeometry::TVec2f diff = field_0x2b8 - field_0x2c0;
     diff.normalize();
@@ -119,7 +119,9 @@ void Vulture_804A4230::fn_801C0634() {
     f32 s = JMath::sincosTable_.sinShort(rot);
     f32 c = JMath::sincosTable_.cosShort(rot);
 
-    JGeometry::TVec2f rotated(diff2.x * c - diff2.y * s, diff2.x * s + diff2.y * c);
+    JGeometry::TVec2f rotated;
+    rotated.x = diff2.x * c - diff2.y * s;
+    rotated.y = diff2.x * s + diff2.y * c;
     field_0x2b8 = field_0x2c0 + rotated;
 }
 
@@ -185,7 +187,7 @@ void Vulture_804A4230::setState_801C0438(s32 state) {
     mState = state;
 }
 
-// FIXME: 97.68 %, scheduling+regalloc; behaviour drift.
+// FIXME: 98.71 %, scheduling+regalloc; behaviour drift.
 // Same instructions; registers (r29/r30) and the order of a few loads/stores differ.
 void Vulture_804A4230::updateState_0x90(u8 mapHit) {
     switch (mState) {
@@ -299,9 +301,7 @@ void Vulture_804A4230::updateState_0x90(u8 mapHit) {
             mPos.z = 1.0f;
             bool hit = false;
             if (viewLayerFlag(mLayer_0x4)) {
-                JGeometry::TVec2f point;
-                point.x = mPos.x;
-                point.y = 8.0f + (mPos.y - mPos.z);
+                JGeometry::TVec2f point(mPos.x, 8.0f + (mPos.y - mPos.z));
                 // getTileCollisionCodeAlt_802265FC reads only (x, y); the original passes this 8-byte TVec2f slot (EnemyBase.h, isPathBlocked_801CFA70).
                 if (getTileCollisionCodeAlt_802265FC((const JGeometry::TVec3f*)&point, mLayer_0x4) == 2) {
                     hit = true;
