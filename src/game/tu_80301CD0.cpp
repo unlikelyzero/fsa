@@ -112,7 +112,8 @@ u8 lbl_8053AD34[4];
 
 // Whether the player's GBA link answers (getPlayerInputSlot_8030AAF4's input slot).
 static inline u8 isLinked(s32 player) {
-    return lbl_8053AD30->fn_8030A308(getPlayerInputSlot_8030AAF4(player));
+    s32 slot = getPlayerInputSlot_8030AAF4(player);
+    return lbl_8053AD30->fn_8030A308(slot);
 }
 
 // Whether the player's transfer queue holds anything.
@@ -1523,7 +1524,6 @@ void fn_80303CE4(s32 player) {
 }
 
 // 0x80303870
-// FIXME: 99.00 %, regalloc-only; behaviour clean.
 void fn_80303870(s32 player) {
     char name[32];
     char name2[32];
