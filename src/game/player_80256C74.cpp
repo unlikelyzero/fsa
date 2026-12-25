@@ -162,7 +162,7 @@ void Player_804A6F38::fn_8025E79C() {
     field_0xbac = 0;
 }
 
-// FIXME: 99.01 %, scheduling+regalloc; behaviour clean.
+// FIXME: 99.05 %, scheduling+regalloc; behaviour clean.
 // Float registers of the box/ledge stretch differ; the actor's offset reads the table x before y.
 // State 0x39 (item 1; enter fn_8025E79C, exit fn_8025D9FC): a dash. The ground under
 // the player (on a view-flag layer the probe 2 above the hand point) picks the trail
@@ -425,7 +425,10 @@ void Player_804A6F38::fn_8025DACC() {
     ActorBase_804A5770* actor = getActorManager_801F856C()->findActorBySerial_801F666C(field_0xbb4);
     if (actor != NULL) {
         const Vec& ahead = lbl_8046AFB0[mFacing_0x3dc];
-        JGeometry::TVec3f offset(ahead.x, ahead.y, ahead.z);
+        JGeometry::TVec3f offset;
+        offset.x = ahead.x;
+        offset.y = ahead.y;
+        offset.z = ahead.z;
         offset += mPos;
         actor->mPos = offset;
     }
