@@ -139,14 +139,16 @@ static inline void stepToward(f32* cur, f32 target, f32 factor) {
 
 // Moves *cur toward *target by `factor` of the way, the step clamped between minStep and
 // maxStep; true while it has not reached the target.
-// FIXME: 90.51 %, missing/extra; behaviour drift.
+// FIXME: 90.65 %, missing/extra; behaviour drift.
 bool fn_801CD754(JGeometry::TVec2f* cur, const JGeometry::TVec2f* target, f32 factor, f32 minStep, f32 maxStep) {
     if (factor > 1.0f) {
         factor = 1.0f;
     } else if (factor < 0.0f) {
         factor = 0.0f;
     }
-    JGeometry::TVec2f d(target->x - cur->x, target->y - cur->y);
+    JGeometry::TVec2f d;
+    d.x = target->x - cur->x;
+    d.y = target->y - cur->y;
     f32 len = JGeometry::TUtilf::sqrt(square(d.x) + square(d.y));
     if (len > 0.0f) {
         f32 step = len * factor;
@@ -818,7 +820,7 @@ void fn_801CBB98(const JGeometry::TBox2f* box, const JGeometry::TVec3f* p, s32 a
     }
 }
 
-// FIXME: 96.89 %, scheduling+regalloc; behaviour clean.
+// FIXME: 96.99 %, scheduling+regalloc; behaviour clean.
 // Scheduling + regalloc: in both 45-degree turns the original computes the new y
 // (fmadds) before the new x (fmsubs); ours the other way round, so the float registers differ.
 // Steps pos (xy) away from center by speed when it is within radius: straight out, but turned to
