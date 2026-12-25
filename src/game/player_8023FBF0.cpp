@@ -900,7 +900,7 @@ void Player_804A6F38::update_80253E6C() {
     }
 }
 
-// FIXME: 99.89 %, regalloc-only; behaviour clean.
+// FIXME: 99.93 %, regalloc-only; behaviour clean.
 // Register allocation only: the group loops' count / index
 // (r29 / r30 vs r28 / r29), plus three literal names (@NNN until the unit's
 // literals are in pool order).
@@ -1578,7 +1578,7 @@ bool Player_804A6F38::fn_80250ACC() {
 // +-1 at mPos + lbl_8046AE08[facing] while the stick points along the facing
 // (fn_80247330 / fn_8024712C), and takes it as 0xD9C with its grabbed actor
 // (fn_8024FF84) in 0xD94 for 3 frames (0xD98).
-// FIXME: 99.96 %, regalloc-only; behaviour clean.
+// FIXME: 99.98 %, regalloc-only; behaviour clean.
 // Scheduling and registers only (the inlined group loop's
 // count / index temporaries).
 bool Player_804A6F38::fn_80250090() {
@@ -1716,7 +1716,7 @@ bool Player_804A6F38::fn_8024FE78() {
 // same way and held by nobody; from states 0 / 2 / 3 (0x11 unless
 // fn_8025F500 / isLiftingPlayer_8025F590) it requests the push 0x1A, else takes that
 // player as 0xDAC with its pushed actor in 0xDA4 for 3 frames (0xDA8).
-// FIXME: 99.95 %, regalloc-only; behaviour clean.
+// FIXME: 99.98 %, regalloc-only; behaviour clean.
 // Scheduling and registers only (the inlined group loops'
 // index / leader temporaries).
 bool Player_804A6F38::fn_8024F63C() {
@@ -2735,7 +2735,7 @@ bool Player_804A6F38::fn_8024C35C() {
 // view's top-left corner, layer 0; above it at 0xCB0, layer 0); a fresh
 // press (fn_80246D1C) adds the pad rumble (fn_8030381C, as joinCue) and
 // sound 0x1E. Not in 0x454 mode.
-// FIXME: 99.82 %, regalloc-only; behaviour clean.
+// FIXME: 99.86 %, regalloc-only; behaviour clean.
 // Registers only (the inlined group loop's count / index
 // temporaries).
 void Player_804A6F38::fn_8024BDBC() {
@@ -2988,7 +2988,7 @@ bool Player_804A6F38::fn_8024AFF8() {
     return false;
 }
 
-// FIXME: 99.87 %, regalloc-only; behaviour clean.
+// FIXME: 99.92 %, regalloc-only; behaviour clean.
 // Register allocation only (the group loops' temporaries; the
 // acting-player copy of field_0x4 is r26 vs r30), plus the literal pool
 // (@NNN vs lbl_80540044) until the unit's literals are in order.
@@ -3292,27 +3292,18 @@ bool Player_804A6F38::fn_80248A24() {
 // The size of this player's group: itself, its leader (mLeader_0xd60) and
 // every active follower (hasPlayerLeader_8022F514) whose leader (getPlayerLeader_8022F3DC) is that
 // leader, or this player when it leads.
-// `leader` is declared first so that it gets the highest register (r30) as in
-// the original (declared in its branch it takes r28). fn_802487FC (unwritten)
-// inlines this function after fn_802486A0; its direct copy zeroes count and
-// index li / li in the original, li / mr in ours ("different" 94.9 %, six
-// shapes).
 s32 Player_804A6F38::getGroupSize_80248970() const {
-    s32 self;
-    s32 leader;
     s32 count = 0;
     for (s32 i = 0; i < 4; i++) {
         if (i == mPlayerNo_0x4) {
             count++;
         } else if (hasPlayerLeader_8022F514(i)) {
-            leader = groupLeader(this);
-            if (leader >= 0) {
-                if (leader == getPlayerLeader_8022F3DC(i)) {
+            if (groupLeader(this) >= 0) {
+                if (groupLeader(this) == getPlayerLeader_8022F3DC(i)) {
                     count++;
                 }
             } else {
-                self = selfOf(this);
-                if (self == getPlayerLeader_8022F3DC(i)) {
+                if (selfOf(this) == getPlayerLeader_8022F3DC(i)) {
                     count++;
                 }
             }
