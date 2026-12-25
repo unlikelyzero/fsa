@@ -128,7 +128,6 @@ void TowerCollapseEffect_8049CA40::update() {
     }
 }
 
-// FIXME: 99.89 %, reloc-name; behaviour clean.
 void TowerCollapseEffect_8049CA40::draw() {
     switch (mMode) {
     case 0:

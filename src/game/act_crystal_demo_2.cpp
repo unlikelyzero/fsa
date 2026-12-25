@@ -558,8 +558,8 @@ u8 CrystalCutscene5464_804AE088::vfunc_0x5C() {
     return 0;
 }
 
-// differs: regalloc-only (pos and frame registers swapped) + reloc-name (unit literal pool order).
-// FIXME: 99.58 %, regalloc-only + reloc-name; behaviour clean.
+// differs: regalloc-only (pos and frame registers swapped).
+// FIXME: 99.83 %, regalloc-only; behaviour clean.
 void CrystalCutscene5464_804AE088::fn_8036AC58(s32 arg) {
     if (field_0x270 == 1 && field_0x274 < 0x80)
         return;
