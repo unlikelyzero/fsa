@@ -89,7 +89,7 @@ void cls_804A61C8::fn_80210990(s32 dir, JGeometry::TBox2f* out) {
     }
 }
 
-// FIXME: 95.25 %, scheduling+regalloc; behaviour clean.
+// FIXME: 99.77 %, scheduling+regalloc; behaviour clean.
 // Same instructions; the original keeps this in r30 and the serial in r31 across
 // the getter call, here this is in r31 and the serial in r30.
 void cls_804A61C8::updateBehavior_0x9C(u8 mapHit) {
@@ -100,8 +100,8 @@ void cls_804A61C8::updateBehavior_0x9C(u8 mapHit) {
     box.i.y += mPos.y;
     box.f.x += mPos.x;
     box.f.y += mPos.y;
-    fn_80239914(&box, mLayer_0x4, mSerial);
-    addBox(mSerial, &box, mLayer_0x4);
+    fn_80239914(&box, mLayer_0x4, getSerial());
+    addBox(getSerial(), &box, mLayer_0x4);
 }
 
 u8 cls_804A61C8::checkHitByPlayer_0x5C() {
