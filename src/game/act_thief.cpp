@@ -181,7 +181,7 @@ void Thief_804A5A30::init() {
 }
 
 bool Thief_804A5A30::fn_802064E0() {
-    s32 bit = field_0x354;
+    s32 bit = getField_0x354();
     return bit != 0 && getGameView_802D6A9C()->fn_802D7F40(bit);
 }
 
@@ -620,7 +620,6 @@ void Thief_804A5A30::updateAnim_0x94() {
     EnemyBase_804A4808::updateAnim_0x94();
 }
 
-// FIXME: 99.86 %, regalloc-only; behaviour clean.
 void Thief_804A5A30::updateBehavior_0x9C(u8 mapHit) {
     if (field_0xc4 != 0 && field_0xc8 >= 0 && field_0xc8 < 4) {
         if (fn_80204638()->field_0x0 != 0 || fn_802064E0()) {
