@@ -354,7 +354,10 @@ void EnvironmentSwitchControl_804A8638::update() {
     }
     fn_8016A3AC()->field_0x1f1 = field_0x2d0[3];
     if (field_0x28c != 0) {
-        JGeometry::TVec3f pos(mPos.x, mPos.y - 16.0f, mPos.z);
+        JGeometry::TVec3f pos;
+        pos.x = mPos.x;
+        pos.y = mPos.y - 16.0f;
+        pos.z = mPos.z;
         GameRootSub24_8016A3AC* sub24 = fn_8016A3AC();
         sub24->field_0x1cb[0] = 1;
         sub24->field_0x1e0.set(pos);
