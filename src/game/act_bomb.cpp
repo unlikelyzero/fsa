@@ -37,11 +37,7 @@ static inline void checkWarp(Warp_804A6DC8* warp, const JGeometry::TVec3f* pos) 
     if (dist < 24.0f) {
         const JGeometry::TVec3f* spawnPos = &warp->field_0x238;
         s32 raw = (warp->mSpawnParam_0x90 >> 24) & 7;
-        // raw + 7 is computed before the zero test (addi, then mr under bne).
-        s32 layer = raw + 7;
-        if (raw == 0) {
-            layer = raw;
-        }
+        s32 layer = raw == 0 ? raw : raw + 7;
         getActorManager_801F856C()->spawnActor_801F9484('HBMB', layer, spawnPos, 0xC, -1, -1);
     }
 }
@@ -57,8 +53,6 @@ void Bomb_8049F784::vfunc_0x44() {
     }
 }
 
-// Only r27/r28 are swapped (count vs layer).
-// FIXME: 99.77 %, regalloc-only; behaviour clean.
 void Bomb_8049F784::fn_8014D868(const JGeometry::TVec3f* pos) {
     ActorBase_804A5770* warps[ACTOR_MANAGER_MAX_ACTORS];
     s32 count = getActorManager_801F856C()->collectActorsById_801F7818('WARP', mLayer_0x4, warps, -1);
