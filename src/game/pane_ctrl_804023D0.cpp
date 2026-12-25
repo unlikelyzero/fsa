@@ -352,11 +352,11 @@ s32 fn_8040305C(s32 index) {
     return lbl_8048C170[index];
 }
 
-// FIXME: 79.90 %, missing/extra; behaviour near.
 void fn_80402FBC(s32 player, JGeometry::TVec3f pos) {
     s32 i = fn_8022F340(player);
     lbl_80529DEC.setField_0x1c4(i, pos);
-    u8 bit = 1 << fn_8022F340(player);
+    s32 slot = fn_8022F340(player);
+    u8 bit = 1 << slot;
     lbl_80529DEC.field_0x236 |= bit;
 }
 
