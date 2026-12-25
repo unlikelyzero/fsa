@@ -149,7 +149,7 @@ void WhackAMoleShop_8049C8EC::draw() {
     }
 }
 
-// FIXME(shotgun): 97.89 %, scheduling+regalloc + reloc-name; behaviour near.
+// FIXME(shotgun): 99.67 %, scheduling+regalloc + reloc-name; behaviour near.
 void WhackAMoleShop_8049C8EC::fn_80100D28() {
     JGeometry::TVec3f msgPos = mPos;
     msgPos.y -= 50.0f;
@@ -173,7 +173,7 @@ void WhackAMoleShop_8049C8EC::fn_80100D28() {
         fn_8022FEB8(&box, mLayer_0x4, mSerial, true, false);
         field_0x238 = fn_8022FD8C(mSerial);
         if (field_0x238 >= 0 && fn_802300EC(field_0x238)) {
-            if (openMessage_8038AD24(field_0x238, field_0x244 == 1 ? 0x328 : 0x31F, mSerial, mLayer_0x4, msgPos, 0)) {
+            if (openMessage_8038AD24(field_0x238, field_0x244 == 1 ? 0x328 : 0x31F, getSerial(), getField_0x4(), msgPos, 0)) {
                 for (s32 i = 0; i < 4; i++) {
                     fn_802308E0(i);
                 }
@@ -289,7 +289,7 @@ void WhackAMoleShop_8049C8EC::fn_80100D28() {
             field_0x238 = getRepresentativePlayer_8022EA0C(field_0x238);
             fn_8022FE80(field_0x238, getPlayerLayer_8023DE58(field_0x238), mSerial, false, false);
             if (fn_8022FD8C(mSerial) >= 0) {
-                openMessage_8038AD24(field_0x238, 0x322, mSerial, mLayer_0x4, msgPos, 2);
+                openMessage_8038AD24(field_0x238, 0x322, getSerial(), getField_0x4(), msgPos, 2);
                 field_0x230 = 7;
                 field_0x234 = 0;
                 fn_8022B214();
@@ -367,7 +367,7 @@ void WhackAMoleShop_8049C8EC::fn_80100D28() {
     case 9:
         fn_8022FEB8(&box, mLayer_0x4, mSerial, true, false);
         field_0x238 = fn_8022FD8C(mSerial);
-        if (field_0x238 >= 0 && openMessage_8038AD24(field_0x238, 0x328, mSerial, mLayer_0x4, msgPos, 0)) {
+        if (field_0x238 >= 0 && openMessage_8038AD24(field_0x238, 0x328, getSerial(), getField_0x4(), msgPos, 0)) {
             field_0x230 = 10;
             field_0x234 = 0;
             faceTowards(this, field_0x238);
