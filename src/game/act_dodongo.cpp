@@ -702,7 +702,7 @@ void Dodongo_804A3334::fn_801ACFF4() {
     }
 }
 
-// FIXME: 99.27 %, regalloc-only; behaviour clean.
+// FIXME: 99.38 %, regalloc-only; behaviour clean.
 // Register allocation (f30/f31, r29/r30).
 void Dodongo_804A3334::fn_801ACCF0() {
     f32 scale = 1.0f;
@@ -739,8 +739,8 @@ void Dodongo_804A3334::fn_801ACCF0() {
             JGeometry::TVec3f pos = mPos;
             if (field_0x254 == 0) {
                 field_0x254 = 1;
-                f32 stepX = (mBox.f.x - mBox.i.x) * 0.125f;
-                f32 stepY = (mBox.f.y - mBox.i.y) * 0.125f;
+                f32 stepX = (mBox.f.x - mBox.i.x) / 8.0f;
+                f32 stepY = (mBox.f.y - mBox.i.y) / 8.0f;
                 pos.x = mPos.x + mBox.i.x;
                 for (s32 i = 0; i < 8; i++) {
                     pos.y = mPos.y + mBox.i.y;
