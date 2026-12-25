@@ -65,7 +65,7 @@ static inline void setViewBit(s32 bit) {
 // Message ids by the spawner's bits 8-11 (field_0x258).
 static u32 lbl_804A3740[] = {0x2D6, 0x2F0, 0x2F1, 0x2F3, 0x2F7, 0x2F8, 0x2F9};
 
-// FIXME(shotgun): 96.31 %, scheduling+regalloc + reloc-name; behaviour drift.
+// FIXME(shotgun): 96.34 %, scheduling+regalloc + reloc-name; behaviour drift.
 // Registers and instruction order still differ.
 void PrincessZeldaMotionObjectSpawner_804A375C::update() {
     s32 dir = -1;
@@ -250,7 +250,9 @@ void PrincessZeldaMotionObjectSpawner_804A375C::update() {
         break;
     case 9: {
         Camera_804AA9E4* cam = gGameRoot2_8053AB10->field_0x24;
-        pos.set(mPos.x, mPos.y, mPos.z);
+        pos.x = mPos.x;
+        pos.y = mPos.y;
+        pos.z = mPos.z;
         if (cam->mShowWholeArea_0x7f5 == 0) {
             cam->mFocusOverride_0x7f4 = 1;
             cam->mFocusMode_0x7f8 = 4;
