@@ -230,14 +230,15 @@ inline void MovingHouse_804A7AE0::snapshotTiles() {
     field_0x2b5 = 1;
 }
 
-// FIXME(shotgun): 99.27 %, regalloc-only; behaviour clean.
+// FIXME(shotgun): 99.61 %, regalloc-only; behaviour clean.
 // initial position/box arithmetic is scheduled differently, 5 instructions
 void MovingHouse_804A7AE0::vfunc_0x10() {
     snapshotTiles();
-    f32 minX = mBox.i.x + mPos.x;
-    f32 minY = mBox.i.y + mPos.y;
-    f32 maxX = mBox.f.x + mPos.x;
-    f32 maxY = mBox.f.y + mPos.y;
+    JGeometry::TBox2f box = mBox;
+    box.i.x += mPos.x;
+    box.i.y += mPos.y;
+    box.f.x += mPos.x;
+    box.f.y += mPos.y;
     s32 serialWarp = -1;
     s32 serialFlme = -1;
     s32 serialDoor = -1;
@@ -315,11 +316,7 @@ void MovingHouse_804A7AE0::vfunc_0x10() {
         if (actor == NULL) {
             continue;
         }
-        bool inside = false;
-        if (actor->mPos.x >= minX && actor->mPos.y >= minY && actor->mPos.x < maxX && actor->mPos.y < maxY) {
-            inside = true;
-        }
-        if (!inside) {
+        if (!containsPoint(box, actor->mPos)) {
             continue;
         }
         if (mSerialCountD >= 4) {
