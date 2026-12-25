@@ -488,9 +488,6 @@ void Player_804A6F38::fn_802632A8() {
 
 void Player_804A6F38::fn_802632A4() {}
 
-// FIXME: 99.78 %, regalloc-only; behaviour clean.
-// Registers only: the view-box test keeps pos.x in f2 and pos.y in f1 (ours
-// f1 / f2); with the byte compared directly (cmplwi, not the original's cmpwi) they match.
 // Enter of state 0x13 (player_80285E58's dispatch; update fn_80262BAC, the cucco glide): with
 // a held cucco ('NIWA') whose field_0x2a1 is 1, probe 16-steps along mVel_0x344.x inside the view box for the second tile 0x10-0x17; found,
 // mGlideTarget_0x324 becomes the point one step further on (fn_80262BAC glides toward its x);
@@ -826,7 +823,7 @@ void Player_804A6F38::fn_80262188() {
     }
 }
 
-// FIXME: 99.80 %, regalloc-only; behaviour clean.
+// FIXME: 99.86 %, regalloc-only; behaviour clean.
 // heldPlayer: the original passes the mHeldPlayer_0xd70 loaded at the function's entry
 // to fn_8023EFEC without reloading it (every later use reloads the field). Registers differ.
 // Update of state 0x19. Grabbing a player: follow it (its position moved to this
@@ -974,11 +971,11 @@ void Player_804A6F38::fn_80261750() {
         fn_802685D4();
         if (viewLayerFlag(mLayer_0x3b4)) {
             if (field_0xbf0->pushedAlongX()) {
-                field_0xd78.x = -field_0xd78.x * 0.5f;
+                field_0xd78.x = -field_0xd78.x / 2.0f;
             }
         } else if (field_0xbf0->anyFlag48()) {
-            field_0xd78.x = -field_0xd78.x * 0.5f;
-            field_0xd78.y = -field_0xd78.y * 0.5f;
+            field_0xd78.x = -field_0xd78.x / 2.0f;
+            field_0xd78.y = -field_0xd78.y / 2.0f;
         }
     }
     if (mStateTimer_0x3fc >= 36) {
