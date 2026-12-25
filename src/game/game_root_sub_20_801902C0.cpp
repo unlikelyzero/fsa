@@ -245,7 +245,7 @@ void GameRootSub20_801902C0::fn_80190DC8() {
     }
 }
 
-// FIXME: 99.19 %, scheduling+regalloc; behaviour clean.
+// FIXME: 99.77 %, scheduling+regalloc; behaviour clean.
 void GameRootSub20_801902C0::fn_801902D0() {
     for (s32 i = 0; i < 7; i++) {
         Crystal& c = mCrystals[i];
@@ -402,7 +402,10 @@ void GameRootSub20_801902C0::fn_801902D0() {
             if (s.field_0xc[0] != 0) {
                 scale.scale(0.33333334f);
             }
-            JGeometry::TVec3f pos(s.mPos.x, s.mPos.y, s.mPos.z);
+            JGeometry::TVec3f pos;
+            pos.x = s.mPos.x;
+            pos.y = s.mPos.y;
+            pos.z = s.mPos.z;
             if (s.field_0xc[0] != 0) {
                 pos.x -= 16.0f;
                 pos.y -= 16.0f;
