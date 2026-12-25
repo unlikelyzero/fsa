@@ -310,9 +310,8 @@ void GiantBomb_804AC588::update() {
     }
 }
 
-// Float register allocation in setRotScaleMtx and scaleY/scaleZ load order.
-// FIXME: 99.47 %, scheduling+regalloc; behaviour clean.
 void GiantBomb_804AC588::draw() {
+    f32 scaleY;
     if (mState == 2 || mState == 7) {
         return;
     }
@@ -324,8 +323,8 @@ void GiantBomb_804AC588::draw() {
     if (field_0x254.x == 0.0f) {
         return;
     }
-    f32 scaleY = field_0x254.y;
     f32 scaleZ = field_0x254.z;
+    scaleY = field_0x254.y;
     mtx[0][0] = field_0x254.x;
     mtx[0][1] = 0.0f;
     mtx[0][2] = 0.0f;
