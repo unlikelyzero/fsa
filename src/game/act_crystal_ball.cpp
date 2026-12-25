@@ -856,9 +856,8 @@ void CrystalBall_804AB308::update() {
     fn_803226EC();
 }
 
-// FIXME(shotgun): 99.36 %, scheduling+regalloc; behaviour clean.
-// setRotScaleMtx's float registers and the li order of flags / held differ
 void CrystalBall_804AB308::draw() {
+    s32 flags;
     if (field_0x230 == 0 && field_0x278 <= 180 && (field_0x278 & 2) == 0) {
         return;
     }
@@ -871,8 +870,8 @@ void CrystalBall_804AB308::draw() {
     if (field_0x28c == 0) {
         return;
     }
-    s32 flags = -1;
     bool held = false;
+    flags = -1;
     SpriteParams_801F5AE0 params;
     params.field_0x10.a = field_0x28c;
     params.field_0x2d = 1;
