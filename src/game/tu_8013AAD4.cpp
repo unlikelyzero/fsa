@@ -377,10 +377,8 @@ void fn_8013AC90(f32 scale, const Vec* pos, const JUtility::TColor* color, s32 a
     GXDrawSphere1(2);
 }
 
-// FIXME: 98.87. Only the two draw-buffer loads: the original loads field_0x8
-// into r0 then field_0xc into r5; ours loads field_0xc first into r6.
 void fn_8013AC54(Mtx view) {
-    J3DDrawBuffer* opa = gGameRoot2_8053AB10->field_0x8;
+    J3DDrawBuffer* opa = gGameRoot2_8053AB10->getField_0x8();
     J3DDrawBuffer* xlu = gGameRoot2_8053AB10->field_0xc;
     j3dSys.setDrawBuffer(opa, 0);
     j3dSys.setDrawBuffer(xlu, 1);

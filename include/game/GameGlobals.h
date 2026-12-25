@@ -828,6 +828,7 @@ struct GameRoot2_8049F108 {
     // `heap`. The vtable (0x8049F108) has only the destructor (0x8013BE60).
     GameRoot2_8049F108(JKRHeap* heap);
     virtual ~GameRoot2_8049F108();
+    J3DDrawBuffer* getField_0x8() const { return field_0x8; }
     // JKRSolidHeap::create(-1, heap); holds the two draw buffers; destroyed
     // by the destructor.
     /* 0x04 */ JKRSolidHeap* field_0x4;
