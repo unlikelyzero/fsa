@@ -469,7 +469,11 @@ void WhackAMoleShop_8049C8EC::fn_80100A90() {
     pool_8053C140();
 }
 
-// FIXME(shotgun): 99.80 %, regalloc-only; behaviour clean.
+static inline void addScore(WhackAMoleShop_8049C8EC* shop, s32 player, s32 hits, s32 total) {
+    shop->field_0x260[player] += hits;
+    shop->field_0x268[player] += total;
+}
+
 void WhackAMoleShop_8049C8EC::vfunc_0x44() {
     s32 player = mLastAttacker_0x10c;
     if (player < 0) {
@@ -496,9 +500,7 @@ void WhackAMoleShop_8049C8EC::vfunc_0x44() {
         } else if (field_0x244 != 0) {
             total = 1;
         }
-        WhackAMoleShop_8049C8EC* shop = field_0x290;
-        shop->field_0x260[player] += hits;
-        shop->field_0x268[player] += total;
+        addScore(field_0x290, player, hits, total);
     }
 }
 
