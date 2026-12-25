@@ -424,7 +424,7 @@ static inline BigMoldorm_8049F6C8* findDigdogger(s32 serial) {
     return static_cast<BigMoldorm_8049F6C8*>(getActorManager_801F856C()->findActorBySerial_801F666C(serial));
 }
 
-// FIXME(shotgun): 99.02 %, missing/extra; behaviour drift.
+// FIXME(shotgun): 99.08 %, missing/extra; behaviour drift.
 void BigMoldorm_8049F6C8::update() {
     // The copy of the velocity is never read, as in the original (0x8014827C).
     JGeometry::TVec3f pos;
@@ -736,8 +736,8 @@ void BigMoldorm_8049F6C8::update() {
             break;
         }
         pos.set(field_0x2c0[field_0x264]);
-        pos.x += 8.0f - 16.0f * gGameRoot_8053AAF8->mRandom.get_ufloat_1();
-        pos.y += 8.0f - 16.0f * gGameRoot_8053AAF8->mRandom.get_ufloat_1();
+        pos.x += 8.0f - randomFloat(16.0f);
+        pos.y += 8.0f - randomFloat(16.0f);
         spawnEmitter_8013CC50(mLayer_0x4, &pos, 0x68, 2, 0, NULL, NULL, true, 1.0f);
         spawnEmitter_8013CC50(mLayer_0x4, &pos, 0x69, 2, 0, NULL, NULL, true, 1.0f);
         startSound_801F0E34(0x30001, 0);
@@ -786,8 +786,8 @@ void BigMoldorm_8049F6C8::update() {
             spawnEmitter_8013CC50(mLayer_0x4, &pos, 0x11B, 0, 7, NULL, NULL, true, 1.0f);
             for (s32 i = 0; i < (s32)(2.99f * gGameRoot_8053AAF8->mRandom.get_ufloat_1()) + 1; i++) {
                 pos.set(mPos);
-                pos.x += 8.0f - 16.0f * gGameRoot_8053AAF8->mRandom.get_ufloat_1();
-                pos.y += 8.0f - 16.0f * gGameRoot_8053AAF8->mRandom.get_ufloat_1();
+                pos.x += 8.0f - randomFloat(16.0f);
+                pos.y += 8.0f - randomFloat(16.0f);
                 getActorManager_801F856C()->spawnActor_801F9484('HART', mLayer_0x4, &pos, 0, -1, -1);
             }
             gGameRoot_8053AAF8->startRumble_80134DE4(2, 0);
