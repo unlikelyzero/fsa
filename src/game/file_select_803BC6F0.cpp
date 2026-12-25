@@ -7,6 +7,7 @@
 #include "game/SpriteParams.h"
 #include "game/act/button_icons_80440BF4.h"
 #include "game/file_select_803BC6F0.h"
+#include "game/PaneCtrl.h"
 #include "JSystem/J2D/J2DScreen.h"
 #include "JSystem/J2D/J2DGrafContext.h"
 #include "JSystem/J2D/J2DPicture.h"
@@ -1057,9 +1058,6 @@ s32 FileSelect_804AFF60::fn_803CE4B0() {
     return 3;
 }
 
-// FIXME: 99.75 %, regalloc-only; behaviour clean.
-// The bounds x and field_0x8 load into f2 / f1 (original f1 / f2)
-// and the fsubs operands swap.
 void FileSelect_804AFF60::fn_803CE370() {
     if (field_0xb0 > 0) {
         field_0xb0--;
@@ -1068,7 +1066,7 @@ void FileSelect_804AFF60::fn_803CE370() {
         field_0xb0 = -1;
         field_0x80 = 0;
         setMessage(0x117);
-        if (field_0x20->mPane->getBounds()->i.x - field_0x20->field_0x8 < 600.0f) {
+        if (field_0x20->getPaneX() - field_0x20->getX() < 600.0f) {
             field_0x20->field_0x20 = 0;
             field_0x20->field_0x26 = 0;
             field_0x117 = 1;
@@ -1078,13 +1076,9 @@ void FileSelect_804AFF60::fn_803CE370() {
     }
 }
 
-// FIXME: 99.87 %, regalloc-only; behaviour clean.
-// As in fn_803CE370, the bounds x and field_0x8 load into
-// f1 / f0 (original f0 / f1), and the loop's counter and table pointer swap
-// r29 / r30.
 void FileSelect_804AFF60::fn_803CE11C() {
     u32 cardState = lbl_8051C1A0.fn_803B9940(0);
-    if (field_0x20->mPane->getBounds()->i.x - field_0x20->field_0x8 < 600.0f) {
+    if (field_0x20->getPaneX() - field_0x20->getX() < 600.0f) {
         field_0x20->slideX_80402B10(lbl_8050DB0C.field_0x4c[0xC3], 0, 0.0f, 600.0f);
         field_0x20->animateAlpha_80402628(lbl_8050DB0C.field_0x4c[0xC3], field_0x20->field_0x28, 0);
         restoreAlphas_80476938(this);
