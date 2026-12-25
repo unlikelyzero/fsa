@@ -64,7 +64,7 @@ static inline s32 tileIndex(s32 tx, s32 ty) {
     } else if (ty >= 0x200) {
         ty = 0x1FF;
     }
-    return ((ty & 0x100) << 1) | (tx & 0x100) | (ty & 0xF0) | ((tx >> 4) & 0xF);
+    return ((ty & 0x100) << 1) | (tx & 0x100) | (ty & 0xF0) | ((tx & 0xF0) >> 4);
 }
 
 // Sets every tile of the floor's block (counts by mType) from x to `tile` (init's loop with
@@ -107,7 +107,7 @@ static inline void spawnDust(TrickFloor2_804AA628* self, s32 a) {
     }
 }
 
-// FIXME(shotgun): 98.36 %, scheduling+regalloc; behaviour clean.
+// FIXME(shotgun): 99.49 %, scheduling+regalloc; behaviour clean.
 void TrickFloor2_804AA628::init() {
     mType = mSpawnParam_0x90 & 0xF;
     field_0x238 = (mSpawnParam_0x90 >> 4) & 0xF;
@@ -142,7 +142,7 @@ void TrickFloor2_804AA628::init() {
     field_0x230 = 0;
 }
 
-// FIXME(shotgun): 96.51 %, missing/extra + reloc-name; behaviour near.
+// FIXME(shotgun): 96.90 %, missing/extra + reloc-name; behaviour near.
 // Finds who stands on the floor (fn_8023AF14, the 'SBAL' ball, fn_8023A97C per player), then:
 // 0 reads the tile under it, 2 waits for a rider (isScreenFlagSet_0x34) and drops (tiles 6, state 3) or,
 // for types 4 / 5, waits for all four players to open (state 6), 3 sinks to 1.6384, 4 holds
