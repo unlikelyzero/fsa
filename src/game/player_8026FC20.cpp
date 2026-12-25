@@ -1075,7 +1075,7 @@ void Player_804A6F38::fn_8027B304() {
 // 0x3E8. BgRewrite runs at 0x30C (twice) and the probe points; sound 0x20029; the emitter 0x12B8
 // follows the player and 0x12BC circles it at 20 by the angle 0x11C0 (depths by fn_8024EE0C,
 // heights by fn_8024EE14); the step emitters 0x1378 (tile 0x39) / 0x1374.
-// FIXME: 99.90 %, scheduling+regalloc; behaviour clean.
+// FIXME: 99.92 %, scheduling+regalloc; behaviour clean.
 // The frame shows the walk-to-spot and probe vectors as locals of this function (0xE0, 0xD4,
 // 0xC8, above the emitter's 0xBC) and the tile-test vectors as temporaries (0xB0 down to 0x2C).
 // Left: the direction step loads y before x.
@@ -1204,7 +1204,7 @@ void Player_804A6F38::fn_8027A908() {
 // sound 0x20010, a view shake, 0x344 = 2.5 against the facing, z 2) or, under fn_8022AF5C's
 // alternative, hands the facing on to the group (setPlayerFacing_80230BF4). Pose 2 falls with 0x344 until
 // it lands.
-// FIXME: 97.20 %, scheduling+regalloc; behaviour clean.
+// FIXME: 98.30 %, scheduling+regalloc; behaviour clean.
 // Scheduling and registers only: the original stores the three step floats to
 // the stack before scaling (ours scales z first), and keeps `this` in r30 / the old facing in
 // r31 (ours swaps them).
@@ -1217,7 +1217,10 @@ void Player_804A6F38::fn_8027A1E0() {
     if (mSubPose_0x3fd == 1) {
         f32 speed = field_0xbbc;
         const Vec& dirStep = lbl_8046BC38[mMoveDir_0x3e8];
-        JGeometry::TVec3f step(dirStep.x, dirStep.y, dirStep.z);
+        JGeometry::TVec3f step;
+        step.x = dirStep.x;
+        step.y = dirStep.y;
+        step.z = dirStep.z;
         step.scale(speed);
         if (mPos.z > 0.0f) {
             step.scale(0.7f);
