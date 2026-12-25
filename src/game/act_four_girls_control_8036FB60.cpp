@@ -378,7 +378,7 @@ static inline void camRange(f32 x0, f32 y0, f32 x1, f32 y1) {
 }
 
 // The first state: the lanes finish sliding in; the player standing on the start tile starts it.
-// FIXME(shotgun): 98.95 %, operands; behaviour clean.
+// FIXME(shotgun): 99.91 %, operands; behaviour clean.
 void FourGirlsControl_804AE4B0::fn_803717CC() {
     fn_803721F4();
     if (contains(&field_0x264[field_0x39c], JGeometry::TBox2f(2288.0f, 1712.0f, 2320.0f, 1728.0f))) {
@@ -406,7 +406,7 @@ void FourGirlsControl_804AE4B0::fn_803717CC() {
         field_0x254 = (1696.0f - field_0x248) / 60.0f;
         JGeometry::TBox2f view;
         view = gGameRoot2_8053AB10->field_0x24->mViewBox_0x164;
-        field_0x25c = view.getHeight() * 0.5f;
+        field_0x25c = view.getHeight() / 2.0f;
         field_0x260 = 144.0f - field_0x25c;
         camRange(field_0x244, field_0x248 - field_0x25c, field_0x244, field_0x248 + field_0x25c);
     }
