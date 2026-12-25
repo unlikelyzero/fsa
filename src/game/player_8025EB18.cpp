@@ -1246,7 +1246,7 @@ bool Player_804A6F38::fn_80260C08() {
     return false;
 }
 
-// FIXME: 94.64 %, missing/extra; behaviour clean.
+// FIXME: 99.27 %, missing/extra; behaviour clean.
 // FIXME: missing/extra (16 fewer): TVec2f operator+ temporaries are elided into pos in ours
 // but kept on the stack in the original (sp+0x38, sp+0x28, sp+0x20).
 // Lift another player standing in front (16 along the facing, state 0x11, 'PLAY'): it
@@ -1268,7 +1268,10 @@ bool Player_804A6F38::fn_802604CC() {
     }
     if (fn_8022C0A0(mPlayerNo_0x4)) {
         const Vec& a = lbl_8046B86C[mFacing_0x3dc];
-        JGeometry::TVec3f ahead(a.x, a.y, a.z);
+        JGeometry::TVec3f ahead;
+        ahead.x = a.x;
+        ahead.y = a.y;
+        ahead.z = a.z;
         ahead += mPos;
         ahead.z = 0.0f;
         for (int i = 0; i < 4; i++) {
