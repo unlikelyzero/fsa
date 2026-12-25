@@ -1704,10 +1704,9 @@ void Player_804A6F38::fn_802790C0() {
 // up and returns to state 0 healed to 4 below the maximum; otherwise it slides by 0xD78 and can
 // grab a partner within the box (fn_8023B0F4) to be dragged along (0xD08). fn_8027057C then
 // handles the revive.
-// FIXME: 99.92 %, regalloc-only; behaviour clean.
-// Registers only: the serial 0x49C in r27 (r29 in the original), the view-corner
-// offset's float temporaries (as in player_8025EB18 fn_8025FDD0) and the operand order of the two
-// `-x * 0.5f` products.
+// FIXME: 99.94 %, regalloc-only; behaviour clean.
+// Registers only: the serial 0x49C in r27 (r29 in the original) and the view-corner
+// offset's float temporaries (as in player_8025EB18 fn_8025FDD0).
 void Player_804A6F38::fn_80277F98() {
     u16 tile = getTileCollisionCode_8022461C(&mPos, mLayer_0x3b4);
     if (gGameRoot_8053AAF8->field_0x4c != 11 && field_0xcfc == 1 && !isGrabbing_8025F448() &&
@@ -1972,8 +1971,8 @@ void Player_804A6F38::fn_80277F98() {
             }
         }
         if (field_0xbf0->anyFlag48()) {
-            field_0xd78.x = -field_0xd78.x * 0.5f;
-            field_0xd78.y = -field_0xd78.y * 0.5f;
+            field_0xd78.x = -field_0xd78.x / 2.0f;
+            field_0xd78.y = -field_0xd78.y / 2.0f;
         }
     }
     fn_8027057C();
@@ -3392,8 +3391,7 @@ bool Player_804A6F38::fn_80272DCC(const JGeometry::TBox2f* box, s32 layer, s32 s
     return false;
 }
 
-// FIXME: 99.72 %, regalloc-only; behaviour clean.
-// Registers only: f0 / f1 swapped for p.x / p.y in the inlined containsPoint test. The point loop returns false from inside when all eight points are in the
+// The point loop returns false from inside when all eight points are in the
 // box and breaks out to the slot store (a `for` with a later `i >= 8` test adds a second compare).
 // fn_80272DCC's slot store (without its fn_80249068 test), unless one of the eight points fn_8024B298 gives is inside
 // `box` grown by 2.5 on every side.
