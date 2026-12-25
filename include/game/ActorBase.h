@@ -483,6 +483,7 @@ public:
     // 0x801FF630-0x801FF738; the offset each one touches is in its name
     // when the field is unnamed.
     JGeometry::TVec3f* getPos() { return &mPos; }
+    s32 getLife() const { return mLife; }
     void setPos(const JGeometry::TVec3f& pos) {
         mPos = pos;
         mPrevPos = pos;

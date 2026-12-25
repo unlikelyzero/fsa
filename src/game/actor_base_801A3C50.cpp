@@ -502,7 +502,6 @@ s32 fn_801A4F5C(s32 serial, const JGeometry::TBox2f* box, JGeometry::TVec2f* pos
 // (docs/INLINING.md, pragma rule 1).
 #pragma auto_inline off
 // 0x801A4D74.
-// FIXME(shotgun): 97.95 %, scheduling+regalloc; behaviour clean.
 s32 ActorBase_804A5770::fn_801A4D74(const JGeometry::TBox2f* box, JGeometry::TVec2f* pos) {
     s32 kind = (field_0xb0 >> 8) & 0xF;
     if (kind == 0) {
@@ -517,7 +516,7 @@ s32 ActorBase_804A5770::fn_801A4D74(const JGeometry::TBox2f* box, JGeometry::TVe
     }
     if (kind != 3) {
         if (mHitTimer_0xd8 == 0) {
-            s32 life = mLife - fn_8023B520(player);
+            s32 life = getLife() - fn_8023B520(player);
             mLastAttacker_0x10c = player;
             if (life <= 0) {
                 life = 0;
