@@ -118,7 +118,7 @@ RuleScreen_804B16A8::~RuleScreen_804B16A8() {
     field_0x34 = NULL;
 }
 
-// FIXME(shotgun): 99.43 %, regalloc-only; behaviour clean.
+// FIXME(shotgun): 99.46 %, regalloc-only; behaviour clean.
 void RuleScreen_804B16A8::fn_8043670C(u8 arg) {
     f32 fontSizeW = ((J2DTextBox*)mScreen->search('Tq01'))->mFontSize.x;
     field_0x58 = 0;
@@ -137,7 +137,7 @@ void RuleScreen_804B16A8::fn_8043670C(u8 arg) {
         f32 scale = fontSizeW / 24.0f;
         f32 boxW1 = w1 * scale;
         boxW1 += 24.0f;
-        f32 halfW1 = boxW1 * 0.5f;
+        f32 halfW1 = boxW1 / 2.0f;
         field_0x1c[0]->mPane->move(field_0x1c[0]->field_0x10 - halfW1, field_0x1c[0]->field_0xc);
         field_0x1c[0]->mPane->resize(boxW1, field_0x1c[0]->field_0x1c);
         field_0x1c[1]->mPane->move(field_0x1c[1]->field_0x10 - halfW1, field_0x1c[1]->field_0xc);
@@ -147,7 +147,7 @@ void RuleScreen_804B16A8::fn_8043670C(u8 arg) {
         field_0x69 = lbl_8050EC80.getCurrentFile().field_0x68[0];
         f32 boxW2 = w2 * scale;
         boxW2 += 24.0f;
-        f32 halfW2 = boxW2 * 0.5f;
+        f32 halfW2 = boxW2 / 2.0f;
         field_0x1c[2]->mPane->move(field_0x1c[2]->field_0x10 - halfW2, field_0x1c[2]->field_0xc);
         field_0x1c[2]->mPane->resize(boxW2, field_0x1c[2]->field_0x1c);
         field_0x1c[3]->mPane->move(field_0x1c[3]->field_0x10 - halfW2, field_0x1c[3]->field_0xc);
@@ -158,7 +158,7 @@ void RuleScreen_804B16A8::fn_8043670C(u8 arg) {
         f32 scale = fontSizeW / 24.0f;
         f32 boxW1 = w1 * scale;
         boxW1 += 24.0f;
-        f32 halfW1 = boxW1 * 0.5f;
+        f32 halfW1 = boxW1 / 2.0f;
         field_0x1c[0]->mPane->move(field_0x1c[0]->field_0x10 - halfW1, field_0x1c[0]->field_0xc);
         field_0x1c[0]->mPane->resize(boxW1, field_0x1c[0]->field_0x1c);
         field_0x1c[1]->mPane->move(field_0x1c[1]->field_0x10 - halfW1, field_0x1c[1]->field_0xc);
@@ -168,7 +168,7 @@ void RuleScreen_804B16A8::fn_8043670C(u8 arg) {
         field_0x69 = lbl_8050EC80.getCurrentFile().field_0x5e[1];
         f32 boxW2 = w2 * scale;
         boxW2 += 24.0f;
-        f32 halfW2 = boxW2 * 0.5f;
+        f32 halfW2 = boxW2 / 2.0f;
         field_0x1c[2]->mPane->move(field_0x1c[2]->field_0x10 - halfW2, field_0x1c[2]->field_0xc);
         field_0x1c[2]->mPane->resize(boxW2, field_0x1c[2]->field_0x1c);
         field_0x1c[3]->mPane->move(field_0x1c[3]->field_0x10 - halfW2, field_0x1c[3]->field_0xc);
@@ -178,7 +178,7 @@ void RuleScreen_804B16A8::fn_8043670C(u8 arg) {
         field_0x6a = lbl_8050EC80.getCurrentFile().field_0x68[1];
         f32 boxW3 = w3 * scale;
         boxW3 += 24.0f;
-        f32 halfW3 = boxW3 * 0.5f;
+        f32 halfW3 = boxW3 / 2.0f;
         field_0x1c[4]->mPane->move(field_0x1c[4]->field_0x10 - halfW3, field_0x1c[4]->field_0xc);
         field_0x1c[4]->mPane->resize(boxW3, field_0x1c[4]->field_0x1c);
         field_0x1c[5]->mPane->move(field_0x1c[5]->field_0x10 - halfW3, field_0x1c[5]->field_0xc);
@@ -394,7 +394,7 @@ void RuleScreen_804B16A8::fn_80435E20() {
 }
 
 
-// FIXME: 99.77 %, scheduling+regalloc; behaviour clean.
+// FIXME: 99.82 %, scheduling+regalloc; behaviour clean.
 void RuleScreen_804B16A8::fn_80434724() {
     f32 fontSizeW = ((J2DTextBox*)mScreen->search('Ta01'))->mFontSize.x;
     f32 scale = fontSizeW / lbl_8053AD78->mFont->getCellWidth();
@@ -413,7 +413,7 @@ void RuleScreen_804B16A8::fn_80434724() {
         mScreen->search('Prba02')->setAlpha(0x78);
         mScreen->search('Prba03')->setAlpha(0x46);
         mScreen->search('Prba04')->setAlpha(0x46);
-        field_0x40 = (mScreen->search('Ta01')->getWidth() - field_0x48 * scale) * 0.5f;
+        field_0x40 = (mScreen->search('Ta01')->getWidth() - field_0x48 * scale) / 2.0f;
         field_0x3c = mScreen->search('Tq01')->getBounds()->i.y - mScreen->search('Tq02')->getBounds()->i.y;
         field_0x44 = mScreen->search('Ta01')->getBounds()->i.y - mScreen->search('Ta02')->getBounds()->i.y;
         if (field_0x6c == 1) {
@@ -439,7 +439,7 @@ void RuleScreen_804B16A8::fn_80434724() {
         mScreen->search('Prba04')->setAlpha(0x78);
         mScreen->search('Prba01')->setAlpha(0x46);
         mScreen->search('Prba02')->setAlpha(0x46);
-        field_0x40 = (mScreen->search('Ta02')->getWidth() - field_0x4c * scale) * 0.5f;
+        field_0x40 = (mScreen->search('Ta02')->getWidth() - field_0x4c * scale) / 2.0f;
         field_0x3c = 0.0f;
         field_0x44 = 0.0f;
         if (field_0x6c == 1) {
@@ -472,7 +472,7 @@ void RuleScreen_804B16A8::fn_80434724() {
             mScreen->search('Prba04')->setAlpha(0x46);
             mScreen->search('Prba01')->setAlpha(0x46);
             mScreen->search('Prba02')->setAlpha(0x46);
-            field_0x40 = (mScreen->search('Ta03')->getWidth() - field_0x50 * scale) * 0.5f;
+            field_0x40 = (mScreen->search('Ta03')->getWidth() - field_0x50 * scale) / 2.0f;
             field_0x3c = mScreen->search('Tq02')->getBounds()->i.y - mScreen->search('Tq03')->getBounds()->i.y;
             field_0x44 = mScreen->search('Ta02')->getBounds()->i.y - mScreen->search('Ta03')->getBounds()->i.y;
         }
