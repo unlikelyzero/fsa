@@ -13,6 +13,7 @@
 #include "game/SpriteParams.h"
 #include "game/act/act_boulder_800F46C0.h"
 #include "game/act/act_stone_arrghus_800F7FCC.h"
+#include "game/BoxTest.h"
 
 // Offsets (x, y) of the four tiles checked around a landing boulder.
 const f32 lbl_80463678[8] = {
@@ -102,7 +103,7 @@ void Boulder_8049C4C0::init() {
     }
 }
 
-// FIXME(shotgun): 99.17 %, operands + reloc-name; behaviour clean.
+// FIXME(shotgun): 99.48 %, operands + reloc-name; behaviour clean.
 // still differs: two vector stack slots are swapped and 8.0f is pooled before -0.5f; both go away when the k loop
 // is a plain function defined below this one (single call site, so not written that way).
 void Boulder_8049C4C0::fn_800F5E08() {
@@ -122,18 +123,15 @@ void Boulder_8049C4C0::fn_800F5E08() {
         }
         for (s32 i = 0; i < 4; i++) {
             if (getPlayerLayer_8023DE58(i) == getField_0x4()) {
-                f32 x0 = mBox.i.x + mPos.x;
-                f32 y0 = mBox.i.y + mPos.y;
-                f32 x1 = mBox.f.x + mPos.x;
-                f32 y1 = mBox.f.y + mPos.y;
+                JGeometry::TBox2f box = mBox;
+                box.i.x += mPos.x;
+                box.i.y += mPos.y;
+                box.f.x += mPos.x;
+                box.f.y += mPos.y;
                 for (s32 j = 0; j < 8; j++) {
                     JGeometry::TVec3f p;
                     fn_8022E088(i, j, &p);
-                    bool inside = false;
-                    if (p.x >= x0 && p.y >= y0 && p.x < x1 && p.y < y1) {
-                        inside = true;
-                    }
-                    if (inside) {
+                    if (containsPoint(box, p)) {
                         fn_8022DF48(i);
                         break;
                     }
@@ -204,7 +202,7 @@ void Boulder_8049C4C0::fn_800F5E08() {
     }
 }
 
-// FIXME(shotgun): 99.47 %, missing/extra; behaviour clean.
+// FIXME(shotgun): 99.65 %, missing/extra; behaviour clean.
 void Boulder_8049C4C0::fn_800F555C() {
     JGeometry::TBox2f box(mPos.x - 16.0f, mPos.y - 16.0f, mPos.x + 16.0f, mPos.y + 16.0f);
     s32 anyPlayer = 0;
@@ -356,18 +354,15 @@ void Boulder_8049C4C0::fn_800F555C() {
     } else {
         for (s32 i = 0; i < 4; i++) {
             if (getPlayerLayer_8023DE58(i) == getField_0x4()) {
-                f32 x0 = mBox.i.x + mPos.x;
-                f32 y0 = mBox.i.y + mPos.y;
-                f32 x1 = mBox.f.x + mPos.x;
-                f32 y1 = mBox.f.y + mPos.y;
+                JGeometry::TBox2f box = mBox;
+                box.i.x += mPos.x;
+                box.i.y += mPos.y;
+                box.f.x += mPos.x;
+                box.f.y += mPos.y;
                 for (s32 j = 0; j < 8; j++) {
                     JGeometry::TVec3f p;
                     fn_8022E088(i, j, &p);
-                    bool inside = false;
-                    if (p.x >= x0 && p.y >= y0 && p.x < x1 && p.y < y1) {
-                        inside = true;
-                    }
-                    if (inside) {
+                    if (containsPoint(box, p)) {
                         fn_8022DF48(i);
                         break;
                     }
