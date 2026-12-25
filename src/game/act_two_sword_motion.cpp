@@ -20,7 +20,7 @@ static const f32 lbl_80471AE0[16][3] = {
 // The step's offset along the swing: the loop index minus half of (phase - 1),
 // computed from field_0x278 after each call (the original reloads it there).
 static inline f32 swingPhase(s32 index, s32 phase) {
-    return (f32)index - ((f32)phase - 1.0f) * 0.5f;
+    return (f32)index - ((f32)phase - 1.0f) / 2.0f;
 }
 
 TwoSwordMotion_804ABA90::~TwoSwordMotion_804ABA90() {
@@ -132,8 +132,6 @@ bool TwoSwordMotion_804ABA90::isBlocked_0x4C(s32 layer, const JGeometry::TVec3f*
     return fn_802265DC(pos, layer, true);
 }
 
-// FIXME: 99.84 %, regalloc-only; behaviour clean.
-// Float registers of the three swingPhase computations differ (f2/f3/f4).
 void TwoSwordMotion_804ABA90::update() {
     switch (field_0x230) {
     case 0:
