@@ -1367,7 +1367,7 @@ config.libs = [
         Object(Matching, "game/act_rotating_skull_802B214C.cpp"),
         Object(Matching, "game/act_spotlight_se.cpp"),
         Object(NonMatching, "game/act_environment_switch_control_802B3674.cpp"),
-        Object(NonMatching, "game/act_stone_disguised_npc.cpp"),
+        Object(Matching, "game/act_stone_disguised_npc.cpp"),
         Object(NonMatching, "game/act_liftable_wood.cpp"),
         Object(Matching, "game/act_switch_or.cpp"),
         Object(NonMatching, "game/act_reaper_shinigami_802B7C78.cpp"),

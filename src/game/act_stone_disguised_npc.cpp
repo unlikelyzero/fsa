@@ -25,7 +25,6 @@ void NPCDisguisedAsAStone_804A8750::init() {
     mState = 0;
 }
 
-// FIXME: 99.82 %, regalloc-only; behaviour clean.
 void NPCDisguisedAsAStone_804A8750::update() {
     switch (mState) {
     case 0: {
@@ -35,9 +34,7 @@ void NPCDisguisedAsAStone_804A8750::update() {
         if (field_0x24c >= 0) {
             field_0x234 = field_0x238 = field_0x23c = 0.0f;
             JGeometry::TVec3f playerPos = *getPlayerPos_8023E724(field_0x24c);
-            f32 dx = playerPos.x - mPos.x;
-            f32 dy = playerPos.y - mPos.y;
-            if (__fabsf(dx) > __fabsf(dy)) {
+            if (__fabsf(playerPos.x - mPos.x) > __fabsf(playerPos.y - mPos.y)) {
                 if (playerPos.x < mPos.x) {
                     field_0x234 = 2.0f;
                 } else {
