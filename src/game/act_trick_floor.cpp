@@ -194,7 +194,7 @@ static inline void spawnDust(TrickFloor_804A83A0* self, s32 a) {
 // Who stands on the floor, then: 0 reads the tile under it, 1 waits for the switch,
 // 2 waits for a rider (kinds 4/5: all four players) and drops, 3 sinks, 4 holds while
 // ridden, 5 rises back and restores the tiles, 6 / 7 fall away, 8 stays down.
-// FIXME: 96.76 %, missing/extra + reloc-name; behaviour near.
+// FIXME: 97.59 %, missing/extra + reloc-name; behaviour near.
 void TrickFloor_804A83A0::update() {
     JGeometry::TVec3f savedPos = mPos;
     JGeometry::TVec2f p;
@@ -403,7 +403,10 @@ void TrickFloor_804A83A0::update() {
                 field_0x248 = -3.2f;
                 field_0x230 = 8;
                 getGameView_802D6A9C()->fn_802D79E8(mLayer_0x4, 8.0f, 0.0f, true);
-                JGeometry::TVec3f pos(48.0f + (96.0f + mPos.x), 48.0f + mPos.y, 0.0f);
+                JGeometry::TVec3f pos;
+                pos.x = 48.0f + (96.0f + mPos.x);
+                pos.y = 48.0f + mPos.y;
+                pos.z = 0.0f;
                 spawnEmitter_8013CC50(mLayer_0x4, &pos, 0x263, 0, 0, NULL, NULL, true, 1.0f);
                 if (field_0x234 == 4) {
                     const char* name = getGameView_802D6A9C()->getStageBgName_802D9C4C();
@@ -441,7 +444,7 @@ void TrickFloor_804A83A0::update() {
 // The hole picture "otosiana_bg_s.bti" under the floor (scaled per type), then the floor's two
 // halves tilted by field_0x248 (the left one about its edge, the right one mirrored); types 4 / 5
 // draw the ground or the house instead while falling.
-// FIXME: 99.17 %, scheduling+regalloc; behaviour clean.
+// FIXME: 99.31 %, scheduling+regalloc; behaviour clean.
 void TrickFloor_804A83A0::draw() {
     SpriteParams_801F5AE0 sp;
     sp.field_0x1c = -1;
