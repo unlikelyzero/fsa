@@ -62,14 +62,14 @@ static inline void scrollTo(JGeometry::TVec2f pos) {
 // The signed 7-bit offsets of mSpawnParam_0x90 (bits 16-22 with sign bit 23, bits 8-14 with sign
 // bit 15), in tiles.
 static inline s32 offsetX(u32 f) {
-    s32 v = (f >> 16) & 0x7F;
+    s32 v = (f & 0x7F0000) >> 16;
     if (f & 0x800000) {
         v = -v;
     }
     return v;
 }
 static inline s32 offsetY(u32 f) {
-    s32 v = (f >> 8) & 0x7F;
+    s32 v = (f & 0x7F00) >> 8;
     if (f & 0x8000) {
         v = -v;
     }
@@ -85,7 +85,7 @@ static inline s32 kind(u32 f) {
     return f & 0xF;
 }
 
-// FIXME(shotgun): 98.45 %, missing/extra; behaviour drift.
+// FIXME(shotgun): 98.61 %, missing/extra; behaviour drift.
 // Still differs: the original loads 16.0f once for both scrollTo coordinates (kinds 4-7) and keeps
 // mSpawnParam_0x90 & 0x80 for all three field4 tests; r30 / r31 swapped in scrollTo.
 // The four-player gate sequence: 0 waits until every player stands in mBox (on this layer),
