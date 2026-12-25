@@ -86,8 +86,8 @@ bool OctorokRock_8049F5D8::isBlocked_0x4C(s32 layer, const JGeometry::TVec3f* po
     return false;
 }
 
-// FIXME: 99.92 %, regalloc-only; behaviour clean.
 void OctorokRock_8049F5D8::update() {
+    s32 target;
     s32 facing;
     u8 blocked = 0;
     mPos += mVel_0x3c;
@@ -190,7 +190,7 @@ void OctorokRock_8049F5D8::update() {
     case 5:
     case 6: {
         field_0xb0 = 0;
-        s32 target = field_0x258;
+        target = field_0x258;
         if (target >= 0) {
             ActorBase_804A5770* actor = getActorManager_801F856C()->findActorBySerial_801F666C(target);
             if (actor != NULL) {
