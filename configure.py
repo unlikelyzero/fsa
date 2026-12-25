@@ -1155,7 +1155,7 @@ config.libs = [
         Object(NonMatching, "game/act_buzz_blob.cpp"),
         Object(Matching, "game/act_deadrock.cpp"),
         Object(NonMatching, "game/act_recovery_heart.cpp"),
-        Object(NonMatching, "game/act_octorok_rock.cpp"),
+        Object(Matching, "game/act_octorok_rock.cpp"),
         Object(NonMatching, "game/act_big_moldorm_80147B50.cpp"),
         Object(NonMatching, "game/act_bomb.cpp"),
         Object(NonMatching, "game/act_hinox.cpp"),

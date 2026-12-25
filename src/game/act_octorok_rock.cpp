@@ -251,7 +251,6 @@ void OctorokRock_8049F5D8::update() {
     }
 }
 
-// FIXME: 94.51 %, scheduling+regalloc; behaviour clean.
 void OctorokRock_8049F5D8::draw() {
     SpriteParams_801F5AE0 params;
     params.field_0x10.a = field_0x248;
@@ -263,7 +262,10 @@ void OctorokRock_8049F5D8::draw() {
             // Order of the box copy's loads and stores still differs.
             JGeometry::TBox2f box;
             box = view->mVisibleBox;
-            JGeometry::TVec3f pos(mPos.x, mPos.y, mPos.z);
+            JGeometry::TVec3f pos;
+            pos.x = mPos.x;
+            pos.y = mPos.y;
+            pos.z = mPos.z;
             pos.x += box.i.x;
             pos.y += box.i.y;
             drawSobSprite_801EF574("enemy_gc_sob.bin", 0x25, &pos, &params);
