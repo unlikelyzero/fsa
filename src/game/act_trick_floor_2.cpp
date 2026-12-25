@@ -142,7 +142,7 @@ void TrickFloor2_804AA628::init() {
     field_0x230 = 0;
 }
 
-// FIXME(shotgun): 96.90 %, missing/extra + reloc-name; behaviour near.
+// FIXME(shotgun): 97.77 %, missing/extra + reloc-name; behaviour near.
 // Finds who stands on the floor (fn_8023AF14, the 'SBAL' ball, fn_8023A97C per player), then:
 // 0 reads the tile under it, 2 waits for a rider (isScreenFlagSet_0x34) and drops (tiles 6, state 3) or,
 // for types 4 / 5, waits for all four players to open (state 6), 3 sinks to 1.6384, 4 holds
@@ -372,7 +372,10 @@ void TrickFloor2_804AA628::update() {
                 field_0x248 = -3.2f;
                 field_0x230 = 8;
                 getGameView_802D6A9C()->fn_802D79E8(mLayer_0x4, 8.0f, 0.0f, true);
-                JGeometry::TVec3f pos(48.0f + (96.0f + mPos.x), 48.0f + mPos.y, 0.0f);
+                JGeometry::TVec3f pos;
+                pos.x = 48.0f + (96.0f + mPos.x);
+                pos.y = 48.0f + mPos.y;
+                pos.z = 0.0f;
                 spawnEmitter_8013CC50(mLayer_0x4, &pos, 0x263, 0, 0, NULL, NULL, true, 1.0f);
                 if (mType == 4) {
                     const char* name = getGameView_802D6A9C()->getStageBgName_802D9C4C();
@@ -421,7 +424,7 @@ void TrickFloor2_804AA628::update() {
     }
 }
 
-// FIXME(shotgun): 97.41 %, missing/extra; behaviour clean.
+// FIXME(shotgun): 97.54 %, missing/extra; behaviour clean.
 // The hole picture "otosiana_bg_s.bti" under the floor (scaled per type), then the floor's two
 // halves tilted by field_0x248 (the left one about its edge, the right one mirrored); types 4 / 5
 // draw the ground or the house instead while falling.
