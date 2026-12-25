@@ -83,13 +83,13 @@ Hinox_8049F9B4::~Hinox_8049F9B4() {
     }
 }
 
-// FIXME(shotgun): 99.94 %, scheduling; behaviour clean.
 void Hinox_8049F9B4::vfunc_0x44() {
     s32 serial = field_0x250;
     if (serial >= 0) {
         ActorBase_804A5770* held = getActorManager_801F856C()->findActorBySerial_801F666C(serial);
         if (held != NULL) {
-            JGeometry::TVec3f vel(0.0f, 0.0f, 0.0f);
+            JGeometry::TVec3f vel;
+            vel.zero();
             vel.z = 3.0f;
             held->mVel_0x3c = vel;
             field_0x250 = -1;
