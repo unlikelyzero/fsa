@@ -65,7 +65,7 @@ void PrincessZeldaSpawnerEscape_804A3698::init() {
 }
 
 // 0x801B29EC.
-// FIXME(shotgun): 99.62 %, different; behaviour near.
+// FIXME(shotgun): 99.89 %, different; behaviour near.
 // Still differs: the actor loop's second zero is a register copy (mr) in the original, and registers and stack slots.
 void PrincessZeldaSpawnerEscape_804A3698::update() {
     s32 i;
@@ -191,7 +191,9 @@ void PrincessZeldaSpawnerEscape_804A3698::update() {
             if (obj != NULL && obj->field_0x94 == 0) {
                 obj->field_0x25c = 1;
                 JGeometry::TVec3f pos = mPos;
-                obj->mHomePos.set(pos.x, pos.y, pos.z);
+                obj->mHomePos.x = pos.x;
+                obj->mHomePos.y = pos.y;
+                obj->mHomePos.z = pos.z;
                 field_0x310 = serial;
                 switch (obj->mKind) {
                 case 4:
