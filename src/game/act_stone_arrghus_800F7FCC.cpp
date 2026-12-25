@@ -672,7 +672,7 @@ void StoneArrghus_8049C718::fn_800FB6E0(s32 mode) {
     field_0x264 = 0;
 }
 
-// FIXME(shotgun): 99.75 %, regalloc-only; behaviour clean.
+// FIXME(shotgun): 99.79 %, regalloc-only; behaviour clean.
 void StoneArrghus_8049C718::fn_800FB32C() {
     fn_800FA1A4();
     if (mCooldown != 0) {
@@ -1251,7 +1251,7 @@ void StoneArrghusChildPuff_8049C678::fn_800F9170() {
     }
 }
 
-// FIXME(shotgun): 88.45 %, missing/extra + reloc-name; behaviour drift.
+// FIXME(shotgun): 90.50 %, missing/extra + reloc-name; behaviour drift.
 void StoneArrghusChildPuff_8049C678::fn_800F8BAC() {
     StoneArrghus_8049C718* parent = mParent;
     if (parent->mSlotUsed[mIndex] != 0) {
@@ -1273,7 +1273,9 @@ void StoneArrghusChildPuff_8049C678::fn_800F8BAC() {
                                    10.0f + parent->mPos.z);
         f32 speed = 0.36f - 0.032f * (f32)((parent->mSlot >> 1) + 1);
         mFlag249 = 1;
-        mVel_0x3c.set(mPos.x, mPos.y, mPos.z);
+        mVel_0x3c.x = mPos.x;
+        mVel_0x3c.y = mPos.y;
+        mVel_0x3c.z = mPos.z;
         moveToward(mPos, target, speed);
         mVel_0x3c.sub(mPos);
         mVel_0x3c.scale(-0.5f);
