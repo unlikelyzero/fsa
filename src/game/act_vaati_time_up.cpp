@@ -10,15 +10,14 @@
 #include "game/cls_804AE9B0.h"
 #include "game/act/act_vaati_time_up.h"
 
-// FIXME: 99.52 %, scheduling+regalloc; behaviour clean.
-// mPos.y's sum takes f4/f5 where the original uses f5/f6, and the epilogue
-// reloads r0 and r31 in the other order.
+// FIXME: 99.92 %, scheduling; behaviour clean.
+// The epilogue reloads r0 and r31 in the other order.
 void VaatiTimeUp_804ACCC0::init() {
     cls_801EBA14 rec;
 
     mViewBox = getGameView_802D6A9C()->mVisibleBox;
     mPos.x = 64.0f + mViewBox.f.x;
-    mPos.y = (mViewBox.i.y + mViewBox.f.y) * 0.5f + 96.0f;
+    mPos.y = (mViewBox.i.y + mViewBox.f.y) / 2.0f + 96.0f;
     mPos.z = 100.0f;
     rec.field_0x0 = 1;
     rec.field_0x4 = 1;
