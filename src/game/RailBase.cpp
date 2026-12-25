@@ -199,21 +199,20 @@ JGeometry::TVec3f cls_800FE3EC::fn_800FDC70(JGeometry::TVec3f pos, s32 arg4, u8 
     return diff;
 }
 
-// FIXME(shotgun): 99.88 %, operands; behaviour clean.
-// (only stack slots differ: the original's target point is the by-value result of an inlined getter - the body of
-// getRailPointPos_800FE294 - copied into dest, so its temporary sits below dir and dest)
 // 0x800FD998
 JGeometry::TVec3f cls_800FE3EC::fn_800FD998(JGeometry::TVec3f pos, s32 step, s32 steps, u8 index) {
     JGeometry::TVec3f diff;
     JGeometry::TVec3f prev;
     JGeometry::TVec3f mid;
+    JGeometry::TVec3f dest;
+    JGeometry::TVec3f dir;
     JGeometry::TVec3f target;
     if (index == 0xFF) {
         target = field_0x4[field_0x3]->mPos;
     } else {
         target = field_0x4[index]->mPos;
     }
-    JGeometry::TVec3f dest = target;
+    dest = target;
     mid.add(pos, dest);
     mid.scale(0.5f);
     diff.sub(dest, pos);
@@ -226,7 +225,6 @@ JGeometry::TVec3f cls_800FE3EC::fn_800FD998(JGeometry::TVec3f pos, s32 step, s32
         return diff;
     }
     u16 angle = 0x8000 / steps;
-    JGeometry::TVec3f dir;
     dir.sub(pos, mid);
     dir.normalize();
     const JMath::TSinCosTable<11, f32>& sincos = JMath::sincosTable_;
