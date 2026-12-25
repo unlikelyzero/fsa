@@ -708,8 +708,6 @@ s32 ActorManager_804A5800::fn_801F7464(s32 layer, s32 excludeSerial) const {
 }
 
 // The 16.0f literal is lbl_8053F820 once the pool before it is complete.
-// FIXME: 99.62 %, regalloc-only; behaviour clean.
-// FIXME: regalloc-only (f2/f3 swapped for mPos.y and dy); behaviour clean.
 s32 ActorManager_804A5800::fn_801F732C(s32 layer, const JGeometry::TVec3f* center,
                                        const JGeometry::TVec3f* from, s32 excludeSerial,
                                        f32 radius) const {
@@ -718,14 +716,14 @@ s32 ActorManager_804A5800::fn_801F732C(s32 layer, const JGeometry::TVec3f* cente
     s32 serial = -1;
     for (s32 i = 0; i < mActorEnd; i++) {
         if (mActors[i] != NULL && mActors[i]->mAlive && layer == mActors[i]->mLayer_0x4 &&
-            excludeSerial != mActors[i]->mSerial && mActors[i]->mPos.z <= 16.0f &&
+            excludeSerial != mActors[i]->mSerial && mActors[i]->getPos()->z <= 16.0f &&
             fn_801CC9B0(mActors[i]))
         {
-            if (square(mActors[i]->mPos.x - center->x) + square(mActors[i]->mPos.y - center->y) <=
+            if (square(mActors[i]->getPos()->x - center->x) + square(mActors[i]->getPos()->y - center->y) <=
                 radiusSq)
             {
                 f32 dist =
-                    square(mActors[i]->mPos.x - from->x) + square(mActors[i]->mPos.y - from->y);
+                    square(mActors[i]->getPos()->x - from->x) + square(mActors[i]->getPos()->y - from->y);
                 if (dist < best) {
                     best = dist;
                     serial = mActors[i]->mSerial;
