@@ -617,7 +617,6 @@ void StoneArrghus_8049C718::fn_800FBA14() {
     }
 }
 
-// FIXME(shotgun): 99.84 %, operands; behaviour clean.
 void StoneArrghus_8049C718::fn_800FB6E0(s32 mode) {
     u16 angle = 0;
     f32 dist = 0.0f;
@@ -632,8 +631,11 @@ void StoneArrghus_8049C718::fn_800FB6E0(s32 mode) {
         } else {
             ActorBase_804A5770* a = getActorManager_801F856C()->findActorBySerial_801F666C(mPartner[0]);
             ActorBase_804A5770* b = getActorManager_801F856C()->findActorBySerial_801F666C(mPartner[1]);
-            JGeometry::TVec3f da = mPos;
-            JGeometry::TVec3f db = mPos;
+            // db is declared before da to match (their stack slots).
+            JGeometry::TVec3f db;
+            JGeometry::TVec3f da;
+            da = mPos;
+            db = mPos;
             da.sub(a->mPos);
             db.sub(b->mPos);
             f32 lenA = PSVECMag((Vec*)&da);
