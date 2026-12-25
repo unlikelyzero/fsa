@@ -78,7 +78,7 @@ void FrostareChildFrosteye_804A4EE8::init() {
     }
 }
 
-// FIXME(shotgun): 85.21 %, missing/extra; behaviour near.
+// FIXME(shotgun): 85.26 %, missing/extra; behaviour near.
 void FrostareChildFrosteye_804A4EE8::fn_801DB9CC() {
     if (randInt_801CD664(2) == 0) {
         mFlags &= ~0x2000;
@@ -166,7 +166,6 @@ void FrostareChildFrosteye_804A4EE8::fn_801DB950(s32 state) {
 }
 #pragma auto_inline reset
 
-// FIXME(shotgun): 99.63 %, regalloc-only; behaviour clean.
 void FrostareChildFrosteye_804A4EE8::fn_801DB6C8() {
     if (field_0x16c == -1) {
         JGeometry::TVec3f p;
@@ -184,7 +183,9 @@ void FrostareChildFrosteye_804A4EE8::fn_801DB6C8() {
         target.y += field_0x2b8;
     } else {
         JGeometry::TVec3f* p = &mPlayerPos_0x1ac[mTargetPlayer];
-        JGeometry::TVec2f player(p->x, p->y);
+        JGeometry::TVec2f player;
+        player.x = p->x;
+        player.y = p->y;
         JGeometry::TVec2f away(mSearchPos.x - player.x, mSearchPos.y - player.y);
         if (away.isZero()) {
             away.set(0.0f, -1.0f);
