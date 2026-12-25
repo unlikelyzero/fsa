@@ -2466,10 +2466,6 @@ void Player_804A6F38::fn_8027F16C() {
     }
 }
 
-// FIXME: 99.94 %, regalloc-only; behaviour clean.
-// regalloc only: in the epsilon compare the original loads __float_epsilon into f0 before the
-// 32.0f constant (f2) and keeps the difference in f0 / -epsilon in f3; ours uses f1-f4. In the 0.0f test the
-// fcmpu operands are swapped (f1, f0 in the original).
 void Player_804A6F38::fn_8027EEB4() {
     if ((!hasLeader_80240808() || !fn_80234ECC(getLeader_80240644())) && isPushing_80250D30()) {
         requestState_80251AEC(13);
@@ -2477,7 +2473,7 @@ void Player_804A6F38::fn_8027EEB4() {
                field_0xbf0->field_0xa0 == 0) {
         requestState_80251AEC(0);
         mWalkAnimCounter_0x3f8 = 0;
-    } else if (field_0xbf0->field_0xb7 != 0 && fn_8022C6AC(mPlayerNo_0x4) == 0.0f && field_0xbf0->field_0xa0 == 0) {
+    } else if (field_0xbf0->field_0xb7 != 0 && !fn_8022C6AC(mPlayerNo_0x4) && field_0xbf0->field_0xa0 == 0) {
         mWalkAnimCounter_0x3f8 = 0;
     } else if (field_0xbf0->field_0xb7 == 0 &&
                epsilonEquals(mPos, mLastPos_0x14, JGeometry::TUtilf::epsilon()) &&
