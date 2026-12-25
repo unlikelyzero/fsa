@@ -57,7 +57,7 @@ void ExtendingLift_804A78B0::init() {
     field_0x240 = static_cast<const ResTIMG*>(gGameRoot_8053AAF8->field_0xa4->getResource('????', lbl_8053A198[0]));
     mLife = 0;
 
-    switch ((mSpawnParam_0x90 >> 12) & 0x1F) {
+    switch ((mSpawnParam_0x90 & 0x1F000) >> 12) {
     case 0:
         break;
     case 1:
@@ -70,7 +70,7 @@ void ExtendingLift_804A78B0::init() {
         break;
     }
 
-    if ((s32)((mSpawnParam_0x90 >> 12) & 0x1F) < 2) {
+    if ((s32)((mSpawnParam_0x90 & 0x1F000) >> 12) < 2) {
         field_0x238.set(0.0f, 16.0f * (s32)((mSpawnParam_0x90 >> 7) & 0x1F));
     } else {
         field_0x238.set(16.0f * (s32)((mSpawnParam_0x90 >> 7) & 0x1F), 0.0f);
@@ -80,7 +80,7 @@ void ExtendingLift_804A78B0::init() {
     field_0x244 = 0;
 }
 
-// FIXME: 95.82 %, scheduling+regalloc; behaviour clean.
+// FIXME: 95.97 %, scheduling+regalloc; behaviour clean.
 // Instruction order and float registers around the field_0x230 divides still differ.
 void ExtendingLift_804A78B0::update() {
     if (isScreenFlagSet_0x34()) {
@@ -98,7 +98,7 @@ void ExtendingLift_804A78B0::update() {
     }
 
     if (field_0x244) {
-        if ((s32)((mSpawnParam_0x90 >> 12) & 0x1F) < 2) {
+        if ((s32)((mSpawnParam_0x90 & 0x1F000) >> 12) < 2) {
             field_0x238.x += 1.0f;
             if (field_0x238.x >= 16 * (s32)((mSpawnParam_0x90 >> 17) & 0x1F)) {
                 field_0x238.x = 16 * (s32)((mSpawnParam_0x90 >> 17) & 0x1F);
@@ -110,7 +110,7 @@ void ExtendingLift_804A78B0::update() {
             }
         }
     } else {
-        if ((s32)((mSpawnParam_0x90 >> 12) & 0x1F) < 2) {
+        if ((s32)((mSpawnParam_0x90 & 0x1F000) >> 12) < 2) {
             field_0x238.x -= 1.0f;
             if (field_0x238.x <= 0.0f) {
                 field_0x238.x = 0.0f;
@@ -128,7 +128,7 @@ void ExtendingLift_804A78B0::update() {
     oldCenter.y = (mBox.i.y - mBox.f.y) * 0.5f + mBox.f.y;
     oldCenter.z = 0.0f;
 
-    switch ((mSpawnParam_0x90 >> 12) & 0x1F) {
+    switch ((mSpawnParam_0x90 & 0x1F000) >> 12) {
     case 0:
         mBox.set(0.0f, 3.0f, field_0x238.x, field_0x238.y - 3.0f);
         break;
@@ -166,7 +166,7 @@ void ExtendingLift_804A78B0::draw() {
     params.field_0x1d = -1;
 
     Mtx mtx;
-    switch ((mSpawnParam_0x90 >> 12) & 0x1F) {
+    switch ((mSpawnParam_0x90 & 0x1F000) >> 12) {
     case 0:
         PSMTXTrans(mtx,
                    (field_0x240->mSizeX * field_0x230.x) / 2.0f,
