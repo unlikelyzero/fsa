@@ -648,9 +648,6 @@ u16 fn_8023D21C(s32 player, s32 viewer) {
 // The screen y (y - z) of player `player` in its layer's view box, relative to
 // `viewer`'s fn_8023CD74; 0xE0 outside [-0x30, 0xD0) or without either player, 0
 // without the manager.
-// FIXME: 99.84 %, regalloc-only; behaviour clean.
-// regalloc only: the box lives in r30 and the first position in r31
-// in the original (swapped in ours).
 u16 fn_8023CEAC(s32 player, s32 viewer) {
     if (gPlayerManager_8053AC90 == NULL) {
         return 0;
@@ -661,7 +658,8 @@ u16 fn_8023CEAC(s32 player, s32 viewer) {
     if (!isPlayerActive_8023F264(viewer)) {
         return 0xE0;
     }
-    JGeometry::TBox2f* box = layerBox(getPlayerLayer_8023DE58(player));
+    s32 layer = getPlayerLayer_8023DE58(player);
+    JGeometry::TBox2f* box = layerBox(layer);
     s32 y = (s32)(getPlayerPos_8023E724(player)->y - getPlayerPos_8023E724(player)->z - box->i.y) -
             fn_8023CD74(viewer);
     if (y >= -0x30 && y < 0xD0) {
