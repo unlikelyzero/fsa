@@ -67,11 +67,9 @@ void pool_8053CE10(JPADrawInfo& info);
 
 cls_8049F184::~cls_8049F184() {}
 
-// FIXME: 97.7. Regalloc only: the original keeps gGameRoot2_8053AB10 in r3 and loads the effect
-// system into r4 first; here the root is in r4 and the camera comes in r5.
 void cls_8049F184::drawAfter(JPABaseEmitter* emitter) {
     GameRoot2_8049F108* root = gGameRoot2_8053AB10;
-    root->field_0x24->mDrawInfo_0xe4.getCamMtx(root->field_0x28->mEmitterManager->pWd->mPosCamMtx);
+    root->field_0x24->mDrawInfo_0xe4.getCamMtx(root->field_0x28->getEmitterManager()->pWd->mPosCamMtx);
 }
 
 // Projects the particles: scales the manager's camera matrix by 1/sqrt 2 in y and z and moves
