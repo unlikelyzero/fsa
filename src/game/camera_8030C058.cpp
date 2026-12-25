@@ -78,8 +78,6 @@ void Camera_804AA9E4::fn_8030E5BC() {
 // The per-frame update: picks the table entry for the pending request (flags 0x178-0x17B), lets
 // fn_8030CD18 work out the target box and depth, blends towards it while a transition is armed,
 // sets the view (fn_8030CB10) and the zoom, and tells the audio manager where the camera is.
-// FIXME(shotgun): 99.94 %, scheduling+regalloc; behaviour clean.
-// (audio center construction)
 void Camera_804AA9E4::fn_8030E154() {
     JGeometry::TBox2f target;
     JGeometry::TBox2f box = mVisibleBox_0x154;
@@ -152,9 +150,7 @@ void Camera_804AA9E4::fn_8030E154() {
         fn_8030CB10(&target, depth);
         mZoom_0x858 = (f32)(s32)JUTVideo::sManager->getFbWidth() / (target.f.x - target.i.x);
         JGeometry::TVec3f center;
-        JGeometry::TVec3f a(target.i.x, target.i.y, depth);
-        JGeometry::TVec3f b(target.f.x, target.i.y, depth);
-        center.add(a, b);
+        center.add(JGeometry::TVec3f(target.i.x, target.i.y, depth), JGeometry::TVec3f(target.f.x, target.i.y, depth));
         center.scale(0.5f);
         gAudioMgr_8053AF80->fn_80459624(&center, mViewMtx_0x4, 0);
     }
