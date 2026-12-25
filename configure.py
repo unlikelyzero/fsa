@@ -1269,7 +1269,7 @@ config.libs = [
         Object(NonMatching, "game/actor_base_801EE24C.cpp"),
         Object(NonMatching, "game/actor_manager_801F6058.cpp"),
         Object(Matching, "game/tu_801F9484.cpp"),
-        Object(NonMatching, "game/tu_80204638.cpp"),
+        Object(Matching, "game/tu_80204638.cpp"),
         Object(NonMatching, "game/act_thief.cpp"),
         Object(Matching, "game/act_thief_80206B30.cpp"),
         Object(NonMatching, "game/tu_80207548.cpp"),
