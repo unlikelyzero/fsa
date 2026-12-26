@@ -137,12 +137,13 @@ ShootingGallery_804A2B18::~ShootingGallery_804A2B18() {
     }
 }
 
-// FIXME: 98.65 %, missing/extra + reloc-name; behaviour drift.
+// FIXME: 98.68 %, missing/extra + reloc-name; behaviour drift.
 // The original reloads mPos.z for savedPos.z at the top (ours reuses the load made for pos), and in
 // case 3 it copies the zeroed loop counter into the flag/count register (mr) where ours loads 0 twice;
 // stack slots of the by-value position temporaries and the loop registers differ.
 void ShootingGallery_804A2B18::fn_8019F3AC() {
     JGeometry::TVec3f pos = getPos();
+    int i;
     pos.y -= 50.0f;
     JGeometry::TVec3f savedPos;
     savedPos.x = getPos().x;
@@ -405,7 +406,7 @@ void ShootingGallery_804A2B18::fn_8019F3AC() {
         fn_8022FE80(field_0x2ac, getPlayerLayer_8023DE58(field_0x2ac), mSerial, false, false);
         if (stepMessageWindow_803865B8(field_0x2ac) && fn_80384C58(field_0x2ac, mSerial)) {
             getActorManager_801F856C()->fn_801F6884();
-            for (int i = 0; i < 4; i++) {
+            for (i = 0; i < 4; i++) {
                 if (!hasPlayerLeader_8022F514(i)) {
                     fn_802372F8(i, field_0x26c[i], field_0x27c[i]);
                 }
