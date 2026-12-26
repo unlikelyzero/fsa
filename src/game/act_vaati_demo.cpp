@@ -149,10 +149,6 @@ void VaatiCutscene_8049D940::update() {
     field_0x238.update_801D1C18();
 }
 
-// FIXME: 98.13 %, scheduling; behaviour clean.
-// The only differences are the literal references (lbl_ in the
-// original, @NNN here: data split) and &mPos, which the original computes a
-// few instructions earlier, before the layer test.
 void VaatiCutscene_8049D940::draw() {
     if (field_0x230 >= 10) {
         fn_801158B8();
@@ -180,8 +176,9 @@ void VaatiCutscene_8049D940::draw() {
     if (field_0x238.mKey < 4) {
         void* res = field_0x31c[field_0x238.mKey];
         if (res != NULL) {
+            const JGeometry::TVec3f* pos = &mPos;
             if (mLayer_0x4 < 8) {
-                gGameRoot2_8053AB10->field_0x20->drawTimgImage_802F745C(&mPos, res, &params);
+                gGameRoot2_8053AB10->field_0x20->drawTimgImage_802F745C(pos, res, &params);
             }
         }
     }
@@ -433,7 +430,6 @@ bool VaatiCutscene_8049D940::fn_80115A7C() {
 // Not auto-inlined: draw calls fn_801158B8 out of line in the original (docs/INLINING.md, pragma
 // rule 1).
 #pragma auto_inline off
-// FIXME: 98.13 %, scheduling; behaviour clean.
 void VaatiCutscene_8049D940::fn_801158B8() {
     SpriteParams_801F5AE0 params;
     Mtx mtx;
@@ -458,8 +454,9 @@ void VaatiCutscene_8049D940::fn_801158B8() {
     params.field_0x2d = 1;
     pos = mPos;
     pos.z = 0.0f;
+    void* res = field_0x32c;
     if (mLayer_0x4 < 8) {
-        gGameRoot2_8053AB10->field_0x20->drawTimgImage_802F745C(&pos, field_0x32c, &params);
+        gGameRoot2_8053AB10->field_0x20->drawTimgImage_802F745C(&pos, res, &params);
     }
 }
 #pragma auto_inline reset
