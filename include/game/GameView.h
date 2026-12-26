@@ -323,6 +323,7 @@ public:
 
     /* 0x00000 vtable */
     s32 getStage() const { return mStage_0x4; }
+    s32 getScreenX() const { return mScreenX_0x14; }
     s32 getScreenY() const { return mScreenY_0x18; }
     const JGeometry::TBox2f& getVisibleBox() const { return mVisibleBox; }
     s32 getLevel() const { return mLevel_0x8; }
