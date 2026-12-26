@@ -1082,7 +1082,7 @@ u32 fn_803846A4(s32 index) {
 }
 
 // The condition commands of a message are byte streams: their operands are unaligned words.
-// FIXME(shotgun): 98.40 %, missing/extra; behaviour drift.
+// FIXME(shotgun): 98.46 %, missing/extra; behaviour drift.
 // Follows the conditional-message commands (0x1A size 2, the twelve commands fn_80383E2C finds)
 // from message msg for the player window `window`: each command picks one of its operands as the
 // next message id (by a key or other holdable the player carries, a random draw, the player
@@ -1282,8 +1282,8 @@ u32 fn_80383EB0(s32 window, u32 msg) {
         case 0x23: {
             u32 kind = (u8)p[5];
             s32 bit = be_read_u16(p + 6);
-            u32 yes = operand(p, 8);
-            u32 no = operand(p, 12);
+            s32 yes = operand(p, 8);
+            s32 no = operand(p, 12);
             u8 which;
             if (kind >= 1 && kind <= 4) {
                 which = kind - 1;
