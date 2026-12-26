@@ -3622,27 +3622,28 @@ u8 Player_804A6F38::hitOwnGroup_80272160(s32 damage, const JGeometry::TVec2f* po
     return hitPlayerGroup_80238548(mPlayerNo_0x4, damage, pos, arg);
 }
 
-// FIXME: 99.28 %, regalloc-only; behaviour clean.
+// FIXME: 99.72 %, regalloc-only; behaviour clean.
 // What differs is register allocation and stack slots
 // (damage r30 / kind r28 / pos r27 there, r27 / r29 / r28 here; the scale constants in f29,
 // here f31).
 bool Player_804A6F38::fn_802710C8(s32 attacker, s32 damage, const JGeometry::TVec2f* pos, s32 kind) {
+    s32 amount = damage;
     if (fn_80240B5C()) {
-        damage = 0;
+        amount = 0;
     }
     if (fn_80241498()) {
-        if (damage <= 0) {
-            damage = 0;
-        } else if (damage == 1) {
-            damage = 1;
+        if (amount <= 0) {
+            amount = 0;
+        } else if (amount == 1) {
+            amount = 1;
         } else {
-            damage = damage / 2;
+            amount = amount / 2;
         }
     }
     if (isDeadState_80270A8C()) {
         return false;
     }
-    if (damage >= 4 && !gGameRoot_8053AAF8->field_0x7f && saveRowFlag() == 1) {
+    if (amount >= 4 && !gGameRoot_8053AAF8->field_0x7f && saveRowFlag() == 1) {
         fn_8024E500();
     }
     if (kind == 0x1b && gGameRoot_8053AAF8->field_0x7f && lbl_80529DEC.mStage_0x118 == 0 && lbl_80529DEC.mLevel_0x11c == 2) {
@@ -3671,24 +3672,24 @@ bool Player_804A6F38::fn_802710C8(s32 attacker, s32 damage, const JGeometry::TVe
         mLife_0xbfc = 0;
     } else if (attacker == mPlayerNo_0x4) {
         if (hasLeader_80240808()) {
-            fn_80236468(getLeader_80240644(), damage);
+            fn_80236468(getLeader_80240644(), amount);
         } else {
-            fn_80236468(mPlayerNo_0x4, damage);
+            fn_80236468(mPlayerNo_0x4, amount);
         }
     }
     if (getLife_8024189C() <= 0) {
         requestState_80251AEC(0x33);
         return true;
     }
-    if (damage > 0) {
+    if (amount > 0) {
         field_0x488 = 4;
     }
-    if (isPlayerBitSet(gGameRoot_8053AAF8, mPlayerNo_0x4) && damage >= 4 && getLife_8024189C() > 0) {
+    if (isPlayerBitSet(gGameRoot_8053AAF8, mPlayerNo_0x4) && amount >= 4 && getLife_8024189C() > 0) {
         lbl_8053AED0->requestMessage_8043D67C(0x18f, mPlayerNo_0x4, 0);
     }
-    if (damage >= 4) {
+    if (amount >= 4) {
         gGameRoot_8053AAF8->startRumble_80134DE4(2, 0);
-    } else if (damage >= 1) {
+    } else if (amount >= 1) {
         gGameRoot_8053AAF8->startRumble_80134DE4(1, 0);
     }
     if (kind == 0x16) {
@@ -3706,7 +3707,7 @@ bool Player_804A6F38::fn_802710C8(s32 attacker, s32 damage, const JGeometry::TVe
             }
             return false;
         }
-        if (damage > 0) {
+        if (amount > 0) {
             field_0x464 = 2;
         }
         if (requestState_80251AEC(0x50)) {
@@ -3788,21 +3789,21 @@ bool Player_804A6F38::fn_802710C8(s32 attacker, s32 damage, const JGeometry::TVe
     JGeometry::TVec3f knockback(dir.x, dir.y, 0.0f);
     if (kind == 1 || kind == 0x19 || kind == 0x1c) {
         knockback.scale(1.5f);
-        if (damage > 4) {
+        if (amount > 4) {
             knockback.z = 4.0f;
         } else {
             knockback.z = 3.0f;
         }
     } else if (kind == 2 || kind == 0x17) {
         knockback.scale(3.0f);
-        if (damage > 4) {
+        if (amount > 4) {
             knockback.z = 4.0f;
         } else {
             knockback.z = 3.0f;
         }
     } else if (kind == 3) {
         knockback.scale(6.0f);
-        if (damage > 4) {
+        if (amount > 4) {
             knockback.z = 4.0f;
         } else {
             knockback.z = 3.0f;
