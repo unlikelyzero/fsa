@@ -260,7 +260,7 @@ void Dodongo_804A3334::init() {
 }
 
 
-// FIXME: 99.98 %, scheduling+regalloc; behaviour near.
+// FIXME: 99.99 %, scheduling+regalloc; behaviour near.
 void Dodongo_804A3334::fn_801ACFF4() {
     JGeometry::TVec3f pos;
     JGeometry::TVec2f center(mPos.x, mPos.y);
@@ -605,7 +605,7 @@ void Dodongo_804A3334::fn_801ACFF4() {
             }
         }
         if (field_0x298 != 0) {
-            s32 serial = getField_0x264();
+            int serial = getField_0x264();
             if (serial >= 0) {
                 ActorBase_804A5770* bomb = getActorManager_801F856C()->findActorBySerial_801F666C(serial);
                 if (bomb != NULL && bomb->field_0x94 == 0) {
