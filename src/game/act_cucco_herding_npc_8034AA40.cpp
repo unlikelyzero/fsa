@@ -91,7 +91,7 @@ void CuccoHerdingNPC_804AC8C0::vfunc_0x10() {
     markRandomCucco(serials, count);
 }
 
-// FIXME: 99.70 %, missing/extra; behaviour near.
+// FIXME: 99.72 %, missing/extra; behaviour near.
 // FIXME(shotgun): missing/extra.
 // The original reuses the loaded c->field_0x25c for the field_0x284 store; ours loads it again.
 // Stack slots and some registers differ too.
@@ -409,7 +409,7 @@ void CuccoHerdingNPC_804AC8C0::update() {
                 if (fn_80388CAC(field_0x240, mSerial)) {
                     getActorManager_801F856C()->fn_801F6884();
                     if (fn_802308E0(field_0x254) == 1) {
-                        for (s32 i = 0; i < 4; i++) {
+                        for (int i = 0; i < 4; i++) {
                             if (field_0x254 == i) {
                                 getActorManager_801F856C()->spawnActor_801F9484(
                                     ACTOR_IMUP, mLayer_0x4, getPlayerPos_8023E724(field_0x254),
