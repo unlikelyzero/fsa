@@ -41,7 +41,7 @@ void RainbowBridge_8049E610::init() {
 }
 
 // Still differs: the contains() result's li 0 is scheduled one instruction later in the original, and the emitter loops swap two registers as in __dt__.
-// FIXME: 99.01 %, scheduling+regalloc; behaviour clean.
+// FIXME: 99.06 %, scheduling+regalloc; behaviour clean.
 void RainbowBridge_8049E610::update() {
     ActorBase_804A5770::update();
     switch (field_0x238) {
@@ -61,7 +61,7 @@ void RainbowBridge_8049E610::update() {
                 field_0x234 = -1;
             }
         }
-        s32 bit = field_0x230;
+        s32 bit = getField_0x230();
         if (bit >= 0) {
             getGameView_802D6A9C()->setSwitchBit_802D8050(bit, true, 0xFF);
         }
