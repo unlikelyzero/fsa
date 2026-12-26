@@ -141,8 +141,11 @@ static inline bool contains(const JGeometry::TBox2f& b, const JGeometry::TVec3f&
 }
 
 // Still differs: cases 0 and 7 lay their shared block out first and branch back to it.
-// FIXME: 94.75 %, missing/extra + reloc-name; behaviour drift.
+// FIXME: 94.81 %, missing/extra + reloc-name; behaviour drift.
 void UnknownENDM_804AA0FC::update() {
+    s32 prevStage;
+    s32 level;
+    s32 i;
     field_0x234++;
     switch (field_0x23c) {
     case 0:
@@ -216,18 +219,18 @@ void UnknownENDM_804AA0FC::update() {
             field_0x274 = 300.0f;
             fn_802E948C(300.0f, 1);
             s32 stage = lbl_8046F280_AC[field_0x28c];
-            s32 level = lbl_8046F280_AC[field_0x28c + 1];
+            level = lbl_8046F280_AC[field_0x28c + 1];
             GameView_804A9950* view = getGameView_802D6A9C();
             view->mStage_0x4 = stage;
             view->mLevel_0x8 = level;
             getGameView_802D6A9C()->fn_802D9CD8();
             s32 prevLevel = getField_0x280();
-            s32 prevStage = field_0x284;
+            prevStage = field_0x284;
             view = getGameView_802D6A9C();
             view->mStage_0x4 = prevStage;
             view->mLevel_0x8 = prevLevel;
             s32 count = getActorManager_801F856C()->mActorEnd;
-            for (s32 i = 0; i < count; i++) {
+            for (i = 0; i < count; i++) {
                 field_0x240 = getActorManager_801F856C()->mActors[i];
                 if (field_0x240 != NULL && field_0x240->mActorId == 'EOWL' && field_0x240->mAlive == true &&
                     (field_0x240->mSpawnParam_0x90 & 0x100) == 0 &&
@@ -284,7 +287,7 @@ void UnknownENDM_804AA0FC::update() {
             break;
         }
         s32 stage = lbl_8046F280_AC[field_0x28c];
-        s32 level = lbl_8046F280_AC[field_0x28c + 1];
+        level = lbl_8046F280_AC[field_0x28c + 1];
         GameView_804A9950* view = getGameView_802D6A9C();
         view->mStage_0x4 = stage;
         view->mLevel_0x8 = level;
@@ -310,7 +313,7 @@ void UnknownENDM_804AA0FC::update() {
             getGameView_802D6A9C()->stepScreen_802DCD1C(dir);
         }
         s32 prevLevel = getField_0x280();
-        s32 prevStage = field_0x284;
+        prevStage = field_0x284;
         view = getGameView_802D6A9C();
         view->mStage_0x4 = prevStage;
         view->mLevel_0x8 = prevLevel;
@@ -401,7 +404,7 @@ void UnknownENDM_804AA0FC::update() {
             mPos.y = field_0x258.y;
             field_0x240 = NULL;
             s32 count = getActorManager_801F856C()->mActorEnd;
-            for (s32 i = 0; i < count; i++) {
+            for (i = 0; i < count; i++) {
                 ActorBase_804A5770* actor = getActorManager_801F856C()->mActors[i];
                 if (actor != NULL && actor->mAlive == true) {
                     if (actor->mActorId == 'EOWL') {
@@ -504,7 +507,7 @@ bool UnknownENDM_804AA0FC::fn_802E9884(JGeometry::TVec3f pos) {
 
 // Follows the target focus: closes in on (field_0x244, field_0x248) by easing, keeps the camera box inside the limits, eases the zoom to its target and hands both to the camera.
 // Still differs: register choice and instruction order only.
-// FIXME: 99.10 %, scheduling+regalloc; behaviour clean.
+// FIXME: 99.14 %, scheduling+regalloc; behaviour clean.
 void UnknownENDM_804AA0FC::fn_802E94F4() {
     f32 ty = field_0x244.y;
     f32 tx = field_0x244.x;
@@ -549,8 +552,8 @@ void UnknownENDM_804AA0FC::pool_805412F8() {
     f32 halfH = view.getHeight() * 0.5f;
     if (focus.x + halfW >= field_0x268) {
         focus.x = field_0x268 - halfW;
-    } else if (focus.x - halfW <= field_0x260) {
-        focus.x = field_0x260 + halfW;
+    } else if (focus.x - halfW <= getField_0x260()) {
+        focus.x = getField_0x260() + halfW;
     }
     if (focus.y + halfH >= field_0x26c) {
         focus.y = field_0x26c - halfH;
