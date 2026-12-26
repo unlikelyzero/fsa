@@ -38,7 +38,7 @@ void Navi54MaidenCrystalCutscene_804ADFE8::init() {
     field_0x230 = 0;
 }
 
-// FIXME: 99.68 %, scheduling+regalloc: 5 opcodes differ in argument load order before fn_8038BD08 and register order in case 6.
+// FIXME: 99.94 %, regalloc-only.
 void Navi54MaidenCrystalCutscene_804ADFE8::update() {
     TVec3f pos;
     TVec3f offset;
@@ -108,9 +108,9 @@ void Navi54MaidenCrystalCutscene_804ADFE8::update() {
                                         0.0f);
         } else {
             GXRenderModeObj* renderMode = JUTVideo::getManager()->getRenderMode();
-            pos.z = 0.0f;
-            pos.y = (s32)renderMode->efbHeight / 2.0f;
             pos.x = (s32)renderMode->fbWidth / 2.0f;
+            pos.y = (s32)renderMode->efbHeight / 2.0f;
+            pos.z = 0.0f;
             pos.y -= 16.0f;
             fn_8022FE80(0, getField_0x4(), mSerial, true, false);
             fn_8038BD08(0, 0x83a, getField_0x4(), pos, 0x62);
