@@ -105,7 +105,7 @@ static inline void faceTowards(WhackAMoleShop_8049C8EC* shop, s32 player) {
     f32 dist;
     shop->getNearestPlayerDir_801EE558(&dir, &dist, player + 1);
     if (dist < 100.0f) {
-        u32 angle = (u16)(s32)(10430.378f * JMath::atanTable_.atan2_(-dir.x, -dir.y));
+        u32 angle = (u16)(s32)(JMath::atanTable_.atan2_(-dir.x, -dir.y) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180()));
         if (!(angle >= 0x2000 && angle < 0xE000)) {
             shop->field_0x247 = 3;
         } else if (angle >= 0x2000 && angle < 0x6000) {
@@ -149,7 +149,7 @@ void WhackAMoleShop_8049C8EC::draw() {
     }
 }
 
-// FIXME(shotgun): 99.67 %, scheduling+regalloc + reloc-name; behaviour near.
+// FIXME(shotgun): 99.70 %, scheduling+regalloc + reloc-name; behaviour near.
 void WhackAMoleShop_8049C8EC::fn_80100D28() {
     JGeometry::TVec3f msgPos = mPos;
     msgPos.y -= 50.0f;
