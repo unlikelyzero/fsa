@@ -56,8 +56,9 @@ void Bumper_804A0260::init() {
 
 // The loop bases sit in other registers and the boxA / pos stores are
 // scheduled in another order.
-// FIXME: 99.70 %, scheduling+regalloc; behaviour clean.
+// FIXME: 99.75 %, scheduling+regalloc; behaviour clean.
 void Bumper_804A0260::update() {
+    s32 i;
     mBox.i.x = -17.0f;
     mBox.i.y = -17.0f;
     mBox.f.x = 17.0f;
@@ -82,7 +83,7 @@ void Bumper_804A0260::update() {
     fn_80239914(&boxA, mLayer_0x4, mSerial);
     boxB.addPos(pos);
 
-    for (s32 i = 0; i < 4; i++) {
+    for (i = 0; i < 4; i++) {
         dist[i] = -1.0f;
         idx[i] = -1;
         if (getPlayerLayer_8023DE58(i) == getField_0x4()) {
@@ -107,18 +108,18 @@ void Bumper_804A0260::update() {
     }
 
     s32 found = -1;
-    for (s32 k = 0; k < 4; k++) {
-        if (idx[k] < 0) {
+    for (i = 0; i < 4; i++) {
+        if (idx[i] < 0) {
             continue;
         }
         bool ok = false;
-        if (fn_8022CAF8(idx[k]) != 4 && fn_8022CAF8(idx[k]) != 5) {
+        if (fn_8022CAF8(idx[i]) != 4 && fn_8022CAF8(idx[i]) != 5) {
             ok = true;
-        } else if (!fn_8022F478(idx[k])) {
+        } else if (!fn_8022F478(idx[i])) {
             ok = true;
         }
-        if (ok == true && fn_8023B0F4(idx[k], &boxB, mLayer_0x4, false, 0.0f)) {
-            found = idx[k];
+        if (ok == true && fn_8023B0F4(idx[i], &boxB, mLayer_0x4, false, 0.0f)) {
+            found = idx[i];
             break;
         }
     }
