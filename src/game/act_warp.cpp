@@ -639,8 +639,6 @@ s32 Warp_804A6DC8::fn_80227290(f32 maxDz, const u32* ids, s32 excludeSerial) {
 
 // 0x80226FC8. Per player: finds the 'YASI' actor the player carries and, once it is moving and
 // inside the warp's box, drops it onto the pad (four tiles around the warp are rewritten).
-// Still differs: the original reads the actor's z again for the subtraction, ours reuses the compared value.
-// FIXME(shotgun): 98.90 %, missing/extra; behaviour near.
 void Warp_804A6DC8::fn_80226FC8(s32 player) {
     if (field_0x255 == 1) {
         return;
@@ -658,10 +656,10 @@ void Warp_804A6DC8::fn_80226FC8(s32 player) {
     if (field_0x27c[player]->mVel_0x3c.squared() <= 32.0f * FLT_EPSILON) {
         return;
     }
-    if (!(field_0x27c[player]->mPos.z < 4.0f)) {
+    if (!(field_0x27c[player]->getPos().z < 4.0f)) {
         return;
     }
-    JGeometry::TVec3f rel = field_0x27c[player]->mPos - mPos;
+    JGeometry::TVec3f rel = field_0x27c[player]->getPos() - mPos;
     bool inside = false;
     if (rel.x >= -20.0f && rel.y >= -20.0f && rel.x < 20.0f && rel.y < 20.0f) {
         inside = true;
