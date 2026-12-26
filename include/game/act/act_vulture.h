@@ -25,6 +25,7 @@ public:
     void setState_801C0438(s32 state);
     void fn_801C0634();
 
+    f32 getField_0x2ac() const { return field_0x2ac; }
     /* 0x2A8 */ s32 field_0x2a8;
     /* 0x2AC */ f32 field_0x2ac;
     /* 0x2B0 */ s16 field_0x2b0;

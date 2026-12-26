@@ -63,11 +63,11 @@ void Vulture_804A4230::init() {
     mAnim.startAnim_801D22DC(0, 0, false);
 }
 
-// FIXME: 99.45 %, regalloc-only; behaviour clean.
+// FIXME: 99.62 %, regalloc-only; behaviour clean.
 void Vulture_804A4230::fn_801C0634() {
     JGeometry::TVec2f diff = field_0x2b8 - field_0x2c0;
     diff.normalize();
-    diff.scale(field_0x2ac);
+    diff.scale(getField_0x2ac());
 
     f32 targetX;
     f32 targetY;
@@ -98,7 +98,7 @@ void Vulture_804A4230::fn_801C0634() {
 
     s16 angle = field_0x2b0;
     if (dist > 0.001f) {
-        s16 a = (1.0f / dist) * (field_0x2ac * (f32)angle);
+        s16 a = (1.0f / dist) * (getField_0x2ac() * (f32)angle);
         if (a > angle) {
             a = angle;
         } else if (a < 0x100) {
