@@ -77,7 +77,7 @@ static inline bool isCardStatusValid(CARDFileInfo* file) {
     return true;
 }
 
-// FIXME: 93.30 %, missing/extra; behaviour near.
+// FIXME: 94.17 %, missing/extra; behaviour near.
 s32 fn_803BBF08(CARDFileInfo* file, void* src, void* bodySrc, u32 size, u32 bodySize) {
     snprintf((char*)(lbl_805222C0 + 0x1C00), 0x20, "Four Swords Adventures");
     OSCalendarTime cal;
@@ -108,8 +108,8 @@ s32 fn_803BBF08(CARDFileInfo* file, void* src, void* bodySrc, u32 size, u32 body
         memset(lbl_80526020, 0, 0x1D4C);
     }
 
-    SaveSector_803BACF8* img1 = &lbl_8051E2C0;
-    SaveSector_803BACF8* img2 = &lbl_805202C0;
+    SaveSector_803BACF8* const img1 = &lbl_8051E2C0;
+    SaveSector_803BACF8* const img2 = &lbl_805202C0;
     img1->mHeader = 0;
     img2->mHeader = 0;
     memcpy(img1->mData, src, size);
