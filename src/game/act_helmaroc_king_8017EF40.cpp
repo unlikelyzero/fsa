@@ -376,7 +376,7 @@ void HelmarocKing_804A1630::fn_80181BC8(s32 row, s32 mode) {
     }
 }
 
-// FIXME(shotgun): 98.96 %, missing/extra; behaviour near.
+// FIXME(shotgun): 99.19 %, missing/extra; behaviour near.
 // Still differs: the original calls the TBox2 copy constructor of box40 out of line; ours inlines it.
 void HelmarocKing_804A1630::update() {
     JGeometry::TBox2f box40(mBox);
@@ -455,8 +455,8 @@ void HelmarocKing_804A1630::update() {
             }
         }
     }
-    if (field_0x270 >= 0) {
-        HelmarocKing_804A1630* other = static_cast<HelmarocKing_804A1630*>(getActorManager_801F856C()->findActorBySerial_801F666C(field_0x270));
+    if (getField_0x270() >= 0) {
+        HelmarocKing_804A1630* other = static_cast<HelmarocKing_804A1630*>(getActorManager_801F856C()->findActorBySerial_801F666C(getField_0x270()));
         if (other != NULL) {
             JGeometry::TVec3f pos;
             fn_80182674(&pos, &mPos);
@@ -474,14 +474,14 @@ void HelmarocKing_804A1630::update() {
             }
             other->mDir_0x98 = mDir_0x98;
             if (lbl_80539F98 > 0 && mPos.z < 10.0f && mState != 10 && mState != 12 && mState != 11) {
-                field_0x274 = other->field_0x274;
+                field_0x274 = other->getField_0x274();
             }
         }
     }
     switch (mState) {
     case 0:
         field_0x270 = getActorManager_801F856C()->spawnActor_801F9484('GROK', mLayer_0x4, &mPos, 1, -1, -1);
-        if (field_0x270 < 0) {
+        if (getField_0x270() < 0) {
             break;
         }
         mPos.y = field_0x288.y;
@@ -550,7 +550,7 @@ void HelmarocKing_804A1630::update() {
                 fn_80181BC8(0, 0);
             }
         } else {
-            if (field_0x24c == 0) {
+            if (getField_0x24c() == 0) {
                 field_0x24c = (s32)(1.99f * randFloat_80154744());
             }
             if (player >= 0) {
@@ -594,7 +594,7 @@ void HelmarocKing_804A1630::update() {
                 mDir_0x98 ^= 1;
                 field_0x24c++;
                 mState = 2;
-                if (field_0x24c > 1) {
+                if (getField_0x24c() > 1) {
                     zeroVec_801546BC(&mVel_0x3c);
                     zeroVec_801546BC(&field_0x27c);
                     mState = 4;
@@ -764,8 +764,8 @@ void HelmarocKing_804A1630::update() {
             addCalc2_801F71A4(&mVel_0x3c.x, 0.0f, 0.1f, 1.0f);
             addCalc2_801F71A4(&mVel_0x3c.y, 0.0f, 0.1f, 1.0f);
         }
-        if (lbl_80539F98 > 0 && mVel_0x3c.x && field_0x274 >= 0) {
-            ActorBase_804A5770* target = getActorManager_801F856C()->findActorBySerial_801F666C(field_0x274);
+        if (lbl_80539F98 > 0 && mVel_0x3c.x && getField_0x274() >= 0) {
+            ActorBase_804A5770* target = getActorManager_801F856C()->findActorBySerial_801F666C(getField_0x274());
             if (target != NULL) {
                 if ((mDir_0x98 == 0 && target->mSpawnParam_0x90 == 3) || (mDir_0x98 != 0 && target->mSpawnParam_0x90 == 2)) {
                     field_0x23c = 0;
@@ -839,10 +839,10 @@ void HelmarocKing_804A1630::update() {
         mState = 11;
         // fall through
     case 11:
-        if (field_0x274 < 0) {
+        if (getField_0x274() < 0) {
             mState = 13;
         } else {
-            ActorBase_804A5770* target = getActorManager_801F856C()->findActorBySerial_801F666C(field_0x274);
+            ActorBase_804A5770* target = getActorManager_801F856C()->findActorBySerial_801F666C(getField_0x274());
             if (target == NULL) {
                 mState = 13;
             } else {
@@ -916,7 +916,7 @@ void HelmarocKing_804A1630::update() {
         } else if (field_0x234 == 0) {
             field_0x24c++;
             field_0x24c &= 1;
-            if (field_0x24c == 0) {
+            if (getField_0x24c() == 0) {
                 field_0x26c = 12;
             } else {
                 field_0x26c = 13;
@@ -967,8 +967,8 @@ void HelmarocKing_804A1630::update() {
             }
         } else if (lbl_80539F98 > 0) {
             field_0x274 = findOverlappingActor_801F2718('GROK');
-            if (field_0x274 >= 0) {
-                ActorBase_804A5770* target = getActorManager_801F856C()->findActorBySerial_801F666C(field_0x274);
+            if (getField_0x274() >= 0) {
+                ActorBase_804A5770* target = getActorManager_801F856C()->findActorBySerial_801F666C(getField_0x274());
                 if (target != NULL && target->mSpawnParam_0x90 != 2 && target->mSpawnParam_0x90 != 3) {
                     field_0x274 = -1;
                 }
@@ -1005,7 +1005,7 @@ void HelmarocKing_804A1630::update() {
         }
         if (field_0x234 == 0) {
             field_0x234 = lbl_804A1420[0];
-            field_0x26c = lbl_804A1400[mDir_0x98 * 4 + field_0x24c];
+            field_0x26c = lbl_804A1400[mDir_0x98 * 4 + getField_0x24c()];
             field_0x24c++;
             field_0x24c &= 3;
         }
@@ -1068,10 +1068,10 @@ void HelmarocKing_804A1630::update() {
     case 19:
         if (field_0x234 == 0) {
             field_0x234 = lbl_80539FB0[0];
-            field_0x26c = lbl_804A1430[mDir_0x98 * 2 + field_0x24c];
+            field_0x26c = lbl_804A1430[mDir_0x98 * 2 + getField_0x24c()];
             field_0x24c++;
             field_0x24c &= 1;
-            if (field_0x24c == 0) {
+            if (getField_0x24c() == 0) {
                 if (lbl_80539F98 <= 0) {
                     field_0x234 = 100;
                     s32 serial = getActorManager_801F856C()->spawnActor_801F9484('GROK', mLayer_0x4, &mPos, 9, -1, -1);
@@ -1175,7 +1175,7 @@ void HelmarocKing_804A1630::update() {
         break;
     case 25:
         if (mSpawnParam_0x90 == 9) {
-            if (field_0x24c != 0) {
+            if (getField_0x24c() != 0) {
                 if (mDir_0x98 == 0) {
                     mPos.x = 20.0f + field_0x288.x;
                     field_0x26c = 0x16;
