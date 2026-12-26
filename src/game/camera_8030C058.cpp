@@ -527,7 +527,7 @@ void Camera_804AA9E4::fn_8030CD18(const JGeometry::TBox2f* bounds, const CameraE
                         if (diff[i ^ 1] < 0.1f) {
                             posLim[i] = entry->field_0x10 * diff[i] / minNeg;
                         } else {
-                            posLim[i] = entry->field_0xc * diff[i] / minNeg;
+                            posLim[i] = entry->getField_0xc() * diff[i] / minNeg;
                         }
                     } else {
                         posLim[i] = 0.0f;
@@ -543,7 +543,7 @@ void Camera_804AA9E4::fn_8030CD18(const JGeometry::TBox2f* bounds, const CameraE
             f32 negLim[4];
             for (s32 i = 0; i < 4; i++) {
                 if (diff[i] > 0.0f) {
-                    negLim[i] = entry->field_0xc * diff[i] / maxPos;
+                    negLim[i] = entry->getField_0xc() * diff[i] / maxPos;
                     if (mShrinkDelay_0x1c4[i] < entry->field_0x18) {
                         mShrinkDelay_0x1c4[i] = entry->field_0x18;
                     }
