@@ -8,9 +8,9 @@
 #include "game/SpriteParams.h"
 #include "game/act/act_two_person_liftable_rock_8034C950.h"
 #include "game/BgRewrite.h"
-#include "game/GameMath.h"
 #include "dolphin/mtx.h"
 #include "game/BoxTest.h"
+#include "game/GameMath.h"
 
 // The point in front of a player, by its facing (getPlayerFacing_80230CFC): (x, y) offsets.
 static const f32 lbl_80472190[4][2] = {{16.0f, 0.0f}, {-16.0f, 0.0f}, {0.0f, 16.0f}, {0.0f, -16.0f}};
@@ -107,7 +107,7 @@ void TwoPersonLiftableRock_804AC950::vfunc_0x10() {
     }
 }
 
-// FIXME(shotgun): 99.42 %, scheduling+regalloc; behaviour clean.
+// FIXME(shotgun): 99.54 %, scheduling+regalloc; behaviour clean.
 void TwoPersonLiftableRock_804AC950::update() {
     JGeometry::TBox2f box(mMapBox_0x80);
     f32 x0 = -16.0f;
@@ -246,9 +246,7 @@ void TwoPersonLiftableRock_804AC950::update() {
                 JGeometry::TVec3f pos(*getPlayerPos_8023E724(i));
                 JGeometry::TVec3f prev(field_0x320[i].field_0x4);
                 if (field_0x320[i].field_0x0 == 0) {
-                    f32 dx = pos.x - prev.x;
-                    f32 dy = pos.y - prev.y;
-                    if (JGeometry::TUtil<f32>::sqrt(square(dx) + square(dy)) > 2.0f) {
+                    if (JGeometry::TUtil<f32>::sqrt(planarDistSq(pos, prev)) > 2.0f) {
                         fn_8023DFF4(i, &(prev - pos));
                     }
                 }
