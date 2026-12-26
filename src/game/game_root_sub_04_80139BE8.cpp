@@ -230,7 +230,7 @@ void GameRootSub04_801F856C::fn_80139D9C() {
     }
 }
 
-void fn_80139D70() {
+void GameRootSub04_801F856C::fn_80139D70() {
     lbl_8053AED0->fn_8043D644();
     lbl_8053AED0->fn_8043D8B4();
 }

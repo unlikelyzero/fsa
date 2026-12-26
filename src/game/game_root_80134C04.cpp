@@ -29,7 +29,6 @@
 #include "JSystem/JUtility/JUTGamePad.h"
 
 void fn_80139958();
-void fn_80139D70(); // game/game_root_sub_04_80139BE8.cpp
 
 // The boss archive names (by lbl_80529DEC's mStage_0x118 / mLevel_0x11c;
 // fn_80135A04) and the pad rumble patterns.
@@ -356,9 +355,6 @@ s32 GameRoot_8049EF20::getPlayerCount_80138A30() {
 
 // The per-frame update (the counterpart of draw_80136828): polls the pads, then runs the screen of the current
 // mode (field_0x4c) and, once it asks for another one (field_0x50), the fade and load sequence of field_0x58.
-//
-// FIXME(shotgun): 99.76 %, missing/extra; behaviour drift.
-// (the target loads field_0x4 into r3 before each fn_80139D70 call and narrows fn_8045959C's result to a byte).
 void GameRoot_8049EF20::fn_80137300() {
     field_0x5c++;
     field_0x8->pollInputs_8030A43C();
@@ -635,7 +631,7 @@ void GameRoot_8049EF20::fn_80137300() {
             }
             gGameRoot2_8053AB10->fn_8013BBE0();
             field_0x4->fn_80139D9C();
-            fn_80139D70();
+            field_0x4->fn_80139D70();
             break;
         case 9:
             lbl_8053AD70->fn_8037AEAC();
@@ -694,7 +690,7 @@ void GameRoot_8049EF20::fn_80137300() {
         case 11: {
             gGameRoot2_8053AB10->fn_8013BBE0();
             field_0x4->fn_80139D9C();
-            fn_80139D70();
+            field_0x4->fn_80139D70();
             lbl_8053AED0->fn_8043D644();
             s32 overState = lbl_8053AEC8->fn_80438E94();
             if (overState == 7) {

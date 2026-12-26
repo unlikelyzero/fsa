@@ -148,6 +148,9 @@ struct GameRootSub04_801F856C {
     // field_0x24 unless gGameRoot2_8053AB10->field_0x39 is set.
     void fn_80139D3C();
 
+    // 0x80139D70 (game/game_root_sub_04_80139BE8.cpp): fn_8043D644 and fn_8043D8B4 on lbl_8053AED0.
+    void fn_80139D70();
+
     // 0x80139C5C (game/game_root_sub_04_80139BE8.cpp): fn_8043D5F0 on lbl_8053AED0, then
     // fn_8038D4A8. It reads no field, but GameRoot's draw_80136828 loads its
     // field_0x4 into r3 for the call.

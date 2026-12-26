@@ -497,11 +497,14 @@ void AudioMgr_8045A080::fn_804595E4(bool flag) {
 }
 
 // 0x8045959C
-int AudioMgr_8045A080::fn_8045959C() {
+u8 AudioMgr_8045A080::fn_8045959C() {
     if (field_0x7c == 0) {
         return 0;
     }
-    return (field_0x2c->checkDone() != 0) + 1;
+    if (field_0x2c->checkDone()) {
+        return 2;
+    }
+    return 1;
 }
 
 // 0x80459508
