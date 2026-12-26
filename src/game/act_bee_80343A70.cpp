@@ -342,7 +342,6 @@ void Bee_804AC600::update() {
 }
 
 // 0x80343B48.
-// FIXME(shotgun): 97.66 %, scheduling+regalloc; behaviour clean.
 void Bee_804AC600::draw() {
     SpriteParams_801F5AE0 params;
     params.field_0x1d = -1;
@@ -358,7 +357,7 @@ void Bee_804AC600::draw() {
             if (mPos.z <= 0.0f) {
                 mPos.z = 0.1f;
             }
-            drawSprite_801F06F0("enemy_both2_sob.bin", field_0x240 + field_0x254[0] + 0x1CC, &params, 1, 1.0f, 1.0f);
+            drawSprite_801F06F0("enemy_both2_sob.bin", field_0x240 + 0x1CC + field_0x254[0], &params, 1, 1.0f, 1.0f);
         }
         mPos = field_0x2a4[0];
         if (field_0x274 == 2 && mPos.z <= 0.0f) {
