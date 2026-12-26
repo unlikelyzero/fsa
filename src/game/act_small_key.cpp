@@ -162,8 +162,9 @@ void SmallKey_804A8CD8::fn_802C5284() {
 }
 
 // 0x802C4498.
-// FIXME(shotgun): 99.65 %, missing/extra; behaviour near.
+// FIXME(shotgun): 99.80 %, missing/extra; behaviour near.
 void SmallKey_804A8CD8::update() {
+    s32 i;
     field_0x2ad = 0xFF;
     field_0x2ac = 0;
     field_0x2b4 = 1;
@@ -171,7 +172,7 @@ void SmallKey_804A8CD8::update() {
         return;
     }
     if (field_0xc4 != 0 || (field_0xcc != 0 && field_0xd0 != 0)) {
-        s32 row = getGameView_802D6A9C()->mScreenY_0x18;
+        s32 row = getGameView_802D6A9C()->getScreenY();
         s32 col = getGameView_802D6A9C()->mScreenX_0x14;
         field_0x2a8 = ((col << 8) & 0xFF00) | (row & 0xFF);
     } else {
@@ -274,7 +275,7 @@ void SmallKey_804A8CD8::update() {
     case 6: {
         field_0x294 = 0;
         s32 count = getActorManager_801F856C()->getActorEnd();
-        for (s32 i = 0; i < count; i++) {
+        for (i = 0; i < count; i++) {
             field_0x244 = getActorManager_801F856C()->mActors[i];
             if (field_0x244 != NULL && mSerial != field_0x244->mSerial &&
                 field_0x244->getField_0x4() == getField_0x4() &&
@@ -337,7 +338,7 @@ void SmallKey_804A8CD8::update() {
         break;
     case 9:
         field_0x294 = 0;
-        for (s32 i = 0; i < 4; i++) {
+        for (i = 0; i < 4; i++) {
             if (fn_8023A51C(i) == true && getField_0x4() == getPlayerLayer_8023DE58(i)) {
                 JGeometry::TVec3f* p = fn_8023A478(i);
                 f32 dx = p->x - mPos.x;
@@ -1325,12 +1326,12 @@ bool SmallKey_804A8CD8::isBlocked_0x4C(s32 layer, const JGeometry::TVec3f* pos) 
 
 // The key's registration with the view (fn_802D6D70): the key's value packs its mode,
 // flag, state, id and layer.
-// FIXME(shotgun): 87.85 %, missing/extra; behaviour clean.
+// FIXME(shotgun): 87.98 %, missing/extra; behaviour clean.
 void SmallKey_804A8CD8::fn_802C1778() {
     if (mLayer_0x4 >= 8 && field_0x2a8 != 0xFFFF) {
-        if (fn_8022F478(field_0x23c) == true) {
+        if (fn_8022F478(getField_0x23c()) == true) {
             s32 serial = mSerial;
-            if (fn_8023EF50(field_0x23c) != serial) {
+            if (fn_8023EF50(getField_0x23c()) != serial) {
                 return;
             }
         } else if (fn_8022F478(field_0xd0) == true) {
@@ -1342,7 +1343,7 @@ void SmallKey_804A8CD8::fn_802C1778() {
         }
         JGeometry::TVec2f a(field_0x230.x, field_0x230.y);
         JGeometry::TVec2f b(mPos.x, mPos.y);
-        s32 value = (field_0x23c << 30) | (field_0x2b5 << 29) | ((field_0x280 << 24) & 0x1F000000) |
+        s32 value = (getField_0x23c() << 30) | (field_0x2b5 << 29) | ((field_0x280 << 24) & 0x1F000000) |
                     (field_0x2a8 << 8) | (mLayer_0x4 & 0xFF);
         s32 layer = field_0x238;
         getGameView_802D6A9C()->fn_802D6D70(b, a, value, layer);
@@ -1356,7 +1357,7 @@ void SmallKey_804A8CD8::fn_802C1674() {
         return;
     }
     if (field_0x2a8 != 0xFFFF) {
-        u32 value = (field_0x23c << 30) | (field_0x2b5 << 29) | ((field_0x280 & 0x1F) << 24) |
+        u32 value = (getField_0x23c() << 30) | (field_0x2b5 << 29) | ((field_0x280 & 0x1F) << 24) |
                     (field_0x2a8 << 8) | (mLayer_0x4 & 0xFF);
         JGeometry::TVec2f a(field_0x230.x, field_0x230.y);
         JGeometry::TVec2f b(mPos.x, mPos.y);
