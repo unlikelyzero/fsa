@@ -1580,7 +1580,7 @@ config.libs = [
         Object(NonMatching, "game/rule_screen_80434370.cpp"),
         Object(NonMatching, "game/act_gba_appear.cpp"),
         Object(NonMatching, "game/act_life_meter.cpp"),
-        Object(NonMatching, "game/game_over_screen_80438C68.cpp"),
+        Object(Matching, "game/game_over_screen_80438C68.cpp"),
         Object(NonMatching, "game/hud_mgr_8043A0E8.cpp"),
         Object(Matching, "game/button_icons_80440BF4.cpp"),
         Object(NonMatching, "game/player_window_select_80441318.cpp"),

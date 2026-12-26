@@ -63,7 +63,6 @@ GameOverScreen_804B17A0::GameOverScreen_804B17A0() {
 }
 
 // 0x80439B28
-// FIXME: 98.10 %, regalloc-only; behaviour drift.
 GameOverScreen_804B17A0::~GameOverScreen_804B17A0() {
     delete field_0x4;
     field_0x4 = NULL;
@@ -73,18 +72,18 @@ GameOverScreen_804B17A0::~GameOverScreen_804B17A0() {
     field_0x34 = NULL;
     for (s32 i = 0; i < 8; i++) {
         if (field_0xc[i] != NULL) {
-            JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+            JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
             manager->forceDeleteEmitter(field_0xc[i]);
             field_0xc[i] = NULL;
         }
     }
     if (field_0xc[8] != NULL) {
-        JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+        JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
         manager->forceDeleteEmitter(field_0xc[8]);
         field_0xc[8] = NULL;
     }
     if (field_0xc[9] != NULL) {
-        JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+        JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
         manager->forceDeleteEmitter(field_0xc[9]);
         field_0xc[9] = NULL;
     }
