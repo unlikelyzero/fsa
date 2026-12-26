@@ -23,6 +23,7 @@ The game is not in the repository. The person running you must provide
 say so. Never download, reconstruct or commit game data.
 
 ```sh
+uv sync && . .venv/bin/activate          # Python and packages (pyproject.toml); activate in every new shell
 python3 configure.py
 ninja                                    # compile, honest report, link main.dol, SHA-1 check
 ```
@@ -30,6 +31,10 @@ ninja                                    # compile, honest report, link main.dol
 The first run downloads the compilers, dtk, objdiff-cli and wibo into
 `build/`. On a clean `matching` checkout the SHA-1 check must pass. If it
 doesn't, report that before changing anything.
+
+In a git worktree, activate the main checkout's `.venv` instead of making
+another. Never install packages by hand or delete `build.ninja` to get past a
+Python error: activate the environment.
 
 Wrap long builds in a timeout (`timeout 1800 ninja`). Never run two `ninja`
 processes in the same checkout; `tools/gate.py` runs ninja itself.

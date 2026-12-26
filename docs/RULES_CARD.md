@@ -22,6 +22,7 @@ and mention them in your report.
 
 ## Commands
 ```sh
+. <main checkout>/.venv/bin/activate                # every new shell (`uv sync` there makes it)
 timeout 1800 ninja build/G4SE01/report_honest.json  # once at the start
 python3 tools/progress.py | head -1                  # baseline: write it in your checkpoint
 python3 tools/try.py <unit> [<function>]             # every attempt: compile + diff + classify, ≤20 lines

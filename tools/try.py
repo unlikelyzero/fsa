@@ -51,6 +51,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import check_python  # noqa: F401  (stops on a wrong Python)
+
 OBJDIFF = "build/tools/objdiff-cli"
 CONFIG = "functionRelocDiffs=all"  # same as the honest report and objdiff.json
 LOGDIR = Path("build/try")

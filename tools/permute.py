@@ -98,6 +98,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check_python  # noqa: E402,F401  (stops on a wrong Python)
 import scratch  # noqa: E402
 
 try:
