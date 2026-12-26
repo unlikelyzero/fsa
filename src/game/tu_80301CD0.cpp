@@ -477,11 +477,31 @@ static inline u32 swapBytes(u32 v) {
     return out.w;
 }
 
+// A record's checksum: the sum of its bytes from the sprite words on. The
+// original holds the loop twice, once per state of the player's queue head entry.
+static inline u8 recordChecksum(s32 player, const cls_804AA858Sub11C* record) {
+    u8 sum = 0;
+    if (lbl_804FBC18[player][lbl_80504A18[player]].mUsed == 0) {
+        s32 size = lbl_80541618[lbl_8053AD08] * 4;
+        const u8* bytes = (const u8*)&record->f.mSprites[0];
+        for (s32 k = 8; k < size; k++) {
+            sum += *bytes++;
+        }
+    } else {
+        s32 size = lbl_80541618[lbl_8053AD08] * 4;
+        const u8* bytes = (const u8*)&record->f.mSprites[0];
+        for (s32 k = 8; k < size; k++) {
+            sum += *bytes++;
+        }
+    }
+    return sum;
+}
+
 // Fills the player's record with the message words (mode 10 or 11), byte-swapped,
 // and its checksum. Still differs: the original computes the addresses of lbl_8053AD0C[player]
 // and lbl_805071E8[player] again after the first loop (ours keeps them in registers).
 // 0x80307B58
-// FIXME: 92.43 %, missing/extra; behaviour near.
+// FIXME: 92.95 %, missing/extra; behaviour near.
 void cls_804AA8B8::fn_80307B58(s32 player, bool flag) {
     if (flag) {
         lbl_80506DE8[player].f.mKind = 10;
@@ -512,21 +532,7 @@ void cls_804AA8B8::fn_80307B58(s32 player, bool flag) {
         u32 w = lbl_805071E8[player][start + j * 2] | lbl_805071E8[player][start + j * 2 + 1] << 16;
         record->f.mSprites[j].mWord = swapBytes(w);
     }
-    // The original holds the checksum loop twice, once per state of the queue head entry.
-    u8 sum = 0;
-    if (lbl_804FBC18[player][lbl_80504A18[player]].mUsed == 0) {
-        s32 size = lbl_80541618[lbl_8053AD08] * 4;
-        u8* bytes = (u8*)&record->f.mSprites[0];
-        for (s32 k = 8; k < size; k++) {
-            sum += *bytes++;
-        }
-    } else {
-        s32 size = lbl_80541618[lbl_8053AD08] * 4;
-        u8* bytes = (u8*)&record->f.mSprites[0];
-        for (s32 k = 8; k < size; k++) {
-            sum += *bytes++;
-        }
-    }
+    u8 sum = recordChecksum(player, record);
     record->f.field_0x0 = sum;
 }
 
@@ -710,7 +716,7 @@ s32 fn_803074A4(s32 kind, s32 id) {
 // (screen position and sprite), the mode's status bits, the scroll, the sprite
 // words sorted by kind, the layer's mask word and the checksum.
 // 0x80306A94
-// FIXME: 98.09 %, missing/extra; behaviour drift.
+// FIXME: 98.27 %, missing/extra; behaviour drift.
 void cls_804AA8B8::fn_80306A94(s32 player) {
     if (gGameRoot_8053AAF8->mPlayerMask & (u8)(1 << player)) {
         lbl_80506DE8[player].f.mKind = 5;
@@ -839,20 +845,7 @@ void cls_804AA8B8::fn_80306A94(s32 player) {
             record->f.field_0x18[lbl_80541618[lbl_8053AD08] - 7].mWord = swapBytes(mask >> 32);
         }
     }
-    u8 sum = 0;
-    if (lbl_804FBC18[player][lbl_80504A18[player]].mUsed == 0) {
-        s32 size = lbl_80541618[lbl_8053AD08] * 4;
-        u8* bytes = (u8*)&record->f.mSprites[0];
-        for (s32 k = 8; k < size; k++) {
-            sum += *bytes++;
-        }
-    } else {
-        s32 size = lbl_80541618[lbl_8053AD08] * 4;
-        u8* bytes = (u8*)&record->f.mSprites[0];
-        for (s32 k = 8; k < size; k++) {
-            sum += *bytes++;
-        }
-    }
+    u8 sum = recordChecksum(player, record);
     record->f.field_0x0 = sum;
 }
 
@@ -1007,33 +1000,14 @@ void fn_803064A8(s32 unused, s32 player, s32 max, s32 start) {
     }
 }
 
-// A record's checksum: the sum of its bytes from the sprite words on. The
-// original holds the loop twice, once per state of the player's queue head entry.
-static inline u8 recordChecksum(s32 player, const cls_804AA858Sub11C* record) {
-    u8 sum = 0;
-    if (lbl_804FBC18[player][lbl_80504A18[player]].mUsed == 0) {
-        s32 size = lbl_80541618[lbl_8053AD08] * 4;
-        const u8* bytes = (const u8*)&record->f.mSprites[0];
-        for (s32 k = 8; k < size; k++) {
-            sum += *bytes++;
-        }
-    } else {
-        s32 size = lbl_80541618[lbl_8053AD08] * 4;
-        const u8* bytes = (const u8*)&record->f.mSprites[0];
-        for (s32 k = 8; k < size; k++) {
-            sum += *bytes++;
-        }
-    }
-    return sum;
-}
-
 // The per-frame GBA link update: counts the linked GBAs (the transfer length
 // index), then for every player either sends the regular record, feeds the
 // transfer queue (file words, kinds 6-8) or the message words (kinds 10-12).
 // 0x80304FB0
-// FIXME: 94.21 %, missing/extra + reloc-name; behaviour near.
+// FIXME: 94.76 %, missing/extra + reloc-name; behaviour near.
 void cls_804AA8B8::fn_80304FB0() {
     GbaClient_803007D0* client = lbl_804DB798;
+    s32 i;
     lbl_8053AD08 = 0;
     for (s32 i = 0; i < 4; i++) {
         if (lbl_804DB798[i].field_0xd8 || lbl_804DB798[i].field_0xd9) {
@@ -1334,7 +1308,7 @@ void cls_804AA8B8::fn_80304FB0() {
                 src = (u16*)gGameRoot_8053AAF8->field_0xa4->getResource('????', entry->mName);
             }
             u32* dst = lbl_804DBC18[player];
-            for (s32 i = 0; i < entry->mWords; i++) {
+            for (i = 0; i < entry->mWords; i++) {
                 *dst++ = src[0] << 16 | src[1];
                 src += 2;
             }
