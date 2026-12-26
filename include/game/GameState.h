@@ -95,6 +95,7 @@ public:
     // and the 0x90-byte object fn_8045A080 builds in that heap.
     u8 getField_0x246() const { return field_0x246; }
     u8 getSoundMode() const { return mSoundMode_0x245; }
+    u8 getField_0x24f() const { return field_0x24f; }
     /* 0x004 */ JKRSolidHeap* mSolidHeap_0x4;
     /* 0x008 */ JKRExpHeap* mHeap;
     /* 0x00C */ AudioMgr_8045A080* mAudioMgr_0xc; // the object gAudioMgr_8053AF80 also holds (calls init_80459AE4)

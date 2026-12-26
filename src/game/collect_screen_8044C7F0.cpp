@@ -1005,7 +1005,7 @@ inline void CollectScreen_804B1D58::setDigits(s32 value) {
 
 // Refreshes the screen: recolours the three tabs, shows the rupee count, the players' rows and
 // emitters, the second list's rows, and the total (field_0x11c) or the digits of what is left.
-// FIXME: 99.39 %, missing/extra; behaviour clean.
+// FIXME: 99.51 %, missing/extra; behaviour clean.
 void CollectScreen_804B1D58::fn_8044D894() {
     for (s32 i = 0; i < 3; i++) {
         if (i == field_0xf8) {
@@ -1032,7 +1032,7 @@ void CollectScreen_804B1D58::fn_8044D894() {
     if (lbl_8050EC80.getCurrentFile().field_0x67 & 1) {
         field_0xc[8]->mPane->show();
         field_0xc[9]->mPane->show();
-        s32 rupees = lbl_80529DEC.field_0x24f;
+        s32 rupees = lbl_80529DEC.getField_0x24f();
         s32 tens = rupees / 10;
         rupees %= 10;
         const ResTIMG* image = static_cast<const ResTIMG*>(getMain2DResource_804030C4('TIMG', lbl_804B1D30[tens]));
