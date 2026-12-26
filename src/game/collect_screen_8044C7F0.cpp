@@ -346,8 +346,9 @@ void CollectScreen_804B1D58::fn_804522C8() {
 // Steps the screen's states (field_0xfa): slides the tabs and data panes in and out, moves the
 // cursor between the three tabs, runs the yes/no window, plays the two row-clear sequences;
 // then blinks 'Pswbli' / 'Pcul01', runs the animations and keeps the emitters on their panes.
-// FIXME: 99.01 %, missing/extra; behaviour drift.
+// FIXME: 99.03 %, missing/extra; behaviour drift.
 s32 CollectScreen_804B1D58::fn_8044F680() {
+    s32 i;
     field_0x184 = 9;
     s16 start = lbl_8050DB0C.field_0x4c[(0x238 - 0x4C) / 2];
     u8 done = 0;
@@ -917,7 +918,7 @@ s32 CollectScreen_804B1D58::fn_8044F680() {
         }
     }
 
-    for (s32 i = 0; i < 7; i++) {
+    for (i = 0; i < 7; i++) {
         if (field_0x88[i] != NULL) {
             f32 h = mScreen->search(lbl_804911D8[i])->getHeight();
             f32 w = mScreen->search(lbl_804911D8[i])->getWidth();
@@ -1003,9 +1004,17 @@ inline void CollectScreen_804B1D58::setDigits(s32 value) {
     }
 }
 
+inline s32 CollectScreen_804B1D58::getMissingScore() {
+    s32 value = 2000 - field_0x11c;
+    if (value < 0) {
+        value = 0;
+    }
+    return value;
+}
+
 // Refreshes the screen: recolours the three tabs, shows the rupee count, the players' rows and
 // emitters, the second list's rows, and the total (field_0x11c) or the digits of what is left.
-// FIXME: 99.51 %, missing/extra; behaviour clean.
+// FIXME: 99.70 %, missing/extra; behaviour clean.
 void CollectScreen_804B1D58::fn_8044D894() {
     for (s32 i = 0; i < 3; i++) {
         if (i == field_0xf8) {
@@ -1222,11 +1231,7 @@ void CollectScreen_804B1D58::fn_8044D894() {
         mAnm_0xd0->setFrame(1.0f);
         mScreen->search('Pswbli')->setAlpha(30);
     } else {
-        s32 value = 2000 - field_0x11c;
-        if (value < 0) {
-            value = 0;
-        }
-        setDigits(value);
+        setDigits(getMissingScore());
         field_0xc[6]->mPane->hide();
         if (fn_802DE814()) {
             field_0xc[10]->mPane->hide();
