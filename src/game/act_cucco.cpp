@@ -414,7 +414,7 @@ u8 Cucco_804AB8C0::fn_80332378() {
 }
 #pragma auto_inline reset
 
-// FIXME(shotgun): 99.08 %, scheduling+regalloc; behaviour clean.
+// FIXME(shotgun): 99.33 %, scheduling+regalloc; behaviour clean.
 void Cucco_804AB8C0::fn_80331E6C() {
     if (field_0x2a4[0] == 1) {
     s32 count;
@@ -428,7 +428,7 @@ void Cucco_804AB8C0::fn_80331E6C() {
     for (s32 i = 0; i < count; i++) {
         other = getActorManager_801F856C()->getActor(i);
         if (other != NULL && (other->mActorId == ACTOR_WARP || other->mActorId == ACTOR_CIRC) &&
-            mLayer_0x4 == other->mLayer_0x4)
+            getField_0x4() == other->getField_0x4())
         {
             f32 dx = other->mPos.x - mPos.x;
             f32 dy = other->mPos.y - mPos.y;
@@ -457,7 +457,7 @@ void Cucco_804AB8C0::fn_80331E6C() {
             return;
         }
         target = warp->field_0x238;
-        s32 layer = mLayer_0x4;
+        s32 layer = getField_0x4();
         if (!getGameView_802D6A9C()->field_0x131df[layer]) {
             target.z = mPos.z;
         }
@@ -471,7 +471,7 @@ void Cucco_804AB8C0::fn_80331E6C() {
             return;
         }
         target = circle->field_0x268;
-        s32 layer = mLayer_0x4;
+        s32 layer = getField_0x4();
         if (!getGameView_802D6A9C()->field_0x131df[layer]) {
             target.z = mPos.z;
         }
@@ -709,7 +709,7 @@ bool Cucco_804AB8C0::isBlocked_0x4C(s32 layer, const JGeometry::TVec3f* pos) {
     return blocked;
 }
 
-// FIXME(shotgun): 99.62 %, missing/extra + reloc-name; behaviour drift.
+// FIXME(shotgun): 99.67 %, missing/extra + reloc-name; behaviour drift.
 void Cucco_804AB8C0::update() {
     if (field_0x230 == 2) {
         if (fn_8022F9E4(field_0x25c, mSerial, false, false) == 1) {
@@ -1032,12 +1032,12 @@ void Cucco_804AB8C0::update() {
             }
         } else {
             if (field_0x2a8 == 0) {
-                field_0x25c = field_0xc8;
+                field_0x25c = getField_0xc8();
             }
-            mDir_0x98 = getPlayerFacing_80230CFC(field_0xc8);
-            mPos.set(*fn_8023E7B0(field_0xc8));
-            mLayer_0x4 = getPlayerLayer_8023DE58(field_0xc8);
-            field_0x288 = fn_8023BCD4(field_0xc8);
+            mDir_0x98 = getPlayerFacing_80230CFC(getField_0xc8());
+            mPos.set(*fn_8023E7B0(getField_0xc8()));
+            mLayer_0x4 = getPlayerLayer_8023DE58(getField_0xc8());
+            field_0x288 = fn_8023BCD4(getField_0xc8());
         }
         break;
     case 4:
@@ -1170,8 +1170,8 @@ void Cucco_804AB8C0::update() {
                 if (hitPlayer >= 0) {
                     if (gGameRoot_8053AAF8->field_0x7f == 1) {
                         s32 v = fn_80236228(hitPlayer);
-                        if (v > field_0x298) {
-                            fn_802362C4(hitPlayer, -field_0x298);
+                        if (v > getField_0x298()) {
+                            fn_802362C4(hitPlayer, -getField_0x298());
                         } else {
                             fn_802362C4(hitPlayer, -v);
                             field_0x298 = v;
@@ -1179,11 +1179,11 @@ void Cucco_804AB8C0::update() {
                     } else {
                         field_0x298 = getPlayerLife_80237774(hitPlayer);
                         if (field_0x290 == 2) {
-                            if (field_0x298 >= 4) {
+                            if (getField_0x298() >= 4) {
                                 field_0x298 = 4;
                             }
                         } else {
-                            if (field_0x298 >= 2) {
+                            if (getField_0x298() >= 2) {
                                 field_0x298 = 2;
                             }
                         }
@@ -1201,7 +1201,7 @@ void Cucco_804AB8C0::update() {
                 }
             }
         }
-        if (hit && field_0x298 != 0) {
+        if (hit && getField_0x298() != 0) {
             field_0x244 = 0x32;
             field_0x230 = 9;
             field_0x238 = 1;
@@ -1282,14 +1282,14 @@ void Cucco_804AB8C0::update() {
         }
         if (outDir >= 0 && outDist <= 16.0f) {
             if (gGameRoot_8053AAF8->field_0x7f == 1) {
-                s32 v = field_0x298;
+                s32 v = getField_0x298();
                 if (v < 100) {
                     fn_802362C4(fn_8022F340(field_0x25c), v);
                 } else {
                     lbl_8053AED0->fn_8043D874(fn_8022F340(field_0x25c), v, 0);
                 }
             } else {
-                healPlayerGroup_80236554(field_0x25c, field_0x298, false);
+                healPlayerGroup_80236554(field_0x25c, getField_0x298(), false);
                 fn_80230EB8(field_0x25c, 9);
             }
             hit = 1;
@@ -1334,13 +1334,13 @@ void Cucco_804AB8C0::update() {
         if (!field_0xc4) {
             emit = true;
         } else {
-            s32 p = field_0xc8;
+            s32 p = getField_0xc8();
             if (hasPlayerLeader_8022F514(p) == 1) {
-                p = getPlayerLeader_8022F3DC(field_0xc8);
+                p = getPlayerLeader_8022F3DC(getField_0xc8());
             }
             if (!fn_8022D75C(p)) {
                 emit = true;
-            } else if (fn_8022CAF8(field_0xc8) == 4 && fn_8022F478(field_0xc8) == 1) {
+            } else if (fn_8022CAF8(getField_0xc8()) == 4 && fn_8022F478(getField_0xc8()) == 1) {
                 emit = true;
             }
         }
