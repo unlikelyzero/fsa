@@ -1251,7 +1251,7 @@ void StoneArrghusChildPuff_8049C678::fn_800F9170() {
     }
 }
 
-// FIXME(shotgun): 90.50 %, missing/extra + reloc-name; behaviour drift.
+// FIXME(shotgun): 90.94 %, missing/extra + reloc-name; behaviour drift.
 void StoneArrghusChildPuff_8049C678::fn_800F8BAC() {
     StoneArrghus_8049C718* parent = mParent;
     if (parent->mSlotUsed[mIndex] != 0) {
@@ -1294,15 +1294,15 @@ void StoneArrghusChildPuff_8049C678::fn_800F8BAC() {
             mVel_0x3c.x -= k * n.x;
             mVel_0x3c.y -= k * n.y;
             mVel_0x3c.z -= k * n.z;
-            if (mSoundTimer == 0) {
+            if (getSoundTimer() == 0) {
                 startSound_801F0E34(0x4002D, 0);
                 mSoundTimer = 1;
             }
         }
     }
-    if (mSoundTimer != 0) {
+    if (getSoundTimer() != 0) {
         mSoundTimer++;
-        if (mSoundTimer >= 0x1E) {
+        if (getSoundTimer() >= 0x1E) {
             mSoundTimer = 0;
         }
     }
