@@ -726,18 +726,21 @@ void ShadowLink2_804A43E8::setState_801C3B7C(int state) {
     mDir_0x98 = angleToDir_801F681C(field_0x33c);
 }
 
+inline void ShadowLink2_804A43E8::stepOutOfWall() {
+    if (isBlocked_0x4C(mLayer_0x4, &mPos)) {
+        mPos.x = mPrevPos.x;
+        mPos.y = mPrevPos.y;
+        JGeometry::TVec2f nudge;
+        calcVelocityToward_801D01A0(&field_0x32c, &nudge, 8.0f);
+        mPos.x += nudge.x;
+        mPos.y += nudge.y;
+    }
+}
+
 // 0x801C2ED4.
-// FIXME(shotgun): 99.99 %, missing/extra; behaviour drift.
 void ShadowLink2_804A43E8::updateState_0x90(u8 mapHit) {
     if (mapHit) {
-        if (isBlocked_0x4C(mLayer_0x4, &mPos)) {
-            mPos.x = mPrevPos.x;
-            mPos.y = mPrevPos.y;
-            JGeometry::TVec2f nudge;
-            calcVelocityToward_801D01A0(&field_0x32c, &nudge, 8.0f);
-            mPos.x += nudge.x;
-            mPos.y += nudge.y;
-        }
+        stepOutOfWall();
     }
     if ((getShadowLinkFight_801C0D70()->field_0x0 & 0x400) && isOnGround_801D0DD4()) {
         switch (mState) {

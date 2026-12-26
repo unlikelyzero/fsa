@@ -1226,7 +1226,7 @@ config.libs = [
         Object(NonMatching, "game/act_vulture.cpp"),
         Object(NonMatching, "game/shadow_link_fight_801C0D70.cpp"),
         Object(NonMatching, "game/act_shadow_link_generator.cpp"),
-        Object(NonMatching, "game/act_shadow_link_2.cpp"),
+        Object(Matching, "game/act_shadow_link_2.cpp"),
         Object(NonMatching, "game/act_shadow_link_2_801C5B08.cpp"),
         Object(Matching, "game/act_shadow_link_2_801C6A4C.cpp"),
         Object(NonMatching, "game/act_shadow_link_2_801C71BC.cpp"),
