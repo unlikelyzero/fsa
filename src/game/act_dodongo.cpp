@@ -702,7 +702,28 @@ void Dodongo_804A3334::fn_801ACFF4() {
     }
 }
 
-// FIXME: 99.56 %, regalloc-only; behaviour clean.
+inline void Dodongo_804A3334::spawnFlames() {
+    JGeometry::TVec3f pos = mPos;
+    if (field_0x254 == 0) {
+        field_0x254 = 1;
+        JGeometry::TVec2f step;
+        step.x = (mBox.f.x - mBox.i.x) / 8.0f;
+        step.y = (mBox.f.y - mBox.i.y) / 8.0f;
+        pos.x = mPos.x + mBox.i.x;
+        for (s32 i = 0; i < 8; i++) {
+            pos.y = mPos.y + mBox.i.y;
+            for (s32 j = 0; j < 8; j++) {
+                if ((s32)getTileCollisionCode_8022461C(&pos, mLayer_0x4) == 0x21 || fn_8022517C(&pos, mLayer_0x4) == 1) {
+                    getActorManager_801F856C()->spawnActor_801F9484('BLZE', mLayer_0x4, &pos, 0xE0C0, -1, -1);
+                }
+                pos.y += step.y;
+            }
+            pos.x += step.x;
+        }
+    }
+}
+
+// FIXME: 99.84 %, regalloc-only; behaviour clean.
 // Register allocation (f30/f31, r29/r30).
 void Dodongo_804A3334::fn_801ACCF0() {
     f32 scale = 1.0f;
@@ -736,24 +757,7 @@ void Dodongo_804A3334::fn_801ACCF0() {
             damagePlayersInBox_801F2B7C(mParamAtcp_0x114, -1, 9);
             fn_801F2B20(5);
 
-            JGeometry::TVec3f pos = mPos;
-            if (field_0x254 == 0) {
-                field_0x254 = 1;
-                JGeometry::TVec2f step;
-                step.x = (mBox.f.x - mBox.i.x) / 8.0f;
-                step.y = (mBox.f.y - mBox.i.y) / 8.0f;
-                pos.x = mPos.x + mBox.i.x;
-                for (s32 i = 0; i < 8; i++) {
-                    pos.y = mPos.y + mBox.i.y;
-                    for (s32 j = 0; j < 8; j++) {
-                        if ((s32)getTileCollisionCode_8022461C(&pos, mLayer_0x4) == 0x21 || fn_8022517C(&pos, mLayer_0x4) == 1) {
-                            getActorManager_801F856C()->spawnActor_801F9484('BLZE', mLayer_0x4, &pos, 0xE0C0, -1, -1);
-                        }
-                        pos.y += step.y;
-                    }
-                    pos.x += step.x;
-                }
-            }
+            spawnFlames();
         }
 
         if (mLife <= 0) {
