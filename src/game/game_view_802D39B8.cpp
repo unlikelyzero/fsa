@@ -296,14 +296,10 @@ u8 fn_802DEDFC(const s32* dir) {
 // Not auto-inlined: fn_802D4CCC calls fn_802DED40 and fn_802DEC40 out of line in the
 // original (docs/INLINING.md, pragma rule 1).
 #pragma auto_inline off
-// FIXME(shotgun): 92.60 %, missing/extra; behaviour near.
-// (view reload after __shl2i)
 s32 fn_802DED40(s32 layer, s32 slot) {
     return getGameView_802D6A9C()->fn_802D7B34(layer, slot);
 }
 
-// FIXME(shotgun): 79.73 %, missing/extra; behaviour near.
-// (view reload after __shl2i)
 void fn_802DEC40(s32 layer, s32 slot, u32 value) {
     getGameView_802D6A9C()->fn_802D7BE8(layer, slot, value);
 }
@@ -739,7 +735,7 @@ u8 GameView_804A9950::isInTransition_802DCD0C() {
     return gGameRoot2_8053AB10->field_0x24->mInTransition_0x1e8;
 }
 
-// FIXME: 99.06 %, missing/extra; behaviour clean.
+// FIXME: 99.09 %, missing/extra; behaviour clean.
 // Structurally close, one instruction: regalloc in clearStageTables' first loop
 // (as resetStage_802DA8DC; the target copies its zero with two mr, ours one li), clearScreenState's
 // bit-table loop as in fn_802DB6F0, and fn_802D7970's inlined view in r3 / value in r4
@@ -1765,7 +1761,7 @@ void GameView_804A9950::fn_802D6F38(u32 key, JGeometry::TVec2f pos, s32 value, b
     }
 }
 
-// FIXME: 92.58 %, missing/extra; behaviour near.
+// FIXME: 99.52 %, missing/extra; behaviour near.
 // Returns BOOL: the original widens the bool flag at return (clrlwi r3, r0, 24).
 // Still differs: the target reloads mView (lwz 0xc) for the id test after the epsilon
 // compare; ours keeps it in one register.
@@ -1792,7 +1788,7 @@ BOOL GameView_804A9950::fn_802D6D70(JGeometry::TVec2f a, JGeometry::TVec2f b, s3
     return found;
 }
 
-// FIXME: 99.09 %, regalloc-only; behaviour clean.
+// FIXME: 99.38 %, regalloc-only; behaviour clean.
 // Regalloc only: the loop's i * 4 / i * 8 counters and the match flag take other
 // registers.
 void GameView_804A9950::fn_802D6C10(JGeometry::TVec2f pos, u32 id) {
@@ -1841,7 +1837,7 @@ void GameView_804A9950::fn_802D6AAC(u8 value) {
 }
 
 GameView_804A9950* getGameView_802D6A9C(void) {
-    GameView_804A9950* view = gGameRoot_8053AAF8->field_0x4->mView;
+    GameView_804A9950* view = gGameRoot_8053AAF8->getField_0x4()->mView;
     return view;
 }
 
@@ -1849,7 +1845,7 @@ GameView_804A9950* getGameView_802D6A9C(void) {
 // tiles in field_0x2948 and, where the screen's mask (getScreenLayerMask_802D7AC4) has their bit set,
 // rewrites them to their other state; layer 8 and up also handle the two-cell and
 // multi-cell pieces. Layers below 8 then copy the "bg_tenso_sch.bin" tiles.
-// FIXME: 97.20 %, missing/extra; behaviour near.
+// FIXME: 97.36 %, missing/extra; behaviour near.
 void GameView_804A9950::fn_802D4CCC(s32 layer) {
     u64 mask = getGameView_802D6A9C()->getScreenLayerMask_802D7AC4(layer);
     field_0x131b8[layer] = 0;
