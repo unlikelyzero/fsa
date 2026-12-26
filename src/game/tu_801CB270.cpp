@@ -23,6 +23,10 @@
 #include "dolphin/gx.h"
 #include "JSystem/JMath/JMath.h"
 
+static inline void rotate(JGeometry::TVec2f& out, const JGeometry::TVec2f& v, s16 angle) {
+    out.set(v.x * JMASCos(angle) - v.y * JMASSin(angle), v.x * JMASSin(angle) + v.y * JMASCos(angle));
+}
+
 // Forward declaration (defined at its place below fn_801CC9F8).
 f32 pool_8053EF98(f32 v);
 
@@ -820,9 +824,8 @@ void fn_801CBB98(const JGeometry::TBox2f* box, const JGeometry::TVec3f* p, s32 a
     }
 }
 
-// FIXME: 96.99 %, scheduling+regalloc; behaviour clean.
-// Scheduling + regalloc: in both 45-degree turns the original computes the new y
-// (fmadds) before the new x (fmsubs); ours the other way round, so the float registers differ.
+// FIXME: 99.66 %, regalloc-only; behaviour clean.
+// Regalloc only: r4, r5 and r7 are permuted in the left/right turn comparison.
 // Steps pos (xy) away from center by speed when it is within radius: straight out, but turned to
 // the nearer side of dir (a quarter turn off it) when that direction is more than a quarter turn
 // from dir; on center itself, along dir (or (0, 1)) turned 45 degrees either way at random.
@@ -831,23 +834,18 @@ bool fn_801CB85C(const JGeometry::TVec2f* center, const JGeometry::TVec2f* dir, 
                  f32 speed) {
     bool moved = false;
     JGeometry::TVec2f d(pos->x - center->x, pos->y - center->y);
-    f32 sq = d.squared();
-    if (sq <= JGeometry::TUtilf::epsilon()) {
+    if (d.squared() <= JGeometry::TUtilf::epsilon()) {
         moved = true;
         JGeometry::TVec2f v(dir->x, dir->y);
         if (v.squared() <= JGeometry::TUtilf::epsilon()) {
             v.set(0.0f, 1.0f);
         }
         if ((s32)(2.0f * gGameRoot_8053AAF8->mRandom.get_ufloat_1()) == 0) {
-            f32 s = JMASSin(-0x2000);
-            f32 c = JMASCos(-0x2000);
-            d.set(v.x * c - v.y * s, v.x * s + v.y * c);
+            rotate(d, v, -0x2000);
         } else {
-            f32 s = JMASSin(0x2000);
-            f32 c = JMASCos(0x2000);
-            d.set(v.x * c - v.y * s, v.x * s + v.y * c);
+            rotate(d, v, 0x2000);
         }
-    } else if (sq <= radius * radius) {
+    } else if (d.squared() <= radius * radius) {
         moved = true;
         s16 dirAngle = JMath::atanTable_.atan2_(dir->x, dir->y) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180());
         s16 angle = JMath::atanTable_.atan2_(d.x, d.y) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180());
