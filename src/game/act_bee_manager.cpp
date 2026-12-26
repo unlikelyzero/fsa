@@ -30,7 +30,7 @@ void BeeManager_804AC810::init() {
 }
 
 // The `== true` tests on bool locals/results are the form that matches (plain truth tests: 94.06 %, 8 instructions short).
-// FIXME: 95.79% (scheduling+regalloc): same 538 instructions as target; register allocation in the 14-bee loops shifts by one GPR (r27/r28/r29 vs r25/r27/r28), and the 0.85f velocity scale and ACTOR_RUPY spawn argument setup schedule a few instructions in a different order.
+// FIXME: 95.94 % (scheduling+regalloc): same 538 instructions as target; register allocation in the 14-bee loops shifts by one GPR (r27/r28/r29 vs r25/r27/r28), and the 0.85f velocity scale and ACTOR_RUPY spawn argument setup schedule a few instructions in a different order.
 void BeeManager_804AC810::update() {
     if (field_0x230 != 0 && field_0x230 != 4) {
         field_0x280 += 0x222;
@@ -41,6 +41,7 @@ void BeeManager_804AC810::update() {
             field_0x282 = 1;
         }
         if (field_0x282 == 0) {
+            int i;
             for (int i = 0; i < 14; i++) {
                 BeeFormation_804AC7B8* bee = (BeeFormation_804AC7B8*)getActorManager_801F856C()->findActorBySerial_801F666C(field_0x240[i]);
                 if (bee != NULL) {
@@ -55,7 +56,7 @@ void BeeManager_804AC810::update() {
             }
             field_0x23c = field_0x238;
             int deadCount = 0;
-            for (int i = 0; i < 14; i++) {
+            for (i = 0; i < 14; i++) {
                 BeeFormation_804AC7B8* bee = (BeeFormation_804AC7B8*)getActorManager_801F856C()->findActorBySerial_801F666C(field_0x240[i]);
                 if (bee == NULL) {
                     deadCount++;
@@ -74,8 +75,9 @@ void BeeManager_804AC810::update() {
     }
 
     if (field_0x282 == 1) {
+        int i;
         bool allReady = true;
-        for (int i = 0; i < 14; i++) {
+        for (i = 0; i < 14; i++) {
             BeeFormation_804AC7B8* bee = (BeeFormation_804AC7B8*)getActorManager_801F856C()->findActorBySerial_801F666C(field_0x240[i]);
             if (bee != NULL) {
                 bee->field_0x230 = 4;
@@ -187,8 +189,9 @@ void BeeManager_804AC810::update() {
         break;
 
     case 3: {
+        int i;
         bool foundState2 = false;
-        for (int i = 0; i < 14; i++) {
+        for (i = 0; i < 14; i++) {
             BeeFormation_804AC7B8* bee = (BeeFormation_804AC7B8*)getActorManager_801F856C()->findActorBySerial_801F666C(field_0x240[i]);
             if (bee != NULL) {
                 if (bee->field_0x230 == 2) {
@@ -211,9 +214,10 @@ void BeeManager_804AC810::update() {
     }
 
     case 4: {
+        int i;
         bool noneExist = true;
         bool allDone = true;
-        for (int i = 0; i < 14; i++) {
+        for (i = 0; i < 14; i++) {
             BeeFormation_804AC7B8* bee = (BeeFormation_804AC7B8*)getActorManager_801F856C()->findActorBySerial_801F666C(field_0x240[i]);
             if (bee != NULL) {
                 noneExist = false;
