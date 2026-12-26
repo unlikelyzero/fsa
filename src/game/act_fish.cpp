@@ -12,10 +12,12 @@
 #include "game/SpriteParams.h"
 #include "game/act/act_fish.h"
 
-// FIXME: 97.53 %, scheduling+regalloc + reloc-name; behaviour clean.
+// FIXME: 97.56 %, scheduling+regalloc + reloc-name; behaviour clean.
 // FIXME(shotgun): different + reloc-name (register order and literal placement in the spawn loop)
 void Fish_804AC658::init() {
     u32 param = mSpawnParam_0x90;
+    s32 y;
+    s32 x;
     mSpawnParam_0x90 = param & 0xFFF;
     mLife = 10000;
     s32 base = (param >> 12) & 0xFF;
@@ -51,9 +53,9 @@ void Fish_804AC658::init() {
         s32 height = (s32)(box->f.y - y0);
         s32 n = 0;
         s32 xi = 1;
-        for (s32 x = 16; x < width; x += 16) {
+        for (x = 16; x < width; x += 16) {
             s32 packed = xi + 0x20;
-            for (s32 y = 16; y < height; y += 16) {
+            for (y = 16; y < height; y += 16) {
                 JGeometry::TVec2f p;
                 p.x = x + x0;
                 p.y = y + y0;
