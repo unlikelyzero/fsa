@@ -107,6 +107,25 @@ static inline ActorBase_804A5770* actorBySerial(s32 serial) {
     return getActorManager_801F856C()->findActorBySerial_801F666C(serial);
 }
 
+inline void Boulder_8049C4C0::breakFloor() {
+    for (s32 k = 0; k < 4; k++) {
+        JGeometry::TVec3f p = mPos;
+        p.x += lbl_80463678[k * 2];
+        p.y += lbl_80463678[k * 2 + 1];
+        s32 code = getTileCollisionCode_8022461C(&p, mLayer_0x4);
+        if ((code == 3 || code == 0xE || code == 2) && !isScreenFlagSet_0x34()) {
+            getGameView_802D6A9C()->fn_802D79E8(mLayer_0x4, 4.0f, 0.0f, false);
+            spawnEmitter_8013CC50(mLayer_0x4, &mPos, 0x76, 0, 0, NULL, NULL, true, 0.8f);
+            field_0x240 = 1;
+            setScreenFlag_0x30(0xFF, true);
+            startSound_801F0E34(0x4002C, 0);
+            mPos = actorBySerial(getActorManager_801F856C()->fn_801F778C(ACTOR_BTIN, &mPos, NULL))->mPos;
+            mPos.z = 0.0f;
+            mPos.y += 8.0f;
+        }
+    }
+}
+
 // Hurts player `i` if one of their points is inside the boulder.
 static inline void hurtPlayer(Boulder_8049C4C0* a, s32 i) {
     JGeometry::TBox2f box = a->mBox;
@@ -124,7 +143,8 @@ static inline void hurtPlayer(Boulder_8049C4C0* a, s32 i) {
     }
 }
 
-// FIXME: only the register of the layer differs, in the player loop and the last check.
+// FIXME: the layer's register differs, and breakFloor's 8.0f is pooled before -0.5f in the original. A plain breakFloor
+// below this function gives that order, but it has one call site and fails rule R2.
 void Boulder_8049C4C0::fn_800F5E08() {
     if (field_0x240 != 0) {
         field_0x244++;
@@ -189,26 +209,6 @@ void Boulder_8049C4C0::fn_800F5E08() {
     JGeometry::TBox2f* box = layer < 8 ? &view->mVisibleBox : &view->field_0xdc;
     if (50.0f + box->f.y < mPos.y) {
         mAlive = false;
-    }
-}
-
-// Inlined by fn_800F5E08; defined below it, as its 8.0f precedes that function's constants.
-void Boulder_8049C4C0::breakFloor() {
-    for (s32 k = 0; k < 4; k++) {
-        JGeometry::TVec3f p = mPos;
-        p.x += lbl_80463678[k * 2];
-        p.y += lbl_80463678[k * 2 + 1];
-        s32 code = getTileCollisionCode_8022461C(&p, mLayer_0x4);
-        if ((code == 3 || code == 0xE || code == 2) && !isScreenFlagSet_0x34()) {
-            getGameView_802D6A9C()->fn_802D79E8(mLayer_0x4, 4.0f, 0.0f, false);
-            spawnEmitter_8013CC50(mLayer_0x4, &mPos, 0x76, 0, 0, NULL, NULL, true, 0.8f);
-            field_0x240 = 1;
-            setScreenFlag_0x30(0xFF, true);
-            startSound_801F0E34(0x4002C, 0);
-            mPos = actorBySerial(getActorManager_801F856C()->fn_801F778C(ACTOR_BTIN, &mPos, NULL))->mPos;
-            mPos.z = 0.0f;
-            mPos.y += 8.0f;
-        }
     }
 }
 
