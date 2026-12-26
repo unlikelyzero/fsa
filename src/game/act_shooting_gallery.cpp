@@ -137,33 +137,33 @@ ShootingGallery_804A2B18::~ShootingGallery_804A2B18() {
     }
 }
 
-// FIXME: 97.96 %, missing/extra + reloc-name; behaviour drift.
+// FIXME: 98.08 %, missing/extra + reloc-name; behaviour drift.
 // The original reloads mPos.z for savedPos.z at the top (ours reuses the load made for pos), and in
 // case 3 it copies the zeroed loop counter into the flag/count register (mr) where ours loads 0 twice;
 // stack slots of the by-value position temporaries and the loop registers differ.
 void ShootingGallery_804A2B18::fn_8019F3AC() {
-    JGeometry::TVec3f pos = mPos;
+    JGeometry::TVec3f pos = getPos();
     pos.y -= 50.0f;
     JGeometry::TVec3f savedPos;
-    savedPos.x = mPos.x;
-    savedPos.y = mPos.y;
-    savedPos.z = mPos.z;
+    savedPos.x = getPos().x;
+    savedPos.y = getPos().y;
+    savedPos.z = getPos().z;
     // Unused copy of mPos at 0xa0(r1) (like camPos in act_digging_game.cpp).
-    JGeometry::TVec3f unusedPos = mPos;
+    JGeometry::TVec3f unusedPos = getPos();
     JGeometry::TBox2f box(mBox);
-    box.i.x += mPos.x;
-    box.i.y += mPos.y;
-    box.f.x += mPos.x;
-    box.f.y += mPos.y;
+    box.i.x += getPos().x;
+    box.i.y += getPos().y;
+    box.f.x += getPos().x;
+    box.f.y += getPos().y;
     JGeometry::TBox2f visibleBox;
 
     fn_80239914(&box, mLayer_0x4, mSerial);
 
     box = mBox2;
-    box.i.x += mPos.x;
-    box.i.y += mPos.y;
-    box.f.x += mPos.x;
-    box.f.y += mPos.y;
+    box.i.x += getPos().x;
+    box.i.y += getPos().y;
+    box.f.x += getPos().x;
+    box.f.y += getPos().y;
 
     switch (mState) {
     case 0: {
@@ -241,16 +241,16 @@ void ShootingGallery_804A2B18::fn_8019F3AC() {
         }
         break;
     case 3: {
-        savedPos.x = mPos.x;
-        savedPos.y = mPos.y;
-        savedPos.z = mPos.z;
+        savedPos.x = getPos().x;
+        savedPos.y = getPos().y;
+        savedPos.z = getPos().z;
         mPos.x = 128.0f;
         mPos.y = 138.0f;
         box = mBox2;
-        box.i.x += mPos.x;
-        box.i.y += mPos.y;
-        box.f.x += mPos.x;
-        box.f.y += mPos.y;
+        box.i.x += getPos().x;
+        box.i.y += getPos().y;
+        box.f.x += getPos().x;
+        box.f.y += getPos().y;
         fn_80239914(&box, mLayer_0x4, mSerial);
         mPos.x = savedPos.x;
         mPos.y = savedPos.y;
@@ -312,8 +312,9 @@ void ShootingGallery_804A2B18::fn_8019F3AC() {
         }
 
         if (field_0x258 == 0) {
-            s32 halfCount = 0;
-            for (s32 i = 0; i < 4; i++) {
+            s32 halfCount;
+            s32 i;
+            for (i = 0, halfCount = 0; i < 4; i++) {
                 if (lbl_804C6330[i] >= 5 || hasPlayerLeader_8022F514(i)) {
                     halfCount++;
                 }
