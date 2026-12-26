@@ -35,18 +35,17 @@ static inline void fn_802162B8_loop(cls_80216238Sub* sub, s32 id, s32 key) {
                 fn_80230498(i, &pos, effect, 0xFF, -0x80, -0x80, true);
             } else {
                 GameView_804A9950* view = getGameView_802D6A9C();
+                JGeometry::TVec3f goal(32.0f + view->mVisibleBox.i.x, view->mVisibleBox.i.y + yTarget, 0.0f);
                 f32 d = sub->mFlagA;
-                f32 yGoal = view->mVisibleBox.i.y + yTarget;
-                stepToward(pos.x, 32.0f + view->mVisibleBox.i.x, d);
-                stepToward(pos.y, yGoal, d);
-                stepToward(pos.z, 0.0f, d);
+                stepToward(pos.x, goal.x, d);
+                stepToward(pos.y, goal.y, d);
+                stepToward(pos.z, goal.z, d);
                 fn_80230498(i, &pos, sub->field_0xc.field_0x0 + 0x33A, 0xFF, -0x80, -0x80, true);
             }
         }
     }
 }
 
-// FIXME(shotgun): 99.29 %, regalloc-only; behaviour clean.
 // cls_80216238Sub
 void cls_80216238Sub::fn_802162B8(s32 id, s32 key) {
     if (mFlag8) {
