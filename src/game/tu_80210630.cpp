@@ -63,11 +63,11 @@ void cls_804A61C8::fn_80210A30(JGeometry::TBox2f* out) {
     setBox(out, field_0x54);
 }
 
-// FIXME: 98.00 %, regalloc-only; behaviour clean.
+// FIXME: 98.75 %, regalloc-only; behaviour clean.
 void cls_804A61C8::fn_80210990(s32 dir, JGeometry::TBox2f* out) {
-    f32 x = field_0x54.x;
-    f32 y = field_0x54.y;
-    setBox(out, field_0x54);
+    f32 x = getField_0x54().x;
+    f32 y = getField_0x54().y;
+    setBox(out, getField_0x54());
     switch (dir) {
     case 0:
         out->f.x -= 8.0f * x;
