@@ -99,10 +99,8 @@ void SpiralStaircase_804A7A68::update() {
         if (getScreenFlagBit_0x3C() != 0 && !isScreenFlagSet_0x34()) {
             break;
         }
-        f32 x0 = mBox.i.x + mPos.x;
-        f32 x1 = mBox.f.x + mPos.x;
-        f32 y0 = mBox.i.y + mPos.y;
-        f32 y1 = mBox.f.y + mPos.y;
+        JGeometry::TBox2f box(mBox);
+        box.addPos(mPos.x, mPos.y);
         for (s32 i = 0; i < 4; i++) {
             if (getPlayerPos_8023E724(i)->z > 0.0f && !fn_8023EA28(i)) {
                 return;
@@ -112,7 +110,7 @@ void SpiralStaircase_804A7A68::update() {
             }
             JGeometry::TVec3f* p = getPlayerPos_8023E724(i);
             bool in = false;
-            if (p->x >= x0 && p->y >= y0 && p->x < x1 && p->y < y1) {
+            if (p->x >= box.i.x && p->y >= box.i.y && p->x < box.f.x && p->y < box.f.y) {
                 in = true;
             }
             if (in) {
@@ -139,7 +137,7 @@ void SpiralStaircase_804A7A68::update() {
                 }
                 JGeometry::TVec3f* p = getPlayerPos_8023E724(i);
                 bool in = false;
-                if (p->x >= x0 && p->y >= y0 && p->x < x1 && p->y < y1) {
+                if (p->x >= box.i.x && p->y >= box.i.y && p->x < box.f.x && p->y < box.f.y) {
                     in = true;
                 }
                 if (in && !fn_8022F478(i)) {
