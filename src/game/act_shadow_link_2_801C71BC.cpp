@@ -325,7 +325,7 @@ void ShadowLink2_804A43E8::fn_801C844C() {
     }
 }
 
-// FIXME(shotgun): 98.98 %, missing/extra; behaviour near.
+// FIXME(shotgun): 99.24 %, missing/extra; behaviour near.
 void ShadowLink2_804A43E8::fn_801C7F98() {
     fn_801C844C();
     fn_801C8C84(0, 0);
@@ -359,13 +359,11 @@ void ShadowLink2_804A43E8::fn_801C7F98() {
         JGeometry::TVec3f p1;
         getRailPointPos_800FE294(&p1, field_0x358.fn_80214244(), prev);
         copy1 = p1;
-        f32 dx0 = copy0.x - field_0x32c.x;
-        f32 dy0 = copy0.y - field_0x32c.y;
-        f32 dx1 = copy1.x - field_0x32c.x;
-        f32 dy1 = copy1.y - field_0x32c.y;
-        s32 a1 = (s32)(10430.378f * JMath::atanTable_.atan2_(dx1, dy1));
+        JGeometry::TVec2f to0(copy0.x - field_0x32c.x, copy0.y - field_0x32c.y);
+        JGeometry::TVec2f to1(copy1.x - field_0x32c.x, copy1.y - field_0x32c.y);
+        s32 a1 = (s32)(10430.378f * JMath::atanTable_.atan2_(to1.x, to1.y));
         f32 d1 = __fabsf((f32)(s16)(angle - a1));
-        s32 a0 = (s32)(10430.378f * JMath::atanTable_.atan2_(dx0, dy0));
+        s32 a0 = (s32)(10430.378f * JMath::atanTable_.atan2_(to0.x, to0.y));
         f32 d0 = __fabsf((f32)(s16)(angle - a0));
         if (d0 * 0.000030517578f < d1 * 0.000030517578f) {
             if (getField_0x4() != field_0x358.fn_80214244()->fn_800FE25C(prev)) {
