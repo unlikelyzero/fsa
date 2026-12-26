@@ -584,8 +584,9 @@ void BattleHud_804B146C::fn_80425F24() {
     mScreen->draw(0.0f, 0.0f, gGameRoot2_8053AB10->field_0x10);
 }
 
-// FIXME(shotgun): 97.86 %, regalloc-only; behaviour clean.
+// FIXME(shotgun): 99.02 %, regalloc-only; behaviour clean.
 void BattleHud_804B146C::fn_804257E4() {
+    int i;
     for (int i = 0; i < 4; i++) {
         u8 bit = (u8)(1 << i);
         bool takesPart = checkBit(gGameRoot_8053AAF8->mPlayerMask, i);
@@ -650,7 +651,7 @@ void BattleHud_804B146C::fn_804257E4() {
         }
     }
     fn_80422824();
-    for (int i = 0; i < 4; i++) {
+    for (i = 0; i < 4; i++) {
         fn_80424148(i, false);
         if (gGameRoot2_8053AB10->field_0x20->field_0x148[i] != 0) {
             s32 x = field_0x4->search(lbl_8048EF80[i])->getBounds()->i.x;
