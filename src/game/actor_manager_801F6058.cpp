@@ -793,7 +793,18 @@ void addCalcAngle2_801F714C(u16* value, u16 target, u16 step, u16 maxStep) {
     }
 }
 
-// FIXME(shotgun): 98.97 %, scheduling+regalloc; behaviour clean.
+inline void ActorManager_804A5800::throwOff(ActorBase_804A5770* a, ActorBase_804A5770* b, f32 dx, f32 dy) {
+    f32 z = a->mVel_0x3c.z;
+    f32 c = JMath::sincosTable_.cosShort(
+        (s32)(JMath::atanTable_.atan2_(dx, dy) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180())));
+    f32 s = JMath::sincosTable_.sinShort(
+        (s32)(JMath::atanTable_.atan2_(dx, dy) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180())));
+    JGeometry::TVec3f v(5.0f * s, 5.0f * c, z);
+    a->mVel_0x3c = v;
+    b->field_0x94 = 1;
+}
+
+// FIXME(shotgun): 99.33 %, scheduling+regalloc; behaviour clean.
 // The pairwise push pass over the actors fn_801F871C listed in mPushSerials_0x201c: each pair on the
 // same layer whose boxes overlap (and the second's 0xBC is not lower) records the other's
 // serial in field_0x9c. Kind 2 (0xB8) only records it; the others are pushed out of the overlap
@@ -801,6 +812,7 @@ void addCalcAngle2_801F714C(u16* value, u16 target, u16 step, u16 maxStep) {
 // also knocking the actor back at 5 and flagging the BOYO's 0x94.
 void ActorManager_804A5800::fn_801F6A4C() {
     JGeometry::TVec3f pos;
+    s32 j;
     JGeometry::TBox2f boxB;
     JGeometry::TBox2f boxA;
     for (s32 i = 0; i <= mPushSerialNum_0x301c; i++) {
@@ -814,7 +826,7 @@ void ActorManager_804A5800::fn_801F6A4C() {
         boxA = a->mBox;
         offsetBox(&boxA, a->mPos.x, a->mPos.y);
         a->field_0x9c = -1;
-        for (s32 j = 0; j < mPushSerialNum_0x301c; j++) {
+        for (j = 0; j < mPushSerialNum_0x301c; j++) {
             ActorBase_804A5770* b =
                 getActorManager_801F856C()->findActorBySerial_801F666C(mPushSerials_0x201c[j]);
             if (b == NULL || !b->mAlive) {
@@ -847,14 +859,7 @@ void ActorManager_804A5800::fn_801F6A4C() {
                 pos.x += JMath::sincosTable_.sinShort(angle);
                 pos.y += JMath::sincosTable_.cosShort(angle);
                 if (b->mActorId == 'BOYO') {
-                    f32 z = a->mVel_0x3c.z;
-                    f32 c = JMath::sincosTable_.cosShort(
-                        (s32)(JMath::atanTable_.atan2_(dx, dy) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180())));
-                    f32 s = JMath::sincosTable_.sinShort(
-                        (s32)(JMath::atanTable_.atan2_(dx, dy) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180())));
-                    JGeometry::TVec3f v(5.0f * s, 5.0f * c, z);
-                    a->mVel_0x3c = v;
-                    b->field_0x94 = 1;
+                    throwOff(a, b, dx, dy);
                 }
                 if (!a->fn_801F23BC(a->mLayer_0x4, &pos, &a->mPos, &a->mMapBox_0x80, NULL, NULL, false)) {
                     tries++;

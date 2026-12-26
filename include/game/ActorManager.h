@@ -285,6 +285,8 @@ public:
     // The update pass (0x730 bytes).
     void fn_801F871C();
     // 0x801F6A4C: the pairwise push pass over mPushSerials_0x201c, called by fn_801F871C.
+    // Inlined in fn_801F6A4C: throws a away from the BOYO actor b.
+    void throwOff(ActorBase_804A5770* a, ActorBase_804A5770* b, f32 dx, f32 dy);
     void fn_801F6A4C();
     // fn_801F857C, then resets the spawn state: mSpawnCount = 0, mLastSlot
     // = mActorEnd = -1, mListHead = NULL, mAllDefeated_0x305c = field_0x3041 = 0.
