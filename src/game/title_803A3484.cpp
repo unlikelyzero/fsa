@@ -313,7 +313,7 @@ void Title_804AF820::fn_803A5380() {
     }
 }
 
-// FIXME: 99.25 %, scheduling+regalloc + reloc-name; behaviour clean.
+// FIXME: 99.29 %, scheduling+regalloc + reloc-name; behaviour clean.
 // Scheduling and registers only: in calcBlink the original keeps
 // the hold time in r5 and twice the period in r4 (ours r3 / r5); in the cloud
 // loop it loads field_0x104[i] at the top of the body and keeps the emitter
@@ -349,7 +349,7 @@ void Title_804AF820::fn_803A44D8() {
             if (field_0x154 == 1) {
                 // The six cloud models and the title's effects.
                 JGeometry::TVec3f scale(7.0f, 7.0f, 7.0f);
-                JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+                JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
                 JPADrawInfo info;
                 Mtx mtx;
                 PSMTXIdentity(mtx);
