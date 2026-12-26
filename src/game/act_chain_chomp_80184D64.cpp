@@ -53,7 +53,7 @@ void ChainChomp_804A18E0::init() {
 }
 
 // 0x80184FC0.
-// FIXME(shotgun): 99.33 %, scheduling+regalloc; behaviour near.
+// FIXME(shotgun): 99.34 %, scheduling+regalloc; behaviour near.
 void ChainChomp_804A18E0::update() {
     f32 dx;
     f32 x0;
@@ -320,6 +320,7 @@ void ChainChomp_804A18E0::update() {
             }
         }
         if (field_0x240 == 0 && field_0x25c == 0) {
+            s32 i;
             field_0x254 = getActorManager_801F856C()->fn_801F7664(&mPos, NULL);
             s32 serial = field_0x254;
             if (serial >= 0 &&
@@ -334,7 +335,7 @@ void ChainChomp_804A18E0::update() {
             }
             s32 end = getActorManager_801F856C()->getActorEnd();
             s32 found = 0;
-            for (s32 i = 0; i < end; i++) {
+            for (i = 0; i < end; i++) {
                 ActorBase_804A5770* act = getActorManager_801F856C()->mActors[i];
                 if (act != NULL && act->mLayer_0x4 == mLayer_0x4 && act->mParamDstr_0x1a8 == true) {
                     found = 1;
