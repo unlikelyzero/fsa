@@ -3216,10 +3216,10 @@ void TileMap_804AA858::fn_802F5570(const JGeometry::TVec3f* pos, SpriteParams_80
     }
 }
 
-// FIXME: 90.68 %, missing/extra + reloc-name; behaviour near.
+// FIXME: 92.05 %, missing/extra + reloc-name; behaviour near.
 // Still differs: the table loop's setup (the original keeps slot * 4 in r25 and
 // adds it to each table base) and register allocation.
-void TileMap_804AA858::fn_802F53F4(s32 slot, const cls_804AA858Sub11C* record) {
+void TileMap_804AA858::fn_802F53F4(const s32 slot, const cls_804AA858Sub11C* record) {
     if (record->f.mValid == 0) {
         return;
     }
