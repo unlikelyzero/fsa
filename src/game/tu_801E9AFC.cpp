@@ -217,12 +217,12 @@ void cls_801E9AFC::fn_801EA108(const JGeometry::TVec2f* pos, s16 angle, f32 z) {
     drawQuadVertex(center, left, bottom, rot, z, s0, 1.0f);
 }
 
-// FIXME: 96.42 %, scheduling+regalloc; behaviour clean.
+// FIXME: 97.63 %, scheduling+regalloc; behaviour clean.
 // Same instructions as the original; registers and order still differ.
 void cls_801E9AFC::fn_801E9C74() {
     u8 both = getGameView_802D6A9C()->isInTransition_802DCD0C();
     u8 outlines;
-    u8 sprites;
+    bool sprites;
     if (both) {
         outlines = field_0x0[0].hasSlots() || field_0x0[1].hasSlots() ? true : false;
         sprites = outlines || field_0x0[0].hasSerials() || field_0x0[1].hasSerials() ? true : false;
