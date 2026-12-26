@@ -364,7 +364,7 @@ f32 WarningWindow_804B1634::fn_80430368(u8 noun, s32 count, char* out) {
     return 0.0f;
 }
 
-// FIXME(shotgun): 99.27 %, scheduling+regalloc; behaviour clean.
+// FIXME(shotgun): 99.35 %, scheduling+regalloc; behaviour clean.
 // WarningWindow_804B1634
 void WarningWindow_804B1634::fn_8042F6DC() {
     f32 w = field_0xb8[0] + 48.0f;
@@ -463,12 +463,11 @@ void WarningWindow_804B1634::fn_8042F6DC() {
             field_0x8->search(0x0050776375723032ull)->resize(field_0xb8[2], cur2->getHeight());
         }
         u8 cursor = field_0xea;
-        f32 y;
         f32 x;
         J2DPane* textX = field_0x8->search(0x0000005477743031ull);
         x = ((J2DTextBox*)field_0x8->search(0x0000005477743031ull))->getBounds()->i.x + textX->getWidth() / 2.0f;
         J2DPane* textY = field_0x8->search(0x0000005477743031ull);
-        y = ((J2DTextBox*)field_0x8->search(0x0000005477743031ull))->getBounds()->i.y + textY->getHeight() / 2.0f;
+        f32 y = ((J2DTextBox*)field_0x8->search(0x0000005477743031ull))->getBounds()->i.y + textY->getHeight() / 2.0f;
         if (cursor == 0) {
             x += (field_0xb8[1] - field_0xc8 - field_0x8->search(0x0050776375723031ull)->getWidth()) / 2.0f;
         } else {
