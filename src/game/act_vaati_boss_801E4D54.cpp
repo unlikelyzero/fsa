@@ -176,8 +176,7 @@ void VaatiBoss_804A4958::fn_801E5754() {
     }
 }
 
-// FIXME: 98.80 %, missing/extra; behaviour near.
-// The original materialises the isZero() result (mfcr, extrwi.) before testing it; ours branches on the compare.
+// FIXME: 99.13 %, missing/extra; behaviour near.
 // FIXME(shotgun): written from asm
 void VaatiBoss_804A4958::fn_801E4D88() {
     ActorBase_804A5770* actors[ACTOR_MANAGER_MAX_ACTORS];
@@ -253,7 +252,7 @@ void VaatiBoss_804A4958::fn_801E4D88() {
             u32 pulling = mFlags & 0x4000;
             if (!pulling && hasBombEntry4(this, actor) && !hasBombEntry5(this, actor)) {
                 fn_801E5BA8(actor, &out, false);
-            } else if (pulling && !out.isZero()) {
+            } else if (pulling && out.isZero() == false) {
                 if (out.z > 0.0f) {
                     actor->mVel_0x3c = JGeometry::TVec3f(0.0f, 0.0f, 0.0f);
                     if (!hasBombEntry4(this, actor)) {
