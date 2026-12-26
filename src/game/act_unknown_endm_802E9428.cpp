@@ -141,7 +141,7 @@ static inline bool contains(const JGeometry::TBox2f& b, const JGeometry::TVec3f&
 }
 
 // Still differs: cases 0 and 7 lay their shared block out first and branch back to it.
-// FIXME: 94.73 %, missing/extra + reloc-name; behaviour drift.
+// FIXME: 94.75 %, missing/extra + reloc-name; behaviour drift.
 void UnknownENDM_804AA0FC::update() {
     field_0x234++;
     switch (field_0x23c) {
@@ -221,7 +221,7 @@ void UnknownENDM_804AA0FC::update() {
             view->mStage_0x4 = stage;
             view->mLevel_0x8 = level;
             getGameView_802D6A9C()->fn_802D9CD8();
-            s32 prevLevel = field_0x280;
+            s32 prevLevel = getField_0x280();
             s32 prevStage = field_0x284;
             view = getGameView_802D6A9C();
             view->mStage_0x4 = prevStage;
@@ -309,7 +309,7 @@ void UnknownENDM_804AA0FC::update() {
             dir[1] = 0;
             getGameView_802D6A9C()->stepScreen_802DCD1C(dir);
         }
-        s32 prevLevel = field_0x280;
+        s32 prevLevel = getField_0x280();
         s32 prevStage = field_0x284;
         view = getGameView_802D6A9C();
         view->mStage_0x4 = prevStage;

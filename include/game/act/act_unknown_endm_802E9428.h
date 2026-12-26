@@ -20,6 +20,7 @@ public:
     void stepZoom();
     u8 tickTimer();
     bool fn_802E9884(JGeometry::TVec3f pos);
+    s32 getField_0x280() const { return field_0x280; }
     /* 0x230 */ u8 field_0x230;
     /* 0x231 */ u8 field_0x231;
     /* 0x232 */ u8 field_0x232[2];
