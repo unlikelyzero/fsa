@@ -65,9 +65,10 @@ static inline void setViewBit(s32 bit) {
 // Message ids by the spawner's bits 8-11 (field_0x258).
 static u32 lbl_804A3740[] = {0x2D6, 0x2F0, 0x2F1, 0x2F3, 0x2F7, 0x2F8, 0x2F9};
 
-// FIXME(shotgun): 97.27 %, scheduling+regalloc + reloc-name; behaviour drift.
+// FIXME(shotgun): 97.40 %, scheduling+regalloc + reloc-name; behaviour drift.
 // Registers and instruction order still differ.
 void PrincessZeldaMotionObjectSpawner_804A375C::update() {
+    s32 i;
     s32 dir = -1;
     f32 dist = 0.0f;
     JGeometry::TVec3f pos;
@@ -130,8 +131,8 @@ void PrincessZeldaMotionObjectSpawner_804A375C::update() {
                 break;
             }
         } else {
-            s32 count = 0;
-            for (s32 i = 0; i < 4; i++) {
+            s32 count;
+            for (i = 0, count = 0; i < 4; i++) {
                 if (isPlayerActive_8023F264(i) && i == getRepresentativePlayer_8022EA0C(i) && getField_0x4() == getPlayerLayer_8023DE58(i) &&
                     !fn_80230188(i) && !fn_8022DCD8(i) && !isPlayerDead_80236B50(i) && !fn_8022D534(i)) {
                     f32 dx = getPlayerPos_8023E724(i)->x - mPos.x;
@@ -157,7 +158,7 @@ void PrincessZeldaMotionObjectSpawner_804A375C::update() {
         if (getActorManager_801F856C()->fn_801F68E0() == 0) {
             break;
         }
-        for (s32 i = 0; i < 4; i++) {
+        for (i = 0; i < 4; i++) {
             fn_80230C6C(i);
         }
         mState = 6;
@@ -185,7 +186,7 @@ void PrincessZeldaMotionObjectSpawner_804A375C::update() {
         box.f.x += mHomePos.x;
         box.i.y += mHomePos.y;
         box.f.y += mHomePos.y;
-        pos.set(0.0f, 0.0f, 0.0f);
+        pos.zero();
         pos.y = -10.0f;
         fn_8022FEB8(&box, mLayer_0x4, mSerial, false, false);
         field_0x248 = fn_8022FD8C(mSerial);
@@ -241,7 +242,7 @@ void PrincessZeldaMotionObjectSpawner_804A375C::update() {
             setViewBit(getField_0x254());
             fn_80119DD0()->startFade_80119998(200, 0, 2, 0, 0, 100, 0);
             startSound_801F0E34(0x400B7, 0);
-            for (s32 i = 0; i < 4; i++) {
+            for (i = 0; i < 4; i++) {
                 fn_80230FD0(i, 0x10003);
             }
             field_0x234 = 200;
@@ -267,7 +268,7 @@ void PrincessZeldaMotionObjectSpawner_804A375C::update() {
         getGameView_802D6A9C()->fn_802D79E8(mLayer_0x4, 4.0f, 0.0f, false);
         playSe_801F0D20(0x50);
         if (getField_0x234() == 0) {
-            for (s32 i = 0; i < 4; i++) {
+            for (i = 0; i < 4; i++) {
                 if (isPlayerActive_8023F264(i) && getField_0x4() == getPlayerLayer_8023DE58(i)) {
                     healPlayerGroup_80236554(i, 0x20, false);
                 }
