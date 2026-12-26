@@ -49,7 +49,6 @@ LiftableWood_804A87A8::~LiftableWood_804A87A8() {
     }
 }
 
-// FIXME: 99.96 %, scheduling: the original loads mPos.y before mPos.z for setGlobalTranslation.
 void LiftableWood_804A87A8::update() {
     switch (mState) {
     case 0: {
@@ -113,7 +112,10 @@ void LiftableWood_804A87A8::update() {
                         mEmitter230->becomeInvalidEmitter();
                         mEmitter230 = NULL;
                     } else {
-                        mEmitter230->setGlobalTranslation(mPos.x, mPos.y, mPos.z);
+                        f32 x = mPos.x;
+                        f32 y = mPos.y;
+                        f32 z = mPos.z;
+                        mEmitter230->setGlobalTranslation(x, y, z);
                         mTimer240--;
                     }
                 }
