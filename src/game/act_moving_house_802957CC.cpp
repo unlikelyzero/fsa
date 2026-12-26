@@ -981,7 +981,7 @@ inline bool MovingHouse_804A7AE0::isClearOfPlayers() {
     return true;
 }
 
-// FIXME: 96.51 %, missing/extra + reloc-name; behaviour near.
+// FIXME: 96.62 %, missing/extra + reloc-name; behaviour near.
 void MovingHouse_804A7AE0::update() {
     mPos.set(field_0x238);
     for (s32 i = 0; i < 4; i++) {
@@ -1157,7 +1157,7 @@ void MovingHouse_804A7AE0::update() {
                         } else {
                             u16 idsA[4] = {0x321, 0x322, 0x323, 0x324};
                             u16 idsB[4] = {0x31D, 0x31E, 0x31F, 0x320};
-                            u8 flag = getGameView_802D6A9C()->field_0x131f2;
+                            const u8 flag = getGameView_802D6A9C()->field_0x131f2;
                             for (s32 i = 0; i < 4; i++) {
                                 if (mEmitters2[i] == NULL) {
                                     u16 effId = idsA[i];
