@@ -2756,10 +2756,14 @@ void GameView_804A9950::fn_802D3D48() {
     }
 }
 
-// FIXME: 99.48 %, missing/extra; behaviour clean.
-// One instruction: the target stores the spawn position's z (0.0f) twice
-// (x, z, z, y); a second `pos.z = 0.0f;` matches but would be a duplicated statement, so the
-// source the original had here (an inline that also zeroes z?) is still unknown.
+// The camera's position in the map, from the view matrix's translation.
+static inline void getCameraPos(JGeometry::TVec3f* out) {
+    Camera_804AA9E4* camera = gGameRoot2_8053AB10->field_0x24;
+    out->x = -camera->mViewMtx_0x4[0][3];
+    out->y = -camera->mViewMtx_0x4[1][3];
+    out->z = 0.0f;
+}
+
 void GameView_804A9950::fn_802D3A18() {
     u8 paused = gGameRoot_8053AAF8->field_0x94;
     if (gGameRoot_8053AAF8->field_0x96 != 0) {
@@ -2800,10 +2804,8 @@ void GameView_804A9950::fn_802D3A18() {
             lbl_8053AED0->fn_8043EDE8(field_0xc4 / 60);
             gAudioMgr_8053AF80->playSystemSound_80458880(0x35, -1);
         } else if (field_0xc4 == 0) {
-            Camera_804AA9E4* camera = gGameRoot2_8053AB10->field_0x24;
             JGeometry::TVec3f pos;
-            pos.x = -camera->mViewMtx_0x4[0][3];
-            pos.y = -camera->mViewMtx_0x4[1][3];
+            getCameraPos(&pos);
             pos.z = 0.0f;
             if (gGameRoot_8053AAF8->field_0x7f != 0) {
                 getActorManager_801F856C()->spawnActor_801F9484(ACTOR_TUTM, 0, &pos, 0, -1, -1);
