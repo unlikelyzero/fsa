@@ -241,8 +241,6 @@ void ShadowLink2_804A43E8::fn_801C50A8(int state) {
 }
 
 // 0x801C3B7C.
-// FIXME: 99.87 %, regalloc-only; behaviour near.
-// FIXME(shotgun): behaviour drift remains (see fingerprint).
 void ShadowLink2_804A43E8::setState_801C3B7C(int state) {
     fn_801C50A8(state);
     switch (state) {
@@ -530,12 +528,10 @@ void ShadowLink2_804A43E8::setState_801C3B7C(int state) {
         field_0x340.setState_800FEB78(4);
         if (mState == 0xD) {
             s16 angle = -(s16)((field_0x94 << 16) / 4 + 0x2000);
-            f32 s = JMath::sincosTable_.sinShort(angle);
-            f32 c = JMath::sincosTable_.cosShort(angle);
             f32 offX = 0.0f;
             f32 offY = 90.0f;
-            f32 dx = offX * c - offY * s;
-            f32 dy = offX * s + offY * c;
+            f32 dx = offX * JMath::sincosTable_.cosShort(angle) - offY * JMath::sincosTable_.sinShort(angle);
+            f32 dy = offX * JMath::sincosTable_.sinShort(angle) + offY * JMath::sincosTable_.cosShort(angle);
             field_0x32c.set(mSpawnPos);
             field_0x32c.x += dx;
             field_0x32c.y += dy;
