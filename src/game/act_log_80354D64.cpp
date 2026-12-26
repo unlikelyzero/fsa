@@ -92,7 +92,7 @@ void Log_804ACD70::init() {
     mEmitter2e0 = NULL;
 }
 
-// FIXME(shotgun): 97.58 %, scheduling+regalloc; behaviour clean.
+// FIXME(shotgun): 97.73 %, scheduling+regalloc; behaviour clean.
 void Log_804ACD70::update() {
     JGeometry::TBox2f box(mMapBox_0x80);
     box.i.x += mPos.x;
@@ -200,9 +200,10 @@ void Log_804ACD70::update() {
     }
     case 1:
         if (field_0xc4) {
+            s32 i;
             JGeometry::TVec3f pushers[4];
             JGeometry::TVec3f* out = pushers;
-            for (s32 i = 0; i < 4; i++) {
+            for (i = 0; i < 4; i++) {
                 if (field_0x234[i] == field_0x2d0 && field_0x268[i].field_0x0 == 0 &&
                     field_0x268[i].field_0x10 != fn_8022CAF8(i)) {
                     fn_80230C6C(i);
