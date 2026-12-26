@@ -888,10 +888,11 @@ void AdvEntryScreen_804B0B00::fn_803ED5B4() {
     gAudioMgr_8053AF80->playSystemSound_80458880(11, -1);
 }
 
-// FIXME: 98.83 %, missing/extra; behaviour drift.
+// FIXME: 98.88 %, missing/extra; behaviour drift.
 // The inner loops swap their counter and pointer registers.
 void AdvEntryScreen_804B0B00::fn_803ECC64() {
     field_0x254[0]++;
+    int i;
     s32 frame = field_0x254[0];
     if (frame > 0) {
         if (frame < 25) {
@@ -950,7 +951,7 @@ void AdvEntryScreen_804B0B00::fn_803ECC64() {
             } else if (alpha > 1.0f) {
                 alpha = 1.0f;
             }
-            for (int i = 0; i < 29; i++) {
+            for (i = 0; i < 29; i++) {
                 mScreen->search(lbl_80477B70[i])->setAlpha(fadeAlpha(field_0x298[i], alpha));
             }
             for (int i = 0; i < 22; i++) {
