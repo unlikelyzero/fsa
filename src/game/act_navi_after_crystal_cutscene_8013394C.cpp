@@ -35,8 +35,8 @@ static inline void setState(NaviAfterCrystalCutscene_8049ED30* self, s32 state) 
 static inline s32 checkTalk(NaviAfterCrystalCutscene_8049ED30* self, u32 msg) {
     JGeometry::TBox2f box(self->mBox);
     box.i.x += self->mPos.x;
-    box.f.x += self->mPos.x;
     box.i.y += self->mPos.y;
+    box.f.x += self->mPos.x;
     box.f.y += self->mPos.y;
     fn_8022FEB8(&box, self->mLayer_0x4, self->mSerial, true, false);
     s32 p = fn_8022FD8C(self->mSerial);
@@ -72,13 +72,13 @@ void NaviAfterCrystalCutscene_8049ED30::init() {
 }
 
 // 0x80133DD0.
-// FIXME(shotgun): 93.55 %, scheduling+regalloc; behaviour clean.
+// FIXME(shotgun): 95.67 %, scheduling+regalloc; behaviour clean.
 void NaviAfterCrystalCutscene_8049ED30::update() {
     ActorBase_804A5770::update();
     JGeometry::TBox2f box(mBox);
     box.i.x += mPos.x;
-    box.f.x += mPos.x;
     box.i.y += mPos.y;
+    box.f.x += mPos.x;
     box.f.y += mPos.y;
     switch (field_0x230) {
     case 0:
