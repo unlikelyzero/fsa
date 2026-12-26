@@ -1457,13 +1457,14 @@ void ConnectScreen_804B0F10::fn_803F8AE4() {
     }
 }
 
-// FIXME: 98.77 %, missing/extra; behaviour near.
+// FIXME: 98.82 %, missing/extra; behaviour near.
 // The inner loops swap their counter and pointer registers; .sdata2 @NNN names.
 // Update state 7: slides mEntryConScreen_0xc's game-select panes in and fades them up
 // (field_0x240[0] counts the frames: the title from 0 to 25, the rows
 // 10 frames apart, the rule box from 0 to 15), then enters state 8 at 75.
 void ConnectScreen_804B0F10::fn_803F8354() {
     field_0x240[0]++;
+    int i;
     s32 frame = field_0x240[0];
     if (frame > 0) {
         if (frame < 25) {
@@ -1526,7 +1527,7 @@ void ConnectScreen_804B0F10::fn_803F8354() {
             } else if (alpha > 1.0f) {
                 alpha = 1.0f;
             }
-            for (int i = 0; i < 26; i++) {
+            for (i = 0; i < 26; i++) {
                 mEntryConScreen_0xc->search(lbl_80479168[i])->setAlpha(fadeAlpha(field_0x335[i], alpha));
             }
         } else {
