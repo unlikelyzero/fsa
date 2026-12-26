@@ -553,7 +553,7 @@ s32 fn_801A4D1C(s32 serial, const JGeometry::TBox2f* box, JGeometry::TVec2f* pos
 } // extern "C"
 
 // 0x801A4754.
-// FIXME: 99.23 %, scheduling+regalloc; behaviour drift.
+// FIXME: 99.74 %, scheduling+regalloc; behaviour drift.
 s32 ActorBase_804A5770::fn_801A4754(const JGeometry::TBox2f* box, JGeometry::TVec2f* pos) {
     s32 kind = (field_0xb0 >> 16) & 0xFF;
     if (kind == 0) {
@@ -612,7 +612,7 @@ s32 ActorBase_804A5770::fn_801A4754(const JGeometry::TBox2f* box, JGeometry::TVe
         bool turned = false;
         kind = 4;
         f32 rad = JMath::atanTable_.atan2_(-(mPos.x - other->mPos.x), -(mPos.y - other->mPos.y));
-        s32 face = mDir_0x98;
+        s32 face = getDir();
         if ((face ^ 1) != angleToDir_801F681C((s32)(rad * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180())))) {
             turned = true;
         }
@@ -715,7 +715,7 @@ s32 fn_801A46FC(s32 serial, const JGeometry::TBox2f* box, JGeometry::TVec2f* pos
 } // extern "C"
 
 // 0x801A41D8.
-// FIXME(shotgun): 99.15 %, scheduling+regalloc; behaviour drift.
+// FIXME(shotgun): 99.68 %, scheduling+regalloc; behaviour drift.
 s32 ActorBase_804A5770::fn_801A41D8(const JGeometry::TBox2f* box, JGeometry::TVec2f* pos) {
     ActorBase_804A5770* weapon;
     s32 player = fn_8023AD54(box, mLayer_0x4, pos);
@@ -750,7 +750,7 @@ s32 ActorBase_804A5770::fn_801A41D8(const JGeometry::TBox2f* box, JGeometry::TVe
             bool turned = false;
             kind = 4;
             f32 angle = JMath::atanTable_.atan2_(-(mPos.x - weapon->mPos.x), -(mPos.y - weapon->mPos.y));
-            s32 face = mDir_0x98;
+            s32 face = getDir();
             if ((face ^ 1) != angleToDir_801F681C((s32)(angle * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180())))) {
                 turned = true;
             }
@@ -810,7 +810,7 @@ s32 ActorBase_804A5770::fn_801A41D8(const JGeometry::TBox2f* box, JGeometry::TVe
             kind = 4;
             f32 dx = mPos.x - getPlayerPos_8023E724(player)->x;
             f32 angle = JMath::atanTable_.atan2_(-dx, -(mPos.y - getPlayerPos_8023E724(player)->y));
-            s32 face = mDir_0x98;
+            s32 face = getDir();
             if (face != angleToDir_801F681C((s32)(angle * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180())))) {
                 kind = 5;
             }
