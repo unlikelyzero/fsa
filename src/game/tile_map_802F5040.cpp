@@ -125,6 +125,22 @@ static inline u8 adjustChannel(s32 value, f32 scale, f32 offset) {
     return result;
 }
 
+// A palette entry with its channels adjusted, rotated when swap is set.
+static inline u16 loadColor(const u8* src, bool swap) {
+    u16 color = (src[0] << 8) | src[1];
+    if (color & 0x8000) {
+        u8 r = adjustChannel((color >> 10) & 0x1F, 1.0f, 0.0f);
+        u8 g = adjustChannel((color >> 5) & 0x1F, 1.0f, 0.0f);
+        u8 b = adjustChannel(color & 0x1F, 1.0f, 0.0f);
+        if (swap) {
+            color = 0x8000 | (b << 10) | (r << 5) | g;
+        } else {
+            color = 0x8000 | (r << 10) | (g << 5) | b;
+        }
+    }
+    return color;
+}
+
 // One shade of fn_802FA3FC's stage tables (0x28 bytes): drawn on every tile
 // whose code is mTile, at the tile's corner + (mX, mY): kind 0 the
 // parallelogram of 96 * mU and 96 * mV from there, kind 1 the quad of
@@ -1047,7 +1063,7 @@ void TileMap_804AA858::fn_802FC80C() {
     }
 }
 
-// FIXME: 99.00 %, regalloc-only; behaviour clean.
+// FIXME: 99.20 %, regalloc-only; behaviour clean.
 // Only register allocation differs in the draw loop's quad emission.
 // Draws the tile grid `grid` of `layer` (2 x 2 blocks of 16 x 16 tiles, up to
 // the mHeightGridCellsX_0x2380 x mHeightGridCellsY_0x2384 cells of the height grid) at origin, raised
@@ -1057,6 +1073,7 @@ void TileMap_804AA858::fn_802FC80C() {
 // coordinates (the entry's tile and flips) and the screen position / 128.
 // fn_802FC80C sets up the vertex format.
 void TileMap_804AA858::fn_802FC268(const JGeometry::TVec3f* origin, s32 layer, u16* grid) {
+    s32 j;
     static const GXTlut lbl_8046F9F0[16] = {
         GX_TLUT0, GX_TLUT1, GX_TLUT2,  GX_TLUT3,  GX_TLUT4,  GX_TLUT5,  GX_TLUT6,  GX_TLUT7,
         GX_TLUT8, GX_TLUT9, GX_TLUT10, GX_TLUT11, GX_TLUT12, GX_TLUT13, GX_TLUT14, GX_TLUT15,
@@ -1084,7 +1101,7 @@ void TileMap_804AA858::fn_802FC268(const JGeometry::TVec3f* origin, s32 layer, u
                 for (int x = 0; x < 16 && bx * 16 + x < mHeightGridCellsX_0x2380 / 2; x++) {
                     u16 tile = grid[(block * 16 + y) * 16 + x];
                     if (tile != 0) {
-                        for (int j = 0; j < 2; j++) {
+                        for (j = 0; j < 2; j++) {
                             for (int i = 0; i < 2; i++) {
                                 counts[(mTileDefs_0x24[tile * 4 + j * 2 + i] >> 12) & 0xF]++;
                             }
@@ -1110,7 +1127,7 @@ void TileMap_804AA858::fn_802FC268(const JGeometry::TVec3f* origin, s32 layer, u
                     for (int x = 0; x < 16 && bx * 16 + x < mHeightGridCellsX_0x2380 / 2; x++) {
                         u16 tile = grid[(block * 16 + y) * 16 + x];
                         if (tile != 0) {
-                            for (int j = 0; j < 2; j++) {
+                            for (j = 0; j < 2; j++) {
                                 for (int i = 0; i < 2; i++) {
                                     u16 entry = mTileDefs_0x24[tile * 4 + j * 2 + i];
                                     if (((entry >> 12) & 0xF) == palette) {
@@ -1888,7 +1905,7 @@ void TileMap_804AA858::loadTileImages_802FA160(void* res, u32 srcOffset, s32 slo
     }
 }
 
-// FIXME: 93.74 %, missing/extra; behaviour near.
+// FIXME: 93.95 %, missing/extra; behaviour near.
 // One instruction short: the original stores the high byte of colour
 // 0xD8 as clrlwi + srawi 8 (extrwi for 0xD9 / 0xDA; ours extrwi for all three).
 // Also moved: the original adds src + srcOffset (add r9, r26, r7) after copying
@@ -1899,6 +1916,7 @@ void TileMap_804AA858::loadTileImages_802FA160(void* res, u32 srcOffset, s32 slo
 // mPaletteFirstColor_0x114[slot]), colours 0xD8-0xDA made RGB4A3 with alpha 4 / 7, and the
 // adjusted copy in field_0x18[slot].
 void TileMap_804AA858::fn_802F9DA8(void* res, u32 srcOffset, s32 slot, u32 dstOffset, u32 size, bool flag) {
+    s32 i;
     u32 len;
     if (size == 0) {
         s32 resSize;
@@ -1925,7 +1943,7 @@ void TileMap_804AA858::fn_802F9DA8(void* res, u32 srcOffset, s32 slot, u32 dstOf
     src += srcOffset;
     u8* dst = mTilePalettesRaw_0xc[slot] + dstOffset;
     u16 first;
-    for (s32 i = 0; i < len; i += 2) {
+    for (i = 0; i < len; i += 2) {
         u16 color;
         if (i != 0 && (i & 0x1F) == 0) {
             color = 0;
@@ -1952,17 +1970,7 @@ void TileMap_804AA858::fn_802F9DA8(void* res, u32 srcOffset, s32 slot, u32 dstOf
     u8* out = mTilePalettes_0x18[slot] + dstOffset;
     u8* in = mTilePalettesRaw_0xc[slot] + dstOffset;
     for (s32 i = 0; i < len; i += 2) {
-        u16 color = (in[i] << 8) | in[i + 1];
-        if (color & 0x8000) {
-            u8 r = adjustChannel((color >> 10) & 0x1F, 1.0f, 0.0f);
-            u8 g = adjustChannel((color >> 5) & 0x1F, 1.0f, 0.0f);
-            u8 b = adjustChannel(color & 0x1F, 1.0f, 0.0f);
-            if (flag) {
-                color = 0x8000 | (b << 10) | (r << 5) | g;
-            } else {
-                color = 0x8000 | (r << 10) | (g << 5) | b;
-            }
-        }
+        u16 color = loadColor(&in[i], flag);
         out[i] = color >> 8;
         out[i + 1] = color;
     }
@@ -2111,7 +2119,7 @@ void TileMap_804AA858::loadSpriteImage_802F9714(void* res, u32 srcOffset, s32 sl
     DCFlushRange(dst, len);
 }
 
-// FIXME: 94.95 %, scheduling+regalloc; behaviour clean.
+// FIXME: 95.10 %, scheduling+regalloc; behaviour clean.
 // Register allocation (res / srcOffset / dstOffset / len one register
 // off) and the original copies len to r4 before the first loop for the second
 // loop and DCFlushRange (ours after it); its src + srcOffset is added later.
@@ -2163,17 +2171,7 @@ void TileMap_804AA858::loadSpritePalette_802F93F4(void* res, u32 srcOffset, s32 
     u8* out = mSpritePalettes_0xc8[slot] + dstOffset;
     u8* in = mSpritePalettesRaw_0x98[slot] + dstOffset;
     for (s32 i = 0; i < len; i += 2) {
-        u16 color = (in[i] << 8) | in[i + 1];
-        if (color & 0x8000) {
-            u8 r = adjustChannel((color >> 10) & 0x1F, 1.0f, 0.0f);
-            u8 g = adjustChannel((color >> 5) & 0x1F, 1.0f, 0.0f);
-            u8 b = adjustChannel(color & 0x1F, 1.0f, 0.0f);
-            if (flag) {
-                color = 0x8000 | (b << 10) | (r << 5) | g;
-            } else {
-                color = 0x8000 | (r << 10) | (g << 5) | b;
-            }
-        }
+        u16 color = loadColor(&in[i], flag);
         out[i] = color >> 8;
         out[i + 1] = color;
     }
@@ -2296,6 +2294,7 @@ void TileMap_804AA858::fn_802F8F0C(SpriteParams_801F5AE0* params) {
 // fn_802F6298); field_0x30 adds the effect of addFadeSprite_802F6800.
 void TileMap_804AA858::drawSobSprite_802F86CC(const JGeometry::TVec3f* pos, void* res, s32 frame,
                                    SpriteParams_801F5AE0* params, f32 scaleX, f32 scaleY) {
+    s32 i;
     // The GX texture maps of the (palette & 1, priority) images.
     static const GXTexMapID lbl_80470F60[8] = {
         GX_TEXMAP4, GX_TEXMAP5, GX_TEXMAP6, GX_TEXMAP7, GX_TEXMAP0, GX_TEXMAP1, GX_TEXMAP2, GX_TEXMAP3,
@@ -2344,7 +2343,7 @@ void TileMap_804AA858::drawSobSprite_802F86CC(const JGeometry::TVec3f* pos, void
     fn_802F8F0C(outParams);
     s32 dy = 4.0f * (1.0f - scaleY);
     s32 dx = 4.0f * (1.0f - scaleX);
-    for (s32 i = count - 1; i >= 0; i--) {
+    for (i = count - 1; i >= 0; i--) {
         SobObj_802F86CC* entry = (SobObj_802F86CC*)(data + start) + i;
         oam->mY = entry->mY;
         oam->mAffine = entry->affine();
