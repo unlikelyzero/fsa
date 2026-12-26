@@ -82,8 +82,6 @@ void UnknownLNBM_804A4188::onFirstUpdate_0x54() {
     moveEmitter();
 }
 
-// The target loads mPos.x again for the first blockedAt probe (ours reuses the view test's load).
-// FIXME: 99.41 %, missing/extra; behaviour near.
 void UnknownLNBM_804A4188::update() {
     if (mFlags & FLAG_BURST) {
         releaseEmitter_801EE434(mEmitter2a8);
@@ -105,7 +103,7 @@ void UnknownLNBM_804A4188::update() {
     s32 layer = mLayer_0x4;
     GameView_804A9950* view = getGameView_802D6A9C();
     const JGeometry::TBox2f& box = layer < 8 ? view->mVisibleBox : view->field_0xdc;
-    if (!contains(box, mPos)) {
+    if (!contains(box, getPos())) {
         mFlags |= FLAG_BURST;
         return;
     }
