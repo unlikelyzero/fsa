@@ -77,7 +77,7 @@ ForceLike_8049C578::~ForceLike_8049C578() {
     }
 }
 
-// FIXME(shotgun): 99.55 %, scheduling+regalloc + reloc-name; behaviour clean.
+// FIXME(shotgun): 99.56 %, scheduling+regalloc + reloc-name; behaviour clean.
 void ForceLike_8049C578::update() {
     f32 dist = 0.0f;
     u16 angle = 0;
@@ -153,7 +153,7 @@ void ForceLike_8049C578::update() {
             s32 serial = getActorManager_801F856C()->fn_801F778C('RUPY', &mPos, &distSq);
             if (serial != -1) {
                 JGeometry::TVec3f pos = getActorManager_801F856C()->findActorBySerial_801F666C(serial)->mPos;
-                field_0x23e = (s32)(10430.378f * JMath::atanTable_.atan2_(pos.x - mPos.x, pos.y - mPos.y));
+                field_0x23e = (s32)(JMath::atanTable_.atan2_(pos.x - mPos.x, pos.y - mPos.y) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180()));
                 if (distSq < 25.0f) {
                     ActorBase_804A5770* target = getActorManager_801F856C()->findActorBySerial_801F666C(serial);
                     s32 idx = -1;
