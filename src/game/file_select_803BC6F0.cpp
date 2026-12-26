@@ -2813,7 +2813,7 @@ void FileSelect_804AFF60::fn_803C4054() {
     }
 }
 
-// FIXME: 99.25 %, regalloc-only; behaviour clean.
+// FIXME: 99.37 %, regalloc-only; behaviour clean.
 // Registers only: the original has frames in r26 and the row's index
 // temporaries in r28/r27 (ours r28 and r27/r26).
 // State 38 (after a delete, from fn_803C4330): the two rows that weren't
@@ -2822,10 +2822,10 @@ void FileSelect_804AFF60::fn_803C4054() {
 void FileSelect_804AFF60::fn_803C3904() {
     s32 others[2];
     s32* row = others;
-    s16 frames = lbl_8050DB0C.field_0x4c[0xDA];
-    s16 rowStep = lbl_8050DB0C.field_0x4c[0xDB];
-    s16 rowDelay = lbl_8050DB0C.field_0x4c[0xD9];
-    s32 end = rowDelay + frames + rowStep;
+    const s16 frames = lbl_8050DB0C.field_0x4c[0xDA];
+    const s16 rowStep = lbl_8050DB0C.field_0x4c[0xDB];
+    const s16 rowDelay = lbl_8050DB0C.field_0x4c[0xD9];
+    const s32 end = rowDelay + frames + rowStep;
 
     // The two files that weren't chosen.
     s32* other = others;
