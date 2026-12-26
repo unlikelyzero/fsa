@@ -460,7 +460,7 @@ void ShootingGallery_804A2B18::fn_8019F3AC() {
     }
 }
 
-// FIXME: 96.56 %, missing/extra; behaviour near.
+// FIXME: 96.57 %, missing/extra; behaviour near.
 // missing/extra: ours has 2 fewer instrs. The original stores p (0x24(r1)) before the box
 // copy is offset and reloads mPos.x/y for the addPos; ours adds in registers. Also gGameRoot_8053AAF8 and
 // 0x19660D swap r4/r5 in mRandom.get_ufloat_1(), and r29/r30 for this.
@@ -492,27 +492,29 @@ void ShootingGallery_804A2B18::fn_8019EE74() {
         field_0xb0 = 3;
         if (mTimers[2] == 1) {
             mAlive = false;
-        } else if (mTimers[2] == 0) {
-            if (fn_801A6108(mSerial, &box, &p)) {
-                field_0xb0 = 7;
-                field_0x248 = fn_8023AE34(&box, mLayer_0x4, &p);
-                if (field_0x268 == 1) {
-                    lbl_8053AED0->fn_8043D874(field_0x248, 300, 0);
-                    for (int i = 0; i < 20; i++) {
-                        JGeometry::TVec3f spawnPos;
-                        spawnPos.x = mPos.x;
-                        spawnPos.y = mPos.y;
-                        spawnPos.z = mPos.z;
-                        spawnPos.x += 8.0f - 16.0f * gGameRoot_8053AAF8->mRandom.get_ufloat_1();
-                        spawnPos.y += 8.0f - 16.0f * gGameRoot_8053AAF8->mRandom.get_ufloat_1();
-                        getActorManager_801F856C()->spawnActor_801F9484('SYKY', mLayer_0x4, &spawnPos, 4, -1, -1);
+        } else {
+            if (mTimers[2] == 0) {
+                if (fn_801A6108(mSerial, &box, &p)) {
+                    field_0xb0 = 7;
+                    field_0x248 = fn_8023AE34(&box, mLayer_0x4, &p);
+                    if (field_0x268 == 1) {
+                        lbl_8053AED0->fn_8043D874(field_0x248, 300, 0);
+                        for (int i = 0; i < 20; i++) {
+                            JGeometry::TVec3f spawnPos;
+                            spawnPos.x = mPos.x;
+                            spawnPos.y = mPos.y;
+                            spawnPos.z = mPos.z;
+                            spawnPos.x += 8.0f - 16.0f * gGameRoot_8053AAF8->mRandom.get_ufloat_1();
+                            spawnPos.y += 8.0f - 16.0f * gGameRoot_8053AAF8->mRandom.get_ufloat_1();
+                            getActorManager_801F856C()->spawnActor_801F9484('SYKY', mLayer_0x4, &spawnPos, 4, -1, -1);
+                        }
+                    } else {
+                        lbl_8053AED0->fn_8043D874(field_0x248, 20, 0);
                     }
-                } else {
-                    lbl_8053AED0->fn_8043D874(field_0x248, 20, 0);
+                    mTimers[2] = 2;
+                    playSe_801F0D20(4);
+                    return;
                 }
-                mTimers[2] = 2;
-                playSe_801F0D20(4);
-                return;
             }
             if (field_0x268 == 1 && mTimers[1] != 0) {
                 if (mTimers[1] == 1) {
