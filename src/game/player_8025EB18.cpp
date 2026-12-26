@@ -1509,7 +1509,30 @@ bool Player_804A6F38::fn_8025FCC8() {
     return true;
 }
 
-// FIXME: 99.85 %, regalloc-only; behaviour clean.
+inline void Player_804A6F38::throwHeldActor() {
+    ActorBase_804A5770* actor = heldActor();
+    if (actor != 0) {
+        JGeometry::TVec3f speed;
+        const Vec& dir = lbl_8046B92C[mFacing_0x3dc];
+        speed.x = dir.x;
+        speed.y = dir.y;
+        speed.z = dir.z;
+        if (actor->mActorId == ACTOR_CRTL || actor->mActorId == ACTOR_BMTY) {
+            speed.scale(2.5f);
+        } else if (actor->mActorId == ACTOR_GRAS) {
+            speed.scale(4.0f);
+        } else if (actor->field_0x1a4 == 0) {
+            speed.scale(6.0f);
+        } else {
+            speed.scale(4.0f);
+        }
+        actor->fn_801F3708(&speed);
+        playSound_8024F0E8(0x20014);
+    }
+    mHeldActorSerial_0xd68 = -1;
+}
+
+// FIXME: 99.94 %, regalloc-only; behaviour clean.
 // regalloc: the actor branch's scale factor is in f29 in the original, f31 in ours.
 // Let go of what the player holds (from the commit of every state change, with
 // checkState, and from fn_8026000C): a held player is thrown 16 a step along the facing
@@ -1565,26 +1588,7 @@ void Player_804A6F38::fn_8025F698(bool checkState) {
             mHeldPlayer_0xd70 = -1;
             playSound_8024F0E8(0x20014);
         } else {
-            ActorBase_804A5770* actor = heldActor();
-            if (actor != 0) {
-                JGeometry::TVec3f speed;
-                const Vec& dir = lbl_8046B92C[mFacing_0x3dc];
-                speed.x = dir.x;
-                speed.y = dir.y;
-                speed.z = dir.z;
-                if (actor->mActorId == ACTOR_CRTL || actor->mActorId == ACTOR_BMTY) {
-                    speed.scale(2.5f);
-                } else if (actor->mActorId == ACTOR_GRAS) {
-                    speed.scale(4.0f);
-                } else if (actor->field_0x1a4 == 0) {
-                    speed.scale(6.0f);
-                } else {
-                    speed.scale(4.0f);
-                }
-                actor->fn_801F3708(&speed);
-                playSound_8024F0E8(0x20014);
-            }
-            mHeldActorSerial_0xd68 = -1;
+            throwHeldActor();
         }
         mLifting_0xd64 = 0;
         mHeldActorId_0xd6c = 'NULL';
