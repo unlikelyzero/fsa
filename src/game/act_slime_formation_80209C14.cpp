@@ -9,6 +9,7 @@
 #include "game/act/act_slime_manager.h"
 #include "game/act/tu_80207548.h"
 #include "game/act/act_slime_formation_80209C14.h"
+#include "game/SimpleMtx.h"
 
 SlimeFormation_804A5D60::SlimeFormation_804A5D60() : mTargetSerial(-1), field_0x2ac(0), field_0x2b0(1), field_0x2b1(0) {
     mVel.x = 0.0f;
@@ -511,9 +512,7 @@ void SlimeFormation_804A5D60::die_0x24() {
     ActorBase_804A5770::die_0x24();
 }
 
-// FIXME: 97.30 %, scheduling+regalloc; behaviour clean.
 void SlimeFormation_804A5D60::draw() {
-    // the original materialises the bool (mfcr; extrwi.) and tests it against 0
     if (field_0x54.isZero() == false) {
         SpriteParams_801F5AE0 params;
         params.field_0x1c = 0;
@@ -523,15 +522,7 @@ void SlimeFormation_804A5D60::draw() {
         mtx[0][3] = 0.0f;
         mtx[1][3] = 0.0f;
         mtx[2][3] = 0.0f;
-        mtx[0][0] = field_0x54.x;
-        mtx[0][1] = 0.0f;
-        mtx[0][2] = 0.0f;
-        mtx[1][0] = 0.0f;
-        mtx[1][1] = field_0x54.y;
-        mtx[1][2] = 0.0f;
-        mtx[2][0] = 0.0f;
-        mtx[2][1] = 0.0f;
-        mtx[2][2] = field_0x54.z;
+        setScaleMtx(mtx, field_0x54.x, field_0x54.y, field_0x54.z);
         params.mMtx = mtx;
 
         s32 frame = mAnim.mCel + 0x2C9;
