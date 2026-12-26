@@ -417,8 +417,8 @@ void EscortBase_8049E0C8::vfunc_0x9C(s32 player, f32 arg2, f32 arg3, f32 arg4, f
     }
 }
 
-// FIXME(shotgun): 98.87 %, scheduling+regalloc; behaviour clean.
-void EscortBase_8049E0C8::vfunc_0xA0(u16* outAngle, s32* outDir, f32* outDist, s32* outPlayer, s32 player) {
+// FIXME(shotgun): 99.55 %, scheduling+regalloc; behaviour clean.
+void EscortBase_8049E0C8::vfunc_0xA0(u16* outAngle, s32* outDir, f32* outDist, s32* outPlayer, const s32 player) {
     if (field_0x334) {
         findTargetPlayer_801EEC98(mSerial, outAngle, outDir, outDist, outPlayer, player, 2);
         field_0x334 = 0;
