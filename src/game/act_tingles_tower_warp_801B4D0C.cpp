@@ -268,7 +268,6 @@ void TinglesTowerWarp_804A38D4::fn_801B56A0() {
 }
 
 // 0x801B5228.
-// FIXME(shotgun): 99.44 %, regalloc-only; behaviour clean.
 void TinglesTowerWarp_804A38D4::fn_801B5228() {
     addCalc2_801F71A4(&mPos.z, field_0x258, 0.3f, field_0x25c);
     switch (field_0x230) {
@@ -304,8 +303,8 @@ void TinglesTowerWarp_804A38D4::fn_801B5228() {
         }
         addCalc2_801F71A4(&mPos.x, x, 0.3f, field_0x25c);
         mPos.y = y;
-        f32 dz = std::fabs(mPos.z - field_0x258);
         f32 dx = std::fabs(mPos.x - x);
+        f32 dz = std::fabs(mPos.z - field_0x258);
         if (std::sqrtf(dx * dx + dz * dz) < 1.0f) {
             if (--lbl_8053A118 == 0) {
                 for (s32 i = 0; i < 4; i++) {
@@ -340,8 +339,8 @@ void TinglesTowerWarp_804A38D4::fn_801B5228() {
         break;
     }
     if (mTimers[0] == 0) {
-        field_0x24c = lbl_804A3868[field_0x240 + mDir_0x98 * 4];
-        mTimers[0] = lbl_804A3898[field_0x240 + mDir_0x98 * 4];
+        field_0x24c = lbl_804A3868[(mDir_0x98 << 2) + field_0x240];
+        mTimers[0] = lbl_804A3898[(mDir_0x98 << 2) + field_0x240];
         field_0x240++;
         field_0x240 &= 3;
     }
