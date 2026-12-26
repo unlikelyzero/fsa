@@ -101,7 +101,7 @@ static inline void slotPos(StoneArrghus_8049C718* parent, u32 idx, JGeometry::TV
     parent->mSlot++;
 }
 
-static inline JGeometry::TVec3f slotPosOf(StoneArrghus_8049C718* parent, u32 idx) {
+static inline JGeometry::TVec3f slotPosOf(StoneArrghus_8049C718* parent, const u32& idx) {
     JGeometry::TVec3f out;
     slotPos(parent, idx, out);
     return out;
@@ -1212,7 +1212,6 @@ void StoneArrghusChildPuff_8049C678::fn_800F953C() {
     }
 }
 
-// FIXME(shotgun): 99.71 %, scheduling+regalloc; behaviour clean.
 void StoneArrghusChildPuff_8049C678::fn_800F9170() {
     mFlag249 = 1;
     StoneArrghus_8049C718* parent = mParent;
