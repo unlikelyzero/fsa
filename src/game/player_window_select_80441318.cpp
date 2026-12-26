@@ -51,7 +51,7 @@ PlayerWindowSelect_804B19E0::~PlayerWindowSelect_804B19E0() {}
 
 void PlayerWindowSelect_804B19E0::fn_8044172C() {}
 
-// FIXME: 99.2 %. Same register rotation as fn_80441318, in the last
+// FIXME: 99.34 %. Same register rotation as fn_80441318, in the last
 // setWindow (lbl_8053A160 branch): the render-mode pointer and the map
 // object are r7 / r10 here, r6 / r8 in the target.
 void PlayerWindowSelect_804B19E0::fn_80441490() {
@@ -77,20 +77,20 @@ void PlayerWindowSelect_804B19E0::fn_80441490() {
                 field_0x4 = 0;
             }
         }
-        if (field_0x4 >= 0) {
-            setWindow(field_0x4, 0, x, y);
+        if (getField_0x4() >= 0) {
+            setWindow(getField_0x4(), 0, x, y);
         }
     } else if (lbl_8053AD78->field_0xed != 0) {
         s32 x = centreX();
         s32 y = centreY();
         field_0x4 = lbl_8053AD78->field_0x110;
-        if (field_0x4 >= 0) {
-            setWindow(field_0x4, lbl_8053AD78->field_0xee, x, y);
+        if (getField_0x4() >= 0) {
+            setWindow(getField_0x4(), lbl_8053AD78->field_0xee, x, y);
         }
     } else if (lbl_80529DEC.mStage_0x118 == 0 && lbl_80529DEC.mLevel_0x11c == 2) {
         field_0x4 = lbl_8053A160;
-        if (field_0x4 >= 0) {
-            setWindow(field_0x4, 0);
+        if (getField_0x4() >= 0) {
+            setWindow(getField_0x4(), 0);
         }
     } else {
         if (getGameView_802D6A9C()->isInTransition_802DCD0C() == true) {
