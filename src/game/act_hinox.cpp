@@ -112,7 +112,7 @@ inline s32 Hinox_8049F9B4::releasePlayer() {
         f32 z = mPos.z;
         mPos.set(*getPlayerPos_8023E724(field_0x254));
         if (sweepMapBox_801F2618(NULL, false)) {
-            f32 angle = 10430.378f * JMath::atanTable_.atan2_(x - mPos.x, y - mPos.y);
+            f32 angle = JMath::atanTable_.atan2_(x - mPos.x, y - mPos.y) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180());
             releaseDir.x = 3.0f * JMath::sincosTable_.sinShort((s16)(s32)angle);
             releaseDir.y = 3.0f * JMath::sincosTable_.cosShort((s16)(s32)angle);
         }
@@ -126,7 +126,7 @@ inline s32 Hinox_8049F9B4::releasePlayer() {
     return 0;
 }
 
-// FIXME(shotgun): 99.69 %, scheduling+regalloc; behaviour drift.
+// FIXME(shotgun): 99.72 %, scheduling+regalloc; behaviour drift.
 void Hinox_8049F9B4::update() {
     JGeometry::TVec3f pos = mPos;
     s32 playerDir = 0;
@@ -473,7 +473,7 @@ void Hinox_8049F9B4::update() {
             box = *boxp;
             pos.x = (box.i.x + box.f.x) / 2.0f;
             pos.y = (box.i.y + box.f.y) / 2.0f;
-            field_0x26e = (s16)(s32)(10430.378f * JMath::atanTable_.atan2_(pos.x - mPos.x, pos.y - mPos.y));
+            field_0x26e = (s16)(s32)(JMath::atanTable_.atan2_(pos.x - mPos.x, pos.y - mPos.y) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180()));
             field_0x27c = 15.0f * JMath::sincosTable_.sinShort(field_0x26e);
             field_0x280 = 15.0f * JMath::sincosTable_.cosShort(field_0x26e);
             if (mPos.y < pos.y) {
