@@ -162,7 +162,7 @@ void SmallKey_804A8CD8::fn_802C5284() {
 }
 
 // 0x802C4498.
-// FIXME(shotgun): 99.58 %, missing/extra; behaviour near.
+// FIXME(shotgun): 99.65 %, missing/extra; behaviour near.
 void SmallKey_804A8CD8::update() {
     field_0x2ad = 0xFF;
     field_0x2ac = 0;
@@ -181,8 +181,8 @@ void SmallKey_804A8CD8::update() {
     case 0:
         field_0x294 = 0;
         if ((mSpawnParam_0x90 >> 27) == 0 || isScreenFlagSet_0x34() == true) {
-            spawnEmitter_8013CC50(mLayer_0x4, &mPos, 0x564, 0, 0, NULL, NULL, true, 0.5f);
-            spawnEmitter_8013CC50(mLayer_0x4, &mPos, 0x503, 1, 0, NULL, NULL, true, 1.0f);
+            spawnEmitter_8013CC50(getField_0x4(), &mPos, 0x564, 0, 0, NULL, NULL, true, 0.5f);
+            spawnEmitter_8013CC50(getField_0x4(), &mPos, 0x503, 1, 0, NULL, NULL, true, 1.0f);
             startSound_801F0E34(0x30072, 0);
             playSe_801F0D20(3);
             field_0x240 = 2;
@@ -195,14 +195,14 @@ void SmallKey_804A8CD8::update() {
         if ((mSpawnParam_0x90 >> 27) == 0 || isScreenFlagSet_0x34() == true) {
             mPos.z = 200.0f;
             field_0x240 = 4;
-            getActorManager_801F856C()->spawnActor_801F9484('SEN2', mLayer_0x4, &mPos, 0x3C00, -1, -1);
+            getActorManager_801F856C()->spawnActor_801F9484('SEN2', getField_0x4(), &mPos, 0x3C00, -1, -1);
             fn_801F355C();
             registerWithView();
         }
         break;
     case 2:
         fn_802C2840();
-        if (viewLayerFlag(mLayer_0x4) != 0) {
+        if (viewLayerFlag(getField_0x4()) != 0) {
             if (field_0x2b2 == 0) {
                 mVel_0x3c.y += 0.5f;
                 if (mVel_0x3c.y > 10.0f) {
@@ -246,7 +246,7 @@ void SmallKey_804A8CD8::update() {
                     s32 state = fn_8022D498(field_0x290);
                     if (state == 4 || state == 7 || state == 8 || state == 9) {
                         field_0x2b4 = 0;
-                    } else if ((state == 6 || state == 11 || state == 20) && mLayer_0x4 >= 8) {
+                    } else if ((state == 6 || state == 11 || state == 20) && getField_0x4() >= 8) {
                         field_0x2b4 = 0;
                     }
                 }
@@ -277,7 +277,7 @@ void SmallKey_804A8CD8::update() {
         for (s32 i = 0; i < count; i++) {
             field_0x244 = getActorManager_801F856C()->mActors[i];
             if (field_0x244 != NULL && mSerial != field_0x244->mSerial &&
-                field_0x244->mLayer_0x4 == mLayer_0x4 &&
+                field_0x244->getField_0x4() == getField_0x4() &&
                 (f32)fabs(field_0x244->mPos.x - mPos.x) < 8.0f &&
                 (f32)fabs(field_0x244->mPos.y - mPos.y) < 8.0f) {
                 field_0x2ad = 0xB4;
@@ -291,12 +291,12 @@ void SmallKey_804A8CD8::update() {
     }
     case 7:
         field_0x294 = 0;
-        if (field_0x28c >= 0) {
-            field_0x244 = getActorManager_801F856C()->getActor(field_0x28c);
+        if (getField_0x28c() >= 0) {
+            field_0x244 = getActorManager_801F856C()->getActor(getField_0x28c());
             if (field_0x244 != NULL) {
                 field_0x248.set(field_0x244->mPos);
-                s32 otherLayer = field_0x244->mLayer_0x4;
-                if (otherLayer < 8 && mLayer_0x4 == 8) {
+                s32 otherLayer = field_0x244->getField_0x4();
+                if (otherLayer < 8 && getField_0x4() == 8) {
                     JGeometry::TBox2f viewBox;
                     viewBox = *layerBox(otherLayer);
                     field_0x248.x = field_0x244->mPos.x - viewBox.i.x;
@@ -309,12 +309,12 @@ void SmallKey_804A8CD8::update() {
                 mVel_0x3c.z = 7.0f;
             }
         }
-        if (field_0x28c < 0) {
+        if (getField_0x28c() < 0) {
             mPos.add(mVel_0x3c);
             if (mPos.z > 0.0f) {
                 mVel_0x3c.z -= 1.0f;
             } else {
-                s32 kind = field_0x280;
+                s32 kind = getField_0x280();
                 if (kind < 16) {
                     mPos.z = 0.0f;
                     mVel_0x3c.z = 0.0f;
@@ -322,7 +322,7 @@ void SmallKey_804A8CD8::update() {
                     field_0x2ad = 0xFF;
                     field_0x240 = 2;
                 } else {
-                    getActorManager_801F856C()->spawnActor_801F9484('LSTI', mLayer_0x4, &mPos,
+                    getActorManager_801F856C()->spawnActor_801F9484('LSTI', getField_0x4(), &mPos,
                                                                     ((kind - 15) | 0x880100), -1, -1);
                     mAlive = false;
                 }
@@ -381,7 +381,7 @@ void SmallKey_804A8CD8::update() {
             field_0x2ad = fn_8023BCD4(field_0xd0);
             if (gGameRoot_8053AAF8->getPlayerCount_80138A30() == 1 && field_0x29c >= 1 &&
                 hasPlayerLeader_8022F514(field_0x29c) == true) {
-                u16 tile = getTileCollisionCode_8022461C(&mPos, mLayer_0x4);
+                u16 tile = getTileCollisionCode_8022461C(&mPos, getField_0x4());
                 if (tile != 0xD && tile != 0x3B && fn_8022F9E4(field_0x29c, mSerial, false, false)) {
                     field_0x29c = -1;
                     field_0x240 = 4;
@@ -392,12 +392,12 @@ void SmallKey_804A8CD8::update() {
         }
         break;
     case 11:
-        fn_8022FE80(field_0x2a4, mLayer_0x4, mSerial, true, false);
+        fn_8022FE80(field_0x2a4, getField_0x4(), mSerial, true, false);
         openMessage_8038AD24(field_0x2a4, 0x168, getSerial(), getField_0x4(), mPos, 4);
         field_0x240 = 12;
         return;
     case 12:
-        fn_8022FE80(field_0x2a4, mLayer_0x4, mSerial, true, false);
+        fn_8022FE80(field_0x2a4, getField_0x4(), mSerial, true, false);
         if (fn_80388CAC(field_0x2a4, mSerial)) {
             if (gGameRoot_8053AAF8->field_0x7e == 1) {
                 if (fn_8023061C(field_0x2a0, false) == true) {
@@ -411,7 +411,7 @@ void SmallKey_804A8CD8::update() {
         }
         return;
     }
-    if (field_0x240 >= 2 && field_0x240 != 9 && mLayer_0x4 < 8) {
+    if (field_0x240 >= 2 && field_0x240 != 9 && getField_0x4() < 8) {
         JGeometry::TVec3f focus(mPos.x, mPos.y - mPos.z, 0.0f);
         gGameRoot2_8053AB10->field_0x24->addFocusPoint_8030C210(&focus);
     }
@@ -422,7 +422,7 @@ void SmallKey_804A8CD8::update() {
             field_0x2b0 = true;
             {
                 JGeometry::TVec2f pos(field_0x230.x, field_0x230.y);
-                s32 layer = field_0x238;
+                s32 layer = getField_0x238();
                 getGameView_802D6A9C()->fn_802D6C10(pos, layer);
             }
             registerWithView();
