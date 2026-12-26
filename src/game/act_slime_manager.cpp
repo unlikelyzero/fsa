@@ -90,7 +90,7 @@ inline void SlimeManager_804A5BD8::calcCenter(f32* outX, f32* outY) {
     s32 count = 0;
     for (s32 i = 0; i < 4; i++) {
         if (!mSlots[i].mUsed && !mSlots[i].mDone) {
-            serial = mSlots[i].mSerial;
+            serial = mSlots[i].getSerial();
             if (serial >= 0) {
                 ActorBase_804A5770* actor = getActorManager_801F856C()->findActorBySerial_801F666C(serial);
                 if (actor != NULL) {
@@ -201,7 +201,7 @@ void SlimeManager_804A5BD8::vfunc_0xA8() {
     }
 }
 
-// FIXME: 98.86 %, regalloc-only; behaviour clean.
+// FIXME: 99.11 %, regalloc-only; behaviour clean.
 // (regalloc-only). r25-r28 shifted by 1 in calcCenter loops and f2/f3/f4 vs f30/f31 in offset addition.
 void SlimeManager_804A5BD8::fn_80208520(JGeometry::TVec2f* outPos, JGeometry::TVec2f* outStep) {
     if (field_0x2ac == 0) {
