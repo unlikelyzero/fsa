@@ -14,7 +14,7 @@
 
 // The layer the warp's spawn parameter selects (0 stays 0, else 7 + n).
 static inline s32 warpLayer(u32 param) {
-    s32 raw = (param >> 24) & 7;
+    u8 raw = (param >> 24) & 7;
     s32 layer = raw + 7;
     if (raw == 0) {
         layer = raw;
@@ -62,7 +62,7 @@ static inline u32 pairParam(u32 param, s32 enc, s32 dx, s32 dy, u32 kind) {
 // 0x80228B60. Decodes the spawn parameter (mSpawnParam_0x90: kind in the low 7 bits, layer, a 6-bit cell
 // offset to the destination), sets the destination (field_0x238) and the trigger box, and for the
 // paired kinds 0x19-0x1C spawns the other warp and turns this one into the matching kind.
-// FIXME(shotgun): 99.24 %, scheduling+regalloc; behaviour clean.
+// FIXME(shotgun): 99.59 %, scheduling+regalloc; behaviour clean.
 void Warp_804A6DC8::init() {
     field_0x256 = 0;
     field_0x278 = 0;
