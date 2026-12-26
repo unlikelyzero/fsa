@@ -245,8 +245,15 @@ void ForceGem_804AB6D8::vfunc_0x10() {
     }
 }
 
+static inline bool isTileBlocked(s32 layer, const JGeometry::TVec3f* pos) {
+    s32 code = getTileCollisionCode_8022461C(pos, layer);
+    if (code == 0x3B || code == 0x23) {
+        return false;
+    }
+    return fn_802265DC(pos, layer, false);
+}
+
 // 0x8032D578.
-// FIXME(shotgun): 98.19 %, missing/extra + reloc-name; behaviour near.
 bool ForceGem_804AB6D8::isBlocked_0x4C(s32 layer, const JGeometry::TVec3f* pos) {
     u32 skipIds[2] = {'TOMI', 'NULL'};
     s32 serial = mSerial;
@@ -254,13 +261,7 @@ bool ForceGem_804AB6D8::isBlocked_0x4C(s32 layer, const JGeometry::TVec3f* pos) 
     if (boxes->mLists[boxes->field_0x1].containsPointOfOther_8020D6AC(layer, pos, serial, skipIds) == 1) {
         return true;
     }
-    bool result;
-    s32 code = getTileCollisionCode_8022461C(pos, layer);
-    if (code == 0x3B || code == 0x23) {
-        result = false;
-    } else {
-        result = fn_802265DC(pos, layer, false);
-    }
+    const bool result = isTileBlocked(layer, pos);
     if (!result) {
         field_0x283 = 0;
     }
