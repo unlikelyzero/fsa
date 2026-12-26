@@ -289,7 +289,7 @@ void Manhandla_804A2FB0::fn_801A9CF4() {
     fn_801AA8F4();
 }
 
-// FIXME(shotgun): 95.09 %, scheduling+regalloc; behaviour clean.
+// FIXME(shotgun): 95.11 %, scheduling+regalloc; behaviour clean.
 void Manhandla_804A2FB0::fn_801A96B4() {
     f32 speed = 0.0f;
     gGameRoot2_8053AB10->field_0x24->addFocusPoint_8030C210(&mPos);
@@ -329,8 +329,9 @@ void Manhandla_804A2FB0::fn_801A96B4() {
                 field_0x2b4 += (f32)field_0x248;
             }
         }
-        s32 stepAngle = 0;
-        for (int i = 0; i < 4; i++) {
+        s32 stepAngle;
+        int i;
+        for (i = 0, stepAngle = 0; i < 4; i++) {
             s32 serial = field_0x270[i];
             if (serial != 0) {
                 Manhandla_804A2FB0* child = static_cast<Manhandla_804A2FB0*>(getActorManager_801F856C()->findActorBySerial_801F666C(serial));
