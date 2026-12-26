@@ -64,8 +64,6 @@ void Lotus_804AC330::init() {
     }
 }
 
-// Float register allocation and load order still differ.
-// FIXME: 99.67 %, scheduling+regalloc; behaviour clean.
 void Lotus_804AC330::update() {
     if (field_0x230 == 1) {
         mPos += mVel_0x3c;
@@ -75,19 +73,19 @@ void Lotus_804AC330::update() {
     }
     switch (field_0x230) {
     case 0:
-        if (field_0x248 != 0 && field_0x24c <= 0) {
+        if (getField_0x248() != 0 && field_0x24c <= 0) {
             switch (field_0x254) {
             case 0:
-                mVel_0x3c.set(0.5f * (f32)field_0x248, 0.0f, 0.0f);
+                mVel_0x3c.set(0.5f * (f32)getField_0x248(), 0.0f, 0.0f);
                 break;
             case 1:
-                mVel_0x3c.set(0.5f * -(f32)field_0x248, 0.0f, 0.0f);
+                mVel_0x3c.set(0.5f * -(f32)getField_0x248(), 0.0f, 0.0f);
                 break;
             case 2:
-                mVel_0x3c.set(0.0f, 0.5f * (f32)field_0x248, 0.0f);
+                mVel_0x3c.set(0.0f, 0.5f * (f32)getField_0x248(), 0.0f);
                 break;
             case 3:
-                mVel_0x3c.set(0.0f, 0.5f * -(f32)field_0x248, 0.0f);
+                mVel_0x3c.set(0.0f, 0.5f * -(f32)getField_0x248(), 0.0f);
                 break;
             }
             field_0x24c = 1;
