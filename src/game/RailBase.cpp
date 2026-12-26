@@ -133,8 +133,8 @@ s32 cls_800FE3EC::stepAlongRail_800FDEA0(JGeometry::TVec3f* pos, f32 speed, JGeo
     f32 dx = target.x - pos->x;
     f32 dy = target.y - pos->y;
     s32 angle = (s32)(JMath::atanTable_.atan2_(dx, dy) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180()));
-    if (layer != NULL && *layer != field_0x4[field_0x3]->mLayer_0x4) {
-        *layer = field_0x4[field_0x3]->mLayer_0x4;
+    if (layer != NULL && *layer != field_0x4[field_0x3]->getField_0x4()) {
+        *layer = field_0x4[field_0x3]->getField_0x4();
         outStep->x = dx;
         outStep->y = dy;
         return 4;
