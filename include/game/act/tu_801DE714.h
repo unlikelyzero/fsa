@@ -31,6 +31,8 @@ public:
     void fn_801E1AB4(bool arg);
     void setState_801E1594(s32 newState);             // the state change
     void fn_801E1300();
+    // Inlined in fn_801E0CF4: whether it may switch to state 7.
+    bool canStartState7();
     void fn_801E0CF4();
     void fn_801E002C(ActorBase_804A5770* target);
     void fn_801DF9D8(ActorBase_804A5770* target);

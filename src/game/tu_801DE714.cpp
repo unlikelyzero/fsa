@@ -725,7 +725,32 @@ void cls_804A51E4::fn_801E1300() {
 }
 #pragma auto_inline reset
 
-// FIXME(shotgun): 99.53 %, regalloc-only; behaviour clean.
+inline bool cls_804A51E4::canStartState7() {
+    bool start = false;
+    switch (mState) {
+    case 0:
+    case 7:
+    case 15:
+    case 16:
+    case 17:
+    case 18:
+        break;
+    default:
+        if (!(mFlags & 0x4000) && field_0x2cc == 0 && fn_801E1DB4()) {
+            if (mFlags & 0x20000) {
+                if (mFlags & 0x100000) {
+                    start = true;
+                }
+            } else if (mTargetSerial < 0) {
+                start = true;
+            }
+        }
+        break;
+    }
+    return start;
+}
+
+// FIXME(shotgun): 99.82 %, regalloc-only; behaviour clean.
 void cls_804A51E4::fn_801E0CF4() {
     if (mState == 0) {
         followPlayer(this, -1);
@@ -763,28 +788,7 @@ void cls_804A51E4::fn_801E0CF4() {
             case 1:
             case 6:
                 if (field_0x2a8 >= 0 && field_0x2a8 != -1) {
-                    bool start = false;
-                    switch (mState) {
-                    case 0:
-                    case 7:
-                    case 15:
-                    case 16:
-                    case 17:
-                    case 18:
-                        break;
-                    default:
-                        if (!(mFlags & 0x4000) && field_0x2cc == 0 && fn_801E1DB4()) {
-                            if (mFlags & 0x20000) {
-                                if (mFlags & 0x100000) {
-                                    start = true;
-                                }
-                            } else if (mTargetSerial < 0) {
-                                start = true;
-                            }
-                        }
-                        break;
-                    }
-                    if (start) {
+                    if (canStartState7()) {
                         field_0x2a8 = -1;
                         setState_801E1594(7);
                     }
