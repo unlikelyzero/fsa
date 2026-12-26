@@ -1198,8 +1198,9 @@ void FileSelect_804AFF60::fn_803CDEE8() {
 // State 4: slides the cursor, the three rows (bottom row first) and the
 // board in (the timings are lbl_8050DB0C's 0x84..0x8A), starts the 'kk_'
 // sprite fade-in, then goes to state 5.
-// FIXME: 96.74 %, scheduling+regalloc; behaviour clean.
+// FIXME: 96.78 %, scheduling+regalloc; behaviour clean.
 void FileSelect_804AFF60::fn_803CD75C() {
+    s32 i;
     s16 rowDelay = lbl_8050DB0C.field_0x4c[0x84];
     s16 frames = lbl_8050DB0C.field_0x4c[0x85];
     s32 rowStep = lbl_8050DB0C.field_0x4c[0x86];
@@ -1223,7 +1224,7 @@ void FileSelect_804AFF60::fn_803CD75C() {
     if (field_0xd8 > rowDelay) {
         field_0x50->slideX_80402B10(frames, 0, -300.0f, 0.0f);
     }
-    for (s32 i = 0; i < 3; i++) {
+    for (i = 0; i < 3; i++) {
         if (field_0xd8 > rowDelay + i * rowStep) {
             field_0x38[2 - i]->animateMoveY_80402940(frames, 0, 300.0f, 0.0f);
             field_0x38[2 - i]->animateAlpha_80402628(frames, 0, field_0x38[2 - i]->field_0x28);
@@ -2432,7 +2433,7 @@ void FileSelect_804AFF60::fn_803C6690() {
     }
 }
 
-// FIXME: 99.69 %, regalloc-only; behaviour clean.
+// FIXME: 99.77 %, regalloc-only; behaviour clean.
 // Registers only: `end` sits in r19 in the original (r28 in ours), which
 // shifts the other saved registers by one.
 // State 31: unless it came from state 5, the four buttons slide down and fade
@@ -2441,6 +2442,7 @@ void FileSelect_804AFF60::fn_803C6690() {
 // lbl_8050DB0C field_0x4c[0xCA..0xCF]); state 37 at the end.
 void FileSelect_804AFF60::fn_803C61C4() {
     s16 outDelay = lbl_8050DB0C.field_0x4c[0xCA];
+    s32 i;
     s16 outFrames = lbl_8050DB0C.field_0x4c[0xCB];
     s16 outStep = lbl_8050DB0C.field_0x4c[0xCC];
     s16 inDelay = lbl_8050DB0C.field_0x4c[0xCD];
@@ -2452,7 +2454,7 @@ void FileSelect_804AFF60::fn_803C61C4() {
     s32 end = inDelay + (inStep + inFrames);
     field_0xd8++;
     if (mPrevState != 5) {
-        for (s32 i = 0; i < 4; i++) {
+        for (i = 0; i < 4; i++) {
             if (field_0xd8 > outDelay + i * outStep) {
                 s32 done = outFrames + (outDelay + i * outStep);
                 if (field_0xd8 <= done) {
