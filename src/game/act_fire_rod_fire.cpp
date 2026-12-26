@@ -1,3 +1,4 @@
+#include "game/BoxCenter.h"
 #include "game/GameAudio.h"
 #include "game/ActorManager.h"
 #include "game/ViewLayer.h"
@@ -594,8 +595,6 @@ void FireRodFire_804A89F0::die_0x24() {
     }
 }
 
-// FIXME: 98.51 %, regalloc-only; behaviour clean.
-// regalloc-only. Register allocation.
 bool FireRodFire_804A89F0::fn_802BACE4() {
     if (field_0x264 != 0) {
         return false;
@@ -620,7 +619,7 @@ bool FireRodFire_804A89F0::fn_802BACE4() {
         }
 
         JGeometry::TBox2f actorBox = actor->mBox;
-        actorBox.addPos(actor->mPos.x, actor->mPos.y);
+        offsetBox(&actorBox, actor->mPos.x, actor->mPos.y);
 
         if (actorBox.intersect(box)) {
             return true;
