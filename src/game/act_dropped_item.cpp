@@ -38,7 +38,7 @@ inline void DroppedItem_804A8C80::talk(s32 layer, s32 serial, const JGeometry::T
     openMessage_8038AD24(field_0x25c, 0x151, serial, layer, pos, 4);
 }
 
-// FIXME: 98.33 %, scheduling+regalloc; behaviour clean.
+// FIXME: 99.84 %, scheduling+regalloc; behaviour clean.
 // Still differs: 0.0f is loaded before hit.x/hit.y in the `!= 0.0f` tests, and callee-saved registers.
 void DroppedItem_804A8C80::init() {
     field_0x238 = mSpawnParam_0x90 & 0x7F;

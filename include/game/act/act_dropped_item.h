@@ -24,7 +24,7 @@ public:
     // field_0x244, the view's screen column and row and the layer in one word (built twice in init()).
     s32 packViewKey() {
         s32 viewRow = getGameView_802D6A9C()->mScreenY_0x18;
-        s32 viewCol = getGameView_802D6A9C()->mScreenX_0x14;
+        s32 viewCol = getGameView_802D6A9C()->getScreenX();
         return (field_0x244 << 24) | ((viewCol & 0xFF) << 16) | ((viewRow & 0xFF) << 8) | (mLayer_0x4 & 0xFF);
     }
 
