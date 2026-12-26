@@ -1489,8 +1489,7 @@ void fn_80303CE4(s32 player) {
     queueGbaFile_80304C10(player, "player_sob.szs", 0x02010000, 1, 0);
     queueGbaFile_80304C10(player, "enemy_both_sob.szs", 0x02021000, 1, 0);
     queueGbaFile_80304C10(player, "enemy_both2_sob.szs", 0x02018E00, 1, 0);
-    u32 language = fn_801365A8();
-    if (language == 2) {
+    if (fn_801365A8() == 2) {
         queueGbaFile_80304C10(player, "moji_japan_test_sch.szs", 0x02038000, 1, 0);
     } else if (fn_801365A8() == 0 || fn_801365A8() == 1) {
         queueGbaFile_80304C10(player, "moji_english_sch.szs", 0x02038000, 1, 0);
