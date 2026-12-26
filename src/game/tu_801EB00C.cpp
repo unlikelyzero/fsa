@@ -148,18 +148,19 @@ void cls_801EB8CC::fn_801EB418(const JGeometry::TVec3f* pos) {
 // -field_0xc.field_0x24 about field_0x0 and eases its distance towards
 // field_0xc.field_0x10 (moveToward_801CD950, step field_0xc.field_0x1c); z is set to
 // field_0xc.field_0x20. Else *out is zero.
-// FIXME: 98.21 %, regalloc-only; behaviour clean.
+// FIXME: 98.39 %, regalloc-only; behaviour clean.
 // regalloc-only (f3/f4, f1/f3, f5/f6, f4/f7 swapped).
 void cls_801EB8CC::fn_801EB1F4(const JGeometry::TVec3f* pos, JGeometry::TVec3f* out) const {
     out->set(0.0f, 0.0f, 0.0f);
     if (pos->z <= field_0xc.field_0x8) {
-        f32 dx = pos->x - field_0x0.x;
-        f32 dy = pos->y - field_0x0.y;
-        if (square(dx) + square(dy) <= square(field_0xc.field_0x10)) {
+        JGeometry::TVec2f diff(pos->x, pos->y);
+        diff.x -= field_0x0.x;
+        diff.y -= field_0x0.y;
+        if (square(diff.x) + square(diff.y) <= square(field_0xc.field_0x10)) {
             s16 angle = -field_0xc.field_0x24;
             f32 s = JMASSin(angle);
             f32 c = JMASCos(angle);
-            JGeometry::TVec2f v(dx * c - dy * s, dx * s + dy * c);
+            JGeometry::TVec2f v(diff.x * c - diff.y * s, diff.x * s + diff.y * c);
             if (v.squared() <= JGeometry::TUtilf::epsilon()) {
                 v.set(0.0f, 0.1f);
             } else {
