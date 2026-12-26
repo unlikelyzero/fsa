@@ -392,13 +392,14 @@ void ShadowLink2_804A43E8::fn_801C7EE4() {
     }
 }
 
-// FIXME(shotgun): 99.74 %, operands; behaviour clean.
+// FIXME(shotgun): 99.89 %, operands; behaviour clean.
 u8 ShadowLink2_804A43E8::fn_801C7BD0() {
+    f32 dy;
     u8 ret = 0;
     s32 count = mPath.mCount;
     if (count == 2) {
         f32 dx = field_0x32c.x - mPos.x;
-        f32 dy = field_0x32c.y - mPos.y;
+        dy = field_0x32c.y - mPos.y;
         f32 r = 0.001f + lbl_8053EDF0;
         if (square(dx) + square(dy) <= r * r) {
             s32 idx1 = 1;
@@ -448,7 +449,7 @@ u8 ShadowLink2_804A43E8::fn_801C7BD0() {
             }
         }
         f32 dx = gx - mPos.x;
-        f32 dy = gy - mPos.y;
+        dy = gy - mPos.y;
         if (square(dx) + square(dy) <= radius * radius) {
             if (blocked) {
                 fn_801C8B50();
