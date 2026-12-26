@@ -31,20 +31,10 @@ bool ShadowLink2_804A43E8::fn_801CAED4(int player) {
 // game/tu_801CB270.cpp: hit spark at `pos` on `layer`.
 void fn_801CB4A4(s32 layer, const JGeometry::TVec3f* pos, s32 a, s32 b);
 
-static inline void normalize(f32& x, f32& y) {
-    f32 sq = x * x + y * y;
-    if (sq <= 32.0f * FLT_EPSILON) {
-        return;
-    }
-    f32 norm = JGeometry::TUtil<f32>::inv_sqrt(sq);
-    x *= norm;
-    y *= norm;
-}
-
 // The contact checks of the shadow's body: a player touching the hit box (or a side box in the
 // wall states) knocks the player back and starts the matching reaction state; a player touching
 // the body box when the actor is not locked starts state 0x21.
-// FIXME(shotgun): 99.63 %, regalloc-only; behaviour drift.
+// FIXME(shotgun): 99.84 %, regalloc-only; behaviour drift.
 u8 ShadowLink2_804A43E8::checkHitByPlayer_0x5C() {
     switch (mState) {
     case 0x0:
@@ -100,13 +90,11 @@ u8 ShadowLink2_804A43E8::checkHitByPlayer_0x5C() {
         mBox.set(savedX0, savedY0, savedX1, savedY1);
         if (hit) {
             s32 player = field_0x338;
-            f32 dy = mPos.y - getPlayerPos_8023E724(player)->y;
-            f32 dx = mPos.x - getPlayerPos_8023E724(player)->x;
-            normalize(dx, dy);
-            dx *= 3.0f;
-            dy *= 3.0f;
-            mVel_0x3c.x = dx;
-            mVel_0x3c.y = dy;
+            JGeometry::TVec2f d(mPos.x - getPlayerPos_8023E724(player)->x, mPos.y - getPlayerPos_8023E724(player)->y);
+            d.normalize();
+            d.scale(3.0f);
+            mVel_0x3c.x = d.x;
+            mVel_0x3c.y = d.y;
             if (field_0x1dc.startTimer_801EAC20(player)) {
                 fn_80230FD0(player, 0x20002);
                 fn_801CB4A4(mLayer_0x4, &JGeometry::TVec3f(hitX, hitY, 0.0f), 0, 0);
@@ -176,7 +164,8 @@ u8 ShadowLink2_804A43E8::checkHitByPlayer_0x5C() {
         mBox.set(x0, y0, x1, y1);
         for (p = 0; p < 4; p++) {
             if (p == findOverlappingPlayer_801F285C(&where, NULL, true, p)) {
-                if (fn_801D0020(&mPos, p, false) == mDir_0x98) {
+                s32 dir = fn_801D0020(&mPos, p, false);
+                if (dir == mDir_0x98) {
                     if (locked) {
                         fn_8023B6CC(p);
                         fn_80237948(p, (const JGeometry::TVec2f*)&mPos);
@@ -208,13 +197,11 @@ u8 ShadowLink2_804A43E8::checkHitByPlayer_0x5C() {
                 break;
             }
             s32 player = field_0x338;
-            f32 dy = mPos.y - getPlayerPos_8023E724(player)->y;
-            f32 dx = mPos.x - getPlayerPos_8023E724(player)->x;
-            normalize(dx, dy);
-            dx *= 3.0f;
-            dy *= 3.0f;
-            mVel_0x3c.x = dx;
-            mVel_0x3c.y = dy;
+            JGeometry::TVec2f d(mPos.x - getPlayerPos_8023E724(player)->x, mPos.y - getPlayerPos_8023E724(player)->y);
+            d.normalize();
+            d.scale(3.0f);
+            mVel_0x3c.x = d.x;
+            mVel_0x3c.y = d.y;
             if (field_0x1dc.startTimer_801EAC20(player)) {
                 startSound_801F0E34(0x400D1, 0);
                 fn_801CB4A4(mLayer_0x4, &JGeometry::TVec3f(hitX, hitY, 0.0f), 0, 0);
@@ -284,7 +271,7 @@ u8 ShadowLink2_804A43E8::checkHitByPlayer_0x5C() {
 }
 
 // Whether something hurts the actor through its hit box: the hit box of player attacks.
-// FIXME: 97.05 %, scheduling+regalloc; behaviour clean.
+// FIXME: 97.69 %, scheduling+regalloc; behaviour clean.
 // FIXME(shotgun): register allocation and stack slots differ; early returns are laid out differently.
 u8 ShadowLink2_804A43E8::attackPlayers_0x68() {
     u8 ret = 0;
@@ -304,13 +291,11 @@ u8 ShadowLink2_804A43E8::attackPlayers_0x68() {
                         fn_802379E4(i, &mPos);
                         if (!done) {
                             done = true;
-                            f32 dy = mPos.y - getPlayerPos_8023E724(i)->y;
-                            f32 dx = mPos.x - getPlayerPos_8023E724(i)->x;
-                            normalize(dx, dy);
-                            dx *= 3.0f;
-                            dy *= 3.0f;
-                            mVel_0x3c.x = dx;
-                            mVel_0x3c.y = dy;
+                            JGeometry::TVec2f d(mPos.x - getPlayerPos_8023E724(i)->x, mPos.y - getPlayerPos_8023E724(i)->y);
+                            d.normalize();
+                            d.scale(3.0f);
+                            mVel_0x3c.x = d.x;
+                            mVel_0x3c.y = d.y;
                             setState_801C3B7C(0x20);
                             mFlags |= 0x80000;
                         }
