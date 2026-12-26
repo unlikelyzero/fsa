@@ -385,7 +385,7 @@ void SaveScreen_804B0288::fn_803D49A4() {
     }
 }
 
-// FIXME(shotgun): 98.76 %, regalloc-only; behaviour clean.
+// FIXME(shotgun): 98.90 %, regalloc-only; behaviour clean.
 void SaveScreen_804B0288::fn_803D4770() {
     bool done1 = false;
     u8 done2 = 0;
@@ -406,7 +406,7 @@ void SaveScreen_804B0288::fn_803D4770() {
     s16 t11 = lbl_8050DB0C.field_0x4c[(0xE0 - 0x4C) / 2];
     field_0x84++;
     if (field_0x84 > t0) {
-        done1 = field_0x14->animateAlpha_80402628(t1, 0, field_0x14->field_0x28);
+        done1 = field_0x14->animateAlpha_80402628(t1, 0, field_0x14->getAlpha());
     }
     if (field_0x84 > t2) {
         done2 = field_0x24->animateMoveY_80402940(t3, 0, -250.0f, 0.0f);
@@ -427,7 +427,7 @@ void SaveScreen_804B0288::fn_803D4770() {
     if (field_0x84 > t10) {
         for (s32 i = 0; i < 8; i++) {
             done5 = field_0x2c[i]->animateScale_8040271C(t11, 2.0f, 1.0f);
-            field_0x2c[i]->animateAlpha_80402628(t11, 0, field_0x2c[i]->field_0x28);
+            field_0x2c[i]->animateAlpha_80402628(t11, 0, field_0x2c[i]->getAlpha());
         }
         fn_803D49A4();
     }
@@ -614,10 +614,10 @@ void SaveScreen_804B0288::fn_803D3EC8() {
         if (field_0x2176 != 0) {
             field_0x4c->animateMoveY_80402940(t1, 0, 0.0f, -200.0f);
         }
-        field_0x14->animateAlpha_80402628(t1, field_0x14->field_0x28, 0);
+        field_0x14->animateAlpha_80402628(t1, field_0x14->getAlpha(), 0);
         for (s32 i = 0; i < 8; i++) {
             field_0x2c[i]->animateScale_8040271C(t1, 1.0f, 2.0f);
-            field_0x2c[i]->animateAlpha_80402628(t1, field_0x2c[i]->field_0x28, 0);
+            field_0x2c[i]->animateAlpha_80402628(t1, field_0x2c[i]->getAlpha(), 0);
         }
         fn_803D49A4();
     }
