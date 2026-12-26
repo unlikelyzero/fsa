@@ -190,9 +190,10 @@ static inline void startSwing(TennisShop_804A2BF4* self) {
     self->field_0x324[2] = 1.75f;
 }
 
-// FIXME(shotgun): 97.55 %, missing/extra + reloc-name; behaviour drift.
+// FIXME(shotgun): 97.62 %, missing/extra + reloc-name; behaviour drift.
 void TennisShop_804A2BF4::fn_801A17B8() {
     JGeometry::TVec3f talkPos = mPos;
+    s32 i;
     JGeometry::TVec3f spawnPos;
     spawnPos.set(mPos);
     addCalc2_801F71A4(&field_0x33c, 0.0f, 0.3f, 1.0f);
@@ -513,6 +514,7 @@ void TennisShop_804A2BF4::fn_801A17B8() {
         field_0x230 = 9;
         break;
     case 9: {
+        s32 i;
         gGameRoot2_8053AB10->field_0x24->addFocusPoint_8030C210(focusPos);
         fn_8022FE80(0, getPlayerLayer_8023DE58(0), mSerial, false, false);
         if (!stepMessageWindow_803865B8(0) || !fn_80384C58(0, mSerial)) {
@@ -530,7 +532,7 @@ void TennisShop_804A2BF4::fn_801A17B8() {
         }
         s32 best = -1;
         s32 bestPlayer = -1;
-        for (s32 i = 0; i < 4; i++) {
+        for (i = 0; i < 4; i++) {
             s32 count = field_0x28c[i];
             if (count > 0) {
                 if (best < 0 && count != 0) {
@@ -612,7 +614,7 @@ void TennisShop_804A2BF4::fn_801A17B8() {
         if (budget > 9999) {
             budget = 9999;
         }
-        for (s32 i = 0; budget > 0 && i < 200; i++) {
+        for (i = 0; budget > 0 && i < 200; i++) {
             s32 kind = (s32)(4.5f * gGameRoot_8053AAF8->mRandom.get_ufloat_1());
             if (budget < lbl_804A2BD0[kind]) {
                 continue;
