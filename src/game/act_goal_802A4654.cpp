@@ -155,10 +155,11 @@ Goal_804A7EB0::~Goal_804A7EB0() {
 }
 
 // 0x802A4A4C.
-// FIXME(shotgun): 98.17 %, different; behaviour near.
+// FIXME(shotgun): 98.48 %, different; behaviour near.
 // (states 0-2 only), missing/extra + reloc-name
 void Goal_804A7EB0::update() {
     JGeometry::TVec3f pos;
+    s32 p;
     JGeometry::TBox2f box;
     s32 i;
     switch (field_0x230) {
@@ -234,7 +235,7 @@ void Goal_804A7EB0::update() {
                 box.set(mBox);
                 box.addPos(dx, dy);
                 field_0x254[i] = -1;
-                for (s32 p = 0; p < n; p++) {
+                for (p = 0; p < n; p++) {
                     if (fn_8023B0F4(getRepresentativePlayer_8022EA0C(p), &box, mLayer_0x4, false, 0.0f)) {
                         field_0x254[i] = getRepresentativePlayer_8022EA0C(p);
                         found[getRepresentativePlayer_8022EA0C(p)] = 1;
