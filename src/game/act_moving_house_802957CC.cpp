@@ -957,16 +957,14 @@ inline void MovingHouse_804A7AE0::restoreTiles() {
 // True when no active player stands inside the house's box on its layer, nor on the
 // house's warp layer. No copy of its own: update inlines it.
 inline bool MovingHouse_804A7AE0::isClearOfPlayers() {
-    f32 minX = mBox.i.x + mPos.x;
-    f32 maxX = mBox.f.x + mPos.x;
-    f32 minY = mBox.i.y + mPos.y;
-    f32 maxY = mBox.f.y + mPos.y;
+    JGeometry::TBox2f box(mBox);
+    box.addPos(mPos.x, mPos.y);
     for (s32 i = 0; i < 4; i++) {
         if (fn_8022D75C(i) == 1) {
             if (mLayer_0x4 == getPlayerLayer_8023DE58(i)) {
                 const JGeometry::TVec3f* pPos = getPlayerPos_8023E724(i);
                 bool inside = false;
-                if (pPos->x >= minX && pPos->y >= minY && pPos->x < maxX && pPos->y < maxY) {
+                if (pPos->x >= box.i.x && pPos->y >= box.i.y && pPos->x < box.f.x && pPos->y < box.f.y) {
                     inside = true;
                 }
                 if (inside == 1) {
@@ -983,7 +981,7 @@ inline bool MovingHouse_804A7AE0::isClearOfPlayers() {
     return true;
 }
 
-// FIXME: 96.47 %, missing/extra + reloc-name; behaviour near.
+// FIXME: 96.51 %, missing/extra + reloc-name; behaviour near.
 void MovingHouse_804A7AE0::update() {
     mPos.set(field_0x238);
     for (s32 i = 0; i < 4; i++) {
