@@ -97,9 +97,6 @@ EyeballSwitch_804AE678::~EyeballSwitch_804AE678() {
     }
 }
 
-// FIXME: 99.21 %, scheduling; behaviour clean.
-// The target loads the bit argument of fn_802D78B4
-// (field_0x248) after the field_0x244 byte, we load it before.
 void EyeballSwitch_804AE678::update() {
     JGeometry::TVec2<f32> p(mPos.x, mPos.y);
     JGeometry::TBox2f box(mBox);
@@ -127,7 +124,7 @@ void EyeballSwitch_804AE678::update() {
                     field_0x244 ^= 1;
                     field_0x250 = serial;
                     if (field_0x23c >= 3) {
-                        getGameView_802D6A9C()->fn_802D78B4(field_0x248, field_0x244);
+                        getGameView_802D6A9C()->fn_802D78B4(field_0x248, getField_0x244());
                     }
                     if (field_0x23c == 0 || field_0x23c == 4) {
                         pool_80542F20();
@@ -139,7 +136,7 @@ void EyeballSwitch_804AE678::update() {
                         } else {
                             field_0x238 = 25;
                         }
-                        if (!field_0x244) {
+                        if (!getField_0x244()) {
                             setScreenFlag_0x30(0xFF, false);
                             gBgRewrite_8053AC98->writeTileMarkView_802A3884(&mPos, 0, mLayer_0x4, 0xAC);
                         } else {
@@ -165,7 +162,7 @@ void EyeballSwitch_804AE678::update() {
         field_0x244 = true;
         break;
     }
-    if (field_0x244 == true) {
+    if (getField_0x244() == true) {
         if (mEmitter == NULL) {
             mEmitter = spawnEmitter_8013CC50(mLayer_0x4, &mPos, 0x182, 0, 0, NULL, NULL, true, 1.0f);
         }
