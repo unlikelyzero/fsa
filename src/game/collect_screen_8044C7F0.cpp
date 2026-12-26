@@ -346,7 +346,7 @@ void CollectScreen_804B1D58::fn_804522C8() {
 // Steps the screen's states (field_0xfa): slides the tabs and data panes in and out, moves the
 // cursor between the three tabs, runs the yes/no window, plays the two row-clear sequences;
 // then blinks 'Pswbli' / 'Pcul01', runs the animations and keeps the emitters on their panes.
-// FIXME: 98.85 %, missing/extra; behaviour drift.
+// FIXME: 98.99 %, missing/extra; behaviour drift.
 s32 CollectScreen_804B1D58::fn_8044F680() {
     field_0x184 = 9;
     s16 start = lbl_8050DB0C.field_0x4c[(0x238 - 0x4C) / 2];
@@ -368,9 +368,9 @@ s32 CollectScreen_804B1D58::fn_8044F680() {
                             field_0x48[i]->slideX_80402B10(frames, 0, 300.0f, 0.0f);
                         }
                         field_0x60[i]->slideX_80402B10(frames, 0, 300.0f, 0.0f);
-                        field_0x48[i]->animateAlpha_80402628(frames, 0, field_0x48[i]->field_0x28);
-                        field_0x54[i]->animateAlpha_80402628(frames, 0, field_0x54[i]->field_0x28);
-                        field_0x60[i]->animateAlpha_80402628(frames, 0, field_0x60[i]->field_0x28);
+                        field_0x48[i]->animateAlpha_80402628(frames, 0, field_0x48[i]->getAlpha());
+                        field_0x54[i]->animateAlpha_80402628(frames, 0, field_0x54[i]->getAlpha());
+                        field_0x60[i]->animateAlpha_80402628(frames, 0, field_0x60[i]->getAlpha());
                         if (i == field_0xf8) {
                             f32 x = field_0x48[i]->mPane->getBounds()->i.x;
                             mScreen->search('Pcul01')->move(field_0x114 + (x - field_0x48[i]->field_0x8),
@@ -383,9 +383,9 @@ s32 CollectScreen_804B1D58::fn_8044F680() {
             for (s32 i = 0; i < 3; i++) {
                 field_0x48[i]->moveFromCentre_80402E08(0.0f, 0.0f);
                 field_0x60[i]->moveFromCentre_80402E08(0.0f, 0.0f);
-                field_0x48[i]->mPane->setAlpha(field_0x48[i]->field_0x28);
-                field_0x54[i]->mPane->setAlpha(field_0x54[i]->field_0x28);
-                field_0x60[i]->mPane->setAlpha(field_0x60[i]->field_0x28);
+                field_0x48[i]->mPane->setAlpha(field_0x48[i]->getAlpha());
+                field_0x54[i]->mPane->setAlpha(field_0x54[i]->getAlpha());
+                field_0x60[i]->mPane->setAlpha(field_0x60[i]->getAlpha());
             }
             mScreen->search('Pcul01')->move(field_0x114, field_0x118 + field_0x108[field_0xf8]);
             done = 1;
@@ -395,7 +395,7 @@ s32 CollectScreen_804B1D58::fn_8044F680() {
     switch (field_0xfa) {
     case 2:
         if (field_0x137 == 0) {
-            field_0x8->animateAlpha_80402628(16, 0, field_0x8->field_0x28);
+            field_0x8->animateAlpha_80402628(16, 0, field_0x8->getAlpha());
             u8 arrived = field_0xc[0]->animateMoveY_80402940(16, 0, -480.0f, lbl_8050DB0C.field_0x4c[(0x90 - 0x4C) / 2]);
             for (s32 i = 1; i < 15; i++) {
                 if (i != 14) {
@@ -421,7 +421,7 @@ s32 CollectScreen_804B1D58::fn_8044F680() {
                 field_0xfa = 3;
             }
         } else {
-            field_0x8->animateAlpha_80402628(lbl_8050DB0C.field_0x4c[(0x8C - 0x4C) / 2], 0, field_0x8->field_0x28);
+            field_0x8->animateAlpha_80402628(lbl_8050DB0C.field_0x4c[(0x8C - 0x4C) / 2], 0, field_0x8->getAlpha());
             u8 arrived = field_0xc[0]->animateMoveY_80402940(lbl_8050DB0C.field_0x4c[(0x8C - 0x4C) / 2], 0, -480.0f, 0.0f);
             for (s32 i = 1; i < 15; i++) {
                 field_0xc[i]->animateMoveY_80402940(lbl_8050DB0C.field_0x4c[(0x8C - 0x4C) / 2], 0, -480.0f, 0.0f);
@@ -718,13 +718,13 @@ s32 CollectScreen_804B1D58::fn_8044F680() {
     case 12: {
         u8 arrived;
         if (field_0x137 == 0) {
-            field_0x8->animateAlpha_80402628(10, field_0x8->field_0x28, 0);
+            field_0x8->animateAlpha_80402628(10, field_0x8->getAlpha(), 0);
             arrived = field_0xc[0]->animateMoveY_80402940(10, 0, lbl_8050DB0C.field_0x4c[(0x90 - 0x4C) / 2], -480.0f);
             for (s32 i = 1; i < 15; i++) {
                 field_0xc[i]->animateMoveY_80402940(10, 0, lbl_8050DB0C.field_0x4c[(0x90 - 0x4C) / 2], -480.0f);
             }
         } else {
-            field_0x8->animateAlpha_80402628(lbl_8050DB0C.field_0x4c[(0x94 - 0x4C) / 2], field_0x8->field_0x28, 0);
+            field_0x8->animateAlpha_80402628(lbl_8050DB0C.field_0x4c[(0x94 - 0x4C) / 2], field_0x8->getAlpha(), 0);
             arrived = field_0xc[0]->animateMoveY_80402940(lbl_8050DB0C.field_0x4c[(0x94 - 0x4C) / 2], 0, 0.0f, -480.0f);
             for (s32 i = 1; i < 15; i++) {
                 field_0xc[i]->animateMoveY_80402940(lbl_8050DB0C.field_0x4c[(0x94 - 0x4C) / 2], 0, 0.0f, -480.0f);
