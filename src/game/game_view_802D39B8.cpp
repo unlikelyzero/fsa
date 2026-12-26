@@ -1845,7 +1845,7 @@ GameView_804A9950* getGameView_802D6A9C(void) {
 // tiles in field_0x2948 and, where the screen's mask (getScreenLayerMask_802D7AC4) has their bit set,
 // rewrites them to their other state; layer 8 and up also handle the two-cell and
 // multi-cell pieces. Layers below 8 then copy the "bg_tenso_sch.bin" tiles.
-// FIXME: 97.36 %, missing/extra; behaviour near.
+// FIXME: 97.37 %, missing/extra; behaviour near.
 void GameView_804A9950::fn_802D4CCC(s32 layer) {
     u64 mask = getGameView_802D6A9C()->getScreenLayerMask_802D7AC4(layer);
     field_0x131b8[layer] = 0;
@@ -2058,7 +2058,7 @@ void GameView_804A9950::fn_802D4CCC(s32 layer) {
                 if ((cell & 0x100) != (up & 0x100)) {
                     up = cell - 0x110;
                 }
-                s32 left = (cell & 0xF) != 0 ? cell - 1 : cell - 0xF1;
+                int left = (cell & 0xF) != 0 ? cell - 1 : cell - 0xF1;
                 s32 down = cell + 0x10;
                 if ((cell & 0x100) != (down & 0x100)) {
                     down = cell + 0x110;
@@ -2067,7 +2067,7 @@ void GameView_804A9950::fn_802D4CCC(s32 layer) {
                 if ((down & 0x100) != (down2 & 0x100)) {
                     down2 = down + 0x110;
                 }
-                s32 right = ((cell + 1) & 0xF) != 0 ? cell + 1 : cell + 0xF1;
+                int right = ((cell + 1) & 0xF) != 0 ? cell + 1 : cell + 0xF1;
                 s32 right2 = ((right + 1) & 0xF) != 0 ? right + 1 : right + 0xF1;
                 u16 upTile = getTile(layer, up);
                 u16 downTile = getTile(layer, down);
