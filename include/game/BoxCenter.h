@@ -15,4 +15,7 @@ inline void setCenter(JGeometry::TVec3f& pos, JGeometry::TBox2f box) {
     pos.set(x, y, 0.0f);
 }
 
+// Moves the box by (x, y). The parameters are const: the actors that use this copy them first.
+inline void offsetBox(JGeometry::TBox2f* box, const f32 x, const f32 y) { box->addPos(x, y); }
+
 #endif

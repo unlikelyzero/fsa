@@ -1,5 +1,6 @@
 #include "game/ActorId.h"
 #include "game/ActorManager.h"
+#include "game/BoxCenter.h"
 #include "game/BoxTest.h"
 #include "game/GameAudio.h"
 #include "game/GameGlobals.h"
@@ -55,7 +56,7 @@ inline bool BGMChangeNPC_804A9DA0::isLayerFree() {
     return free;
 }
 
-// FIXME(shotgun): 98.76 %, scheduling+regalloc; behaviour clean.
+// FIXME(shotgun): 98.77 %, scheduling+regalloc; behaviour clean.
 void BGMChangeNPC_804A9DA0::update() {
     s32 i;
     JGeometry::TBox2f box(mBox);
@@ -134,7 +135,7 @@ void BGMChangeNPC_804A9DA0::update() {
                         f32 halfH = 16.0f * (s32)(((other->mSpawnParam_0x90 >> 17) & 0x1F) + 1);
                         mBox.set(-halfW, -halfH, halfW, halfH);
                         JGeometry::TBox2f otherBox(mBox);
-                        otherBox.addPos(otherPos.x, otherPos.y);
+                        offsetBox(&otherBox, otherPos.x, otherPos.y);
                         for (s32 p = 0; p < 4; p++) {
                             if (other->mLayer_0x4 == getPlayerLayer_8023DE58(p)) {
                                 if (kind == 2) {
