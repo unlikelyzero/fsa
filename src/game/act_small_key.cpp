@@ -18,8 +18,26 @@
 // The push directions fn_802C3AE4 gives a kicked kind-6 key, by field_0x2ae - 1.
 static const f32 lbl_8046D560[8] = {0.5f, 0.0f, -0.5f, 0.0f, 0.0f, 0.5f, 0.0f, -0.5f};
 
+inline void SmallKey_804A8CD8::saveState() {
+    s32 row;
+    s32 col;
+    s32 layer;
+    s32 value = (field_0x23c << 30) | (field_0x2b5 << 29) | ((field_0x280 << 24) & 0x1F000000) | (getField_0x4() & 0xFF);
+    if (!getGameView_802D6A9C()->isInTransition_802DCD0C()) {
+        row = getGameView_802D6A9C()->mScreenY_0x18;
+        col = getGameView_802D6A9C()->mScreenX_0x14;
+        value |= ((col << 16) & 0xFF0000) | ((row & 0xFF) << 8);
+    } else {
+        value = field_0x2aa << 8;
+    }
+    JGeometry::TVec2f home(field_0x230.x, field_0x230.y);
+    layer = field_0x238;
+    JGeometry::TVec2f pos(mPos.x, mPos.y);
+    getGameView_802D6A9C()->fn_802D6D70(pos, home, value, layer);
+}
+
 // 0x802C52DC.
-// FIXME(shotgun): 98.69 %, missing/extra; behaviour drift.
+// FIXME(shotgun): 99.79 %, missing/extra; behaviour drift.
 void SmallKey_804A8CD8::init() {
     field_0x280 = mSpawnParam_0x90 & 0x1F;
     field_0x27c = (mSpawnParam_0x90 >> 7) & 0xF;
@@ -83,19 +101,7 @@ void SmallKey_804A8CD8::init() {
     case 6: {
         field_0x240 = 4;
         field_0x2b1 = 1;
-        s32 value = (field_0x23c << 30) | (field_0x2b5 << 29) | ((field_0x280 & 0x1F) << 24) |
-                    (getField_0x4() & 0xFF);
-        if (!getGameView_802D6A9C()->isInTransition_802DCD0C()) {
-            s32 row = getGameView_802D6A9C()->mScreenY_0x18;
-            s32 col = getGameView_802D6A9C()->mScreenX_0x14;
-            value |= ((col & 0xFF) << 16) | ((row & 0xFF) << 8);
-        } else {
-            value = field_0x2aa << 8;
-        }
-        JGeometry::TVec2f a(field_0x230.x, field_0x230.y);
-        JGeometry::TVec2f b(mPos.x, mPos.y);
-        s32 layer = field_0x238;
-        getGameView_802D6A9C()->fn_802D6D70(b, a, value, layer);
+        saveState();
         break;
     }
     case 7:
@@ -162,7 +168,7 @@ void SmallKey_804A8CD8::fn_802C5284() {
 }
 
 // 0x802C4498.
-// FIXME(shotgun): 99.80 %, missing/extra; behaviour near.
+// FIXME(shotgun): 99.93 %, missing/extra; behaviour near.
 void SmallKey_804A8CD8::update() {
     s32 i;
     field_0x2ad = 0xFF;
@@ -600,7 +606,7 @@ void SmallKey_804A8CD8::fn_802C3AE4() {
 }
 
 // 0x802C2C30.
-// FIXME(shotgun): 98.75 %, missing/extra; behaviour clean.
+// FIXME(shotgun): 99.84 %, missing/extra; behaviour clean.
 // Still differs: each of the 3 packed-value blocks has an extra mr; one shared inline for the block removes it but leaves the 0x280 load one slot early.
 void SmallKey_804A8CD8::fn_802C2C30() {
     JGeometry::TVec3f wall;
@@ -674,19 +680,7 @@ void SmallKey_804A8CD8::fn_802C2C30() {
                     field_0x27c = 3;
                 }
                 mPos.set(field_0x248);
-                u32 value = (field_0x23c << 30) | (field_0x2b5 << 29) | ((field_0x280 << 24) & 0x1F000000) |
-                            (getField_0x4() & 0xFF);
-                if (!getGameView_802D6A9C()->isInTransition_802DCD0C()) {
-                    s32 row = getGameView_802D6A9C()->mScreenY_0x18;
-                    s32 col = getGameView_802D6A9C()->mScreenX_0x14;
-                    value |= ((col << 16) & 0xFF0000) | ((row & 0xFF) << 8);
-                } else {
-                    value = field_0x2aa << 8;
-                }
-                JGeometry::TVec2f home(field_0x230.x, field_0x230.y);
-                s32 layer = field_0x238;
-                JGeometry::TVec2f pos(mPos.x, mPos.y);
-                getGameView_802D6A9C()->fn_802D6D70(pos, home, value, layer);
+                saveState();
                 return;
             }
             if (wall.x) {
@@ -704,19 +698,7 @@ void SmallKey_804A8CD8::fn_802C2C30() {
         return;
     }
     if (field_0x2af != 0) {
-        s32 value = (field_0x23c << 30) | (field_0x2b5 << 29) | ((field_0x280 << 24) & 0x1F000000) |
-                    (getField_0x4() & 0xFF);
-        if (!getGameView_802D6A9C()->isInTransition_802DCD0C()) {
-            s32 row = getGameView_802D6A9C()->mScreenY_0x18;
-            s32 col = getGameView_802D6A9C()->mScreenX_0x14;
-            value |= ((col << 16) & 0xFF0000) | ((row & 0xFF) << 8);
-        } else {
-            value = field_0x2aa << 8;
-        }
-        JGeometry::TVec2f home(field_0x230.x, field_0x230.y);
-        s32 layer = field_0x238;
-        JGeometry::TVec2f pos(mPos.x, mPos.y);
-        getGameView_802D6A9C()->fn_802D6D70(pos, home, value, layer);
+        saveState();
         field_0x2af = 0;
         if (field_0x280 == 6 && (mVel_0x3c.x || mVel_0x3c.y)) {
             mVel_0x3c.x = 0.4f * mVel_0x3c.x;
@@ -782,19 +764,7 @@ void SmallKey_804A8CD8::fn_802C2C30() {
             return;
         }
         fn_802C5284();
-        s32 value = (field_0x23c << 30) | (field_0x2b5 << 29) | ((field_0x280 << 24) & 0x1F000000) |
-                    (getField_0x4() & 0xFF);
-        if (!getGameView_802D6A9C()->isInTransition_802DCD0C()) {
-            s32 row = getGameView_802D6A9C()->mScreenY_0x18;
-            s32 col = getGameView_802D6A9C()->mScreenX_0x14;
-            value |= ((col << 16) & 0xFF0000) | ((row & 0xFF) << 8);
-        } else {
-            value = field_0x2aa << 8;
-        }
-        JGeometry::TVec2f home(field_0x230.x, field_0x230.y);
-        s32 layer = field_0x238;
-        JGeometry::TVec2f pos(mPos.x, mPos.y);
-        getGameView_802D6A9C()->fn_802D6D70(pos, home, value, layer);
+        saveState();
         return;
     }
     if (sweepMapBox_801F2618(&wall, false)) {
@@ -850,19 +820,7 @@ bool SmallKey_804A8CD8::inl_802C2C30(u16 tile) {
 
 // Not in the binary: update inlines it twice (case 1 and the 11400-frame timeout).
 void SmallKey_804A8CD8::registerWithView() {
-    s32 value = (field_0x23c << 30) | (field_0x2b5 << 29) | ((field_0x280 << 24) & 0x1F000000) |
-                (getField_0x4() & 0xFF);
-    if (!getGameView_802D6A9C()->isInTransition_802DCD0C()) {
-        s32 row = getGameView_802D6A9C()->mScreenY_0x18;
-        s32 col = getGameView_802D6A9C()->mScreenX_0x14;
-        value |= ((col << 16) & 0xFF0000) | ((row & 0xFF) << 8);
-    } else {
-        value = field_0x2aa << 8;
-    }
-    JGeometry::TVec2f home(field_0x230.x, field_0x230.y);
-    s32 layer = field_0x238;
-    JGeometry::TVec2f pos(mPos.x, mPos.y);
-    getGameView_802D6A9C()->fn_802D6D70(pos, home, value, layer);
+    saveState();
 }
 
 // Not in the binary (update inlines it); the pool puts it between fn_802C2C30 and fn_802C2840.
