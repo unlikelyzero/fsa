@@ -54,7 +54,7 @@ static inline void showMessage(s32 who) {
     }
 }
 
-// FIXME(shotgun): 97.31 %, scheduling+regalloc; behaviour drift.
+// FIXME(shotgun): 98.38 %, scheduling+regalloc; behaviour drift.
 void WingedForceGem_804AB098::init() {
     field_0x94 = (mSpawnParam_0x90 >> 16) & 0xFF;
     field_0x270 = mSpawnParam_0x90 & 7;
@@ -75,9 +75,7 @@ void WingedForceGem_804AB098::init() {
     mLife = 10000;
     field_0x26c = -1;
     mDir_0x98 = 0;
-    field_0x298.x = mPos.x;
-    field_0x298.y = mPos.y;
-    field_0x298.z = mPos.z;
+    field_0x298 = JGeometry::TVec3f(mPos.x, mPos.y, mPos.z);
     field_0x2a4.zero();
     field_0x268 = 100;
     field_0x278 = 0;
