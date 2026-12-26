@@ -397,18 +397,9 @@ void TileMap_804AA858::fn_802FF2D8() {
     fn_802FEE68();
 }
 
-// FIXME: 93.90 %, different + reloc-name; behaviour clean.
-// Scheduling and registers only: the original keeps i, the flag,
-// the lbl_8053ACF0 pointer and the three per-player pointers in r22-r29 (ours
-// r24-r31, one pointer induction fewer) and loads field_0x210[i] before
-// field_0x11c[i] for the drawPlayerPanel_802FB69C call.
-// Draws the panels of the players whose field_0x148 byte is set (not in
-// screen mode 12), each after field_0xfc's window when it belongs to that
-// player (field_0x230, -1 for all); a player in state 1 of fn_80301D30
-// passes a count, one in state 2 fades in by its lbl_8053ACF0 counter.
-void TileMap_804AA858::drawPlayerPanels_802FF0EC() {
+inline bool TileMap_804AA858::drawActivePlayerPanels() {
     bool window = false;
-    for (int i = 0; i < 4; i++) {
+    for (s32 i = 0; i < 4; i++) {
         if (field_0x148[i] == 0 || gGameRoot_8053AAF8->field_0x4c == 12) {
             continue;
         }
@@ -434,7 +425,20 @@ void TileMap_804AA858::drawPlayerPanels_802FF0EC() {
         }
         drawPlayerPanel_802FB69C(i, field_0x11c[i], &field_0x150[i], &field_0x190[i], field_0x210[i], count, alpha);
     }
-    if (window) {
+    return window;
+}
+
+// FIXME: 97.36 %, different + reloc-name; behaviour clean.
+// Scheduling and registers only: the original keeps i, the flag,
+// the lbl_8053ACF0 pointer and the three per-player pointers in r22-r29 (ours
+// r24-r31, one pointer induction fewer) and loads field_0x210[i] before
+// field_0x11c[i] for the drawPlayerPanel_802FB69C call.
+// Draws the panels of the players whose field_0x148 byte is set (not in
+// screen mode 12), each after field_0xfc's window when it belongs to that
+// player (field_0x230, -1 for all); a player in state 1 of fn_80301D30
+// passes a count, one in state 2 fades in by its lbl_8053ACF0 counter.
+void TileMap_804AA858::drawPlayerPanels_802FF0EC() {
+    if (drawActivePlayerPanels()) {
         field_0xfc->fn_80432638();
     }
     field_0xbf98 = 0;
