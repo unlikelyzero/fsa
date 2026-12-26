@@ -847,11 +847,11 @@ bool fn_801CB85C(const JGeometry::TVec2f* center, const JGeometry::TVec2f* dir, 
         }
     } else if (d.squared() <= radius * radius) {
         moved = true;
-        s16 dirAngle = JMath::atanTable_.atan2_(dir->x, dir->y) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180());
-        s16 angle = JMath::atanTable_.atan2_(d.x, d.y) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180());
+        const s16 dirAngle = JMath::atanTable_.atan2_(dir->x, dir->y) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180());
+        const s16 angle = JMath::atanTable_.atan2_(d.x, d.y) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180());
         if (angleDistance(dirAngle, angle) > 0.5f) {
-            s16 left = dirAngle + 0x4000;
-            s16 right = dirAngle - 0x4000;
+            const s16 left = dirAngle + 0x4000;
+            const s16 right = dirAngle - 0x4000;
             if (angleDistance(angle, left) < angleDistance(angle, right)) {
                 d.set(JMASSin(left), JMASCos(left));
             } else {
