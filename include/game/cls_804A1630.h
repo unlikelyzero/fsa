@@ -22,6 +22,9 @@ public:
     void fn_80181BC8(s32 row, s32 mode);
 
     // SHARED-EDIT: carved from field_0x230[0x64] / field_0x2f4[0x24] (game/act_helmaroc_king_8017EF40.cpp).
+    s32 getField_0x24c() const { return field_0x24c; }
+    s32 getField_0x270() const { return field_0x270; }
+    s32 getField_0x274() const { return field_0x274; }
     /* 0x230 */ s32 mState;
     /* 0x234 */ s32 field_0x234;
     /* 0x238 */ s32 field_0x238;

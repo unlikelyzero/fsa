@@ -325,6 +325,9 @@ public:
 
     /* 0x00 */ // vtable
     // fn_8038D870 stores the manager's mBmg here.
+    s32 getField_0x20() const { return field_0x20; }
+    cls_804AF5A0* getField_0x48() const { return field_0x48; }
+    cls_804AF5A0* getField_0x4c() const { return field_0x4c; }
     /* 0x04 */ MessageFile_804AF070* field_0x4;
     /* 0x08 */ s32 field_0x8;
     /* 0x0C */ const u8* field_0xc; // read cursor in the message data (fn_80390C6C)

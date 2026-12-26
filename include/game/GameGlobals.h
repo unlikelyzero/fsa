@@ -203,6 +203,7 @@ struct GameRoot_8049EF20 {
     // The screen objects createModeScreen_80135020 (0x80135020) creates for a game mode
     // (field_0x4c) and deleteModeScreen_801352F4 (0x801352F4) deletes again; each is made in
     // field_0x98 with its heap group ID set to 1.
+    u8 getField_0x7f() const { return field_0x7f; }
     /* 0x04 */ GameRootSub04_801F856C* field_0x4; // mode 7 (0x38 bytes); -> 0x8: the actor manager
     // Copied from lbl_80529DEC's field_0x5c / field_0x60 by the constructor
     // (the input object cls_804AA8C8 and the 4-byte cls_804AA8B8); the
@@ -1367,6 +1368,7 @@ struct ActorVector {
 // fn_8011921C, built on first use); named after its destructor fn_801192AC. Only the fields
 // fn_801186B0 writes are known.
 struct cls_801192AC {
+    s32 getField_0x8() const { return field_0x8; }
     /* 0x00 */ u8 field_0x0;
     /* 0x01 */ u8 field_0x1;
     /* 0x02 */ u8 field_0x2;
