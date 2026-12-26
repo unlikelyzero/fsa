@@ -207,7 +207,7 @@ OtherCharactersEnding_804ADF28::~OtherCharactersEnding_804ADF28() {
 
 // Still differs: the original keeps the switch value in a register for case 4/0x11's test (ours reloads field_0x234;
 // a local for it leaves only case 5's loop start, where the original copies i into the slot offset and stores i's 0).
-// FIXME: 99.55 %, missing/extra; behaviour drift.
+// FIXME: 99.59 %, missing/extra; behaviour drift.
 void OtherCharactersEnding_804ADF28::init() {
     s32 i;
     field_0x234 = mSpawnParam_0x90 & 0x1f;
@@ -239,7 +239,8 @@ void OtherCharactersEnding_804ADF28::init() {
         field_0x260 = 8;
         field_0x25c = 8;
         mVel_0x3c.set(-0.75f, 0.0f, 0.0f);
-        for (int i = 0; i < 3; i++) {
+        int i;
+        for (i = 0; i < 3; i++) {
             field_0x2a0[i] = mPos + JGeometry::TVec3f(16.0f * i + 20.0f, 0.0f, 0.0f);
             field_0x27c[i] = field_0x2a0[i];
             field_0x2c4[i].zero();
