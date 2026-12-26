@@ -47,7 +47,7 @@ void MojamojaUnidentifiedEnemy_804A0668::init() {
     field_0x230 = 0;
 }
 
-// FIXME: 99.76 %, scheduling+regalloc + reloc-name; behaviour clean.
+// FIXME: 99.85 %, scheduling+regalloc + reloc-name; behaviour clean.
 // FIXME: only the .sdata2 literals differ (lbl_ names vs @NNN, not split into this unit).
 void MojamojaUnidentifiedEnemy_804A0668::update() {
     if (mEmitter26c != NULL) {
@@ -82,10 +82,12 @@ void MojamojaUnidentifiedEnemy_804A0668::update() {
         s32 code = getTileCollisionCode_8022461C(&mPos, mLayer_0x4);
         if (code == 0xE) {
             startSound_801F0E34(0x4001A, 0);
-            mVel_0x3c.set(0.0f, 0.0f, 0.0f);
-            field_0x260 = 0.0f;
-            field_0x264 = 0.0f;
+            mVel_0x3c.z = 0.0f;
+            mVel_0x3c.y = 0.0f;
+            mVel_0x3c.x = 0.0f;
             field_0x268 = 0.0f;
+            field_0x264 = 0.0f;
+            field_0x260 = 0.0f;
             field_0x230 = 3;
         } else {
             damagePlayersInBox_801F2B7C(-100, -1, 1);
