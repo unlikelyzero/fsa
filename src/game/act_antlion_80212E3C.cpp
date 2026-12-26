@@ -245,35 +245,32 @@ void Antlion_804A6340::updateAnim_0x94() {
     }
 }
 
-// FIXME(shotgun): 98.58 %, missing/extra; behaviour near.
 void Antlion_804A6340::draw() {
-    // The original materialises isZero()'s bool (mfcr; extrwi.) before testing it.
-    if (field_0x54.isZero()) {
-        return;
-    }
-    if (mState >= 3 || mState < 0) {
-        s32 frame = mAnim.mCel + 0x13D;
-        if (mFlags & 0x2000) {
-            frame += 4;
-        }
-        SpriteParams_801F5AE0 params;
-        Mtx mtx;
-        mtx[0][3] = 0.0f;
-        mtx[1][3] = 0.0f;
-        mtx[2][3] = 0.0f;
-        setScaleMtx(mtx, field_0x54);
-        params.mMtx = mtx;
-        if (mFlags & 0x2000) {
-            if (mLayer_0x4 < 8) {
-                void* res = gGameRoot_8053AAF8->field_0xa4->getResource('SOB ', "enemy_gc_sob.bin");
-                gGameRoot2_8053AB10->field_0x20->drawSobSprite_802F86CC(&mPos, res, frame, &params, 1.0f, 1.0f);
+    if (field_0x54.isZero() == false) {
+        if (mState >= 3 || mState < 0) {
+            s32 frame = mAnim.mCel + 0x13D;
+            if (mFlags & 0x2000) {
+                frame += 4;
             }
-        } else {
-            s32 flags = -1;
-            if (mPos.z > 0.0f) {
-                flags = 7;
+            SpriteParams_801F5AE0 params;
+            Mtx mtx;
+            mtx[0][3] = 0.0f;
+            mtx[1][3] = 0.0f;
+            mtx[2][3] = 0.0f;
+            setScaleMtx(mtx, field_0x54);
+            params.mMtx = mtx;
+            if (mFlags & 0x2000) {
+                if (mLayer_0x4 < 8) {
+                    void* res = gGameRoot_8053AAF8->field_0xa4->getResource('SOB ', "enemy_gc_sob.bin");
+                    gGameRoot2_8053AB10->field_0x20->drawSobSprite_802F86CC(&mPos, res, frame, &params, 1.0f, 1.0f);
+                }
+            } else {
+                s32 flags = -1;
+                if (mPos.z > 0.0f) {
+                    flags = 7;
+                }
+                drawSprite_801F06F0("enemy_gc_sob.bin", frame, &params, flags, 1.0f, 1.0f);
             }
-            drawSprite_801F06F0("enemy_gc_sob.bin", frame, &params, flags, 1.0f, 1.0f);
         }
     }
 }
