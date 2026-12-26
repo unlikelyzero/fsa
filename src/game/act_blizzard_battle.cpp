@@ -7,17 +7,10 @@
 #include "game/GameState.h"
 #include "game/GameView.h"
 #include "game/Player.h"
+#include "game/BoxCenter.h"
 #include "game/act/act_blizzard_battle.h"
 #include "game/cls_804A8638.h"
 #include "JSystem/JParticle/JPAEmitter.h"
-
-// The visible box is passed by value: that is what makes the original copy it to
-// the stack (lwz/stw) before reading it with lfs.
-static inline void setCenter(JGeometry::TVec3f& pos, JGeometry::TBox2f box) {
-    pos.x = box.f.x + 0.5f * (box.i.x - box.f.x);
-    pos.y = box.f.y + 0.5f * (box.i.y - box.f.y);
-    pos.z = 0.0f;
-}
 
 inline void BlizzardBattle_8049E7F0::stopEmitter() {
     if (mEmitter != NULL) {
@@ -82,9 +75,8 @@ BlizzardBattle_8049E7F0::~BlizzardBattle_8049E7F0() {
     mEmitter = NULL;
 }
 
-// FIXME: 99.58 %, regalloc-only + reloc-name; behaviour clean.
-// Regalloc only: the centre's x and y go to f0/f2 in the original
-// (we use f3/f0), and the 0.5f literal's relocation is named differently.
+// FIXME: 99.92 %, regalloc-only + reloc-name; behaviour clean.
+// Only the 0.5f literal's place in the pool differs.
 void BlizzardBattle_8049E7F0::init() {
     ActorBase_804A5770::init();
     field_0x230 = mSpawnParam_0x90 & 1;

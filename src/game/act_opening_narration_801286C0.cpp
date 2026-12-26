@@ -4,6 +4,7 @@
 #include "game/Message.h"
 #include "game/Player.h"
 #include "game/GameView.h"
+#include "game/BoxCenter.h"
 #include "game/act/act_opening_narration_801286C0.h"
 #include "game/act/prologue_overlay_8044C028.h"
 #include "game/ActorManager.h"
@@ -151,15 +152,7 @@ u8 OpeningNarration_8049E500::vfunc_0x5C() {
     return field_0x230 == 10;
 }
 
-// The visible box is passed by value: the original copies it to the stack
-// (lwz/stw) before reading it with lfs.
-static inline void setCenter(JGeometry::TVec3f& pos, JGeometry::TBox2f box) {
-    pos.x = box.f.x + 0.5f * (box.i.x - box.f.x);
-    pos.y = box.f.y + 0.5f * (box.i.y - box.f.y);
-    pos.z = 0.0f;
-}
-
-// FIXME(shotgun): 96.45 %, different; behaviour drift.
+// FIXME(shotgun): 99.89 %, different; behaviour drift.
 // case 4's locals sit lower in the frame in the original; cases 5 / 7 schedule the by-value copy of pos differently.
 void OpeningNarration_8049E500::fn_80128728(int state) {
     switch (state) {
