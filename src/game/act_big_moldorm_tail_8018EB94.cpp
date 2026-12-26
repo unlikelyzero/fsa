@@ -13,7 +13,7 @@ s32 lbl_80539FD8[2] = {8, 14};
 s32 lbl_80539FE0[2] = {3, 5};
 
 
-// FIXME(shotgun): 98.04 %, scheduling+regalloc; behaviour clean.
+// FIXME(shotgun): 98.05 %, scheduling+regalloc; behaviour clean.
 // mVel_0x3c stores in the other order; the sin/cos part allocates f-registers differently.
 void BigMoldormTail_804A1FA0::init() {
     mMapBox_0x80.i.x = -6.0f;
@@ -52,7 +52,7 @@ void BigMoldormTail_804A1FA0::init() {
     field_0x27c.y = field_0x278 * JMath::sincosTable_.cosShort((s32)(4000.0f * (f32)mDir_0x98));
     field_0x27c.z = 0.0f;
     field_0x234[2] = 8;
-    mVel_0x3c.set(0.0f, 0.0f, 0.0f);
+    mVel_0x3c.zero();
     field_0x268 = 0.3f;
     field_0x26c = 1.0f;
     field_0x270 = 1.0f;
