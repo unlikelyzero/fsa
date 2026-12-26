@@ -126,7 +126,7 @@ inline s32 Hinox_8049F9B4::releasePlayer() {
     return 0;
 }
 
-// FIXME(shotgun): 99.28 %, scheduling+regalloc; behaviour drift.
+// FIXME(shotgun): 99.69 %, scheduling+regalloc; behaviour drift.
 void Hinox_8049F9B4::update() {
     JGeometry::TVec3f pos = mPos;
     s32 playerDir = 0;
@@ -278,10 +278,10 @@ void Hinox_8049F9B4::update() {
             field_0x278 = 0.0f;
             field_0x274 = 0.0f;
             field_0x270 = 0.0f;
-            if ((field_0x248 & 1) == 0) {
+            if ((getField_0x248() & 1) == 0) {
                 s16 moveAngle = (mDir_0x98 & 1) << 15;
                 field_0x270 = 1.2f * JMath::sincosTable_.sinShort(moveAngle);
-                if (field_0x248 == 0) {
+                if (getField_0x248() == 0) {
                     field_0x24c++;
                     if (field_0x24c > 2) {
                         moveAngle += (s16)(12288.0f - 24576.0f * gGameRoot_8053AAF8->mRandom.get_ufloat_1());
@@ -290,9 +290,9 @@ void Hinox_8049F9B4::update() {
                 }
                 field_0x274 = 1.2f * JMath::sincosTable_.cosShort(moveAngle);
             }
-            field_0x234 = walkTimers_8049F888[field_0x248];
+            field_0x234 = walkTimers_8049F888[getField_0x248()];
         }
-        field_0x264 = walkFrames_8049F860[(mDir_0x98 == 2 ? 0 : 5) + field_0x248];
+        field_0x264 = walkFrames_8049F860[(mDir_0x98 == 2 ? 0 : 5) + getField_0x248()];
         if (field_0x264 == 28 || field_0x264 == 29) {
             break;
         }
@@ -324,14 +324,14 @@ void Hinox_8049F9B4::update() {
             field_0x234 = 5;
             field_0x248++;
             field_0x248 &= 1;
-            if (field_0x248 == 0) {
+            if (getField_0x248() == 0) {
                 field_0x24c++;
                 if (field_0x24c > 3) {
                     mState = 4;
                 }
             }
         }
-        field_0x264 = laughFrames_8049F89C[(mDir_0x98 == 2 ? 0 : 2) + field_0x248];
+        field_0x264 = laughFrames_8049F89C[(mDir_0x98 == 2 ? 0 : 2) + getField_0x248()];
         break;
 
     case 4:
@@ -378,19 +378,19 @@ void Hinox_8049F9B4::update() {
         field_0x274 = 2.0f * JMath::sincosTable_.cosShort(field_0x26c);
         if (field_0x234 == 0) {
             field_0x248++;
-            if (field_0x248 > 5) {
+            if (getField_0x248() > 5) {
                 startSound_801F0E34(0x40093, 0);
                 field_0x248 = 0;
             }
-            field_0x234 = chargeTimers_8049F960[field_0x248];
+            field_0x234 = chargeTimers_8049F960[getField_0x248()];
         }
-        field_0x264 = chargeFrames_8049F930[(mDir_0x98 == 2 ? 0 : 6) + field_0x248];
+        field_0x264 = chargeFrames_8049F930[(mDir_0x98 == 2 ? 0 : 6) + getField_0x248()];
         break;
 
     case 6:
         field_0x248 = 0;
         field_0x250 = -1;
-        field_0x234 = throwTimers_8049F904[field_0x248];
+        field_0x234 = throwTimers_8049F904[getField_0x248()];
         field_0x278 = 0.0f;
         field_0x274 = 0.0f;
         field_0x270 = 0.0f;
@@ -401,7 +401,7 @@ void Hinox_8049F9B4::update() {
         // fallthrough
     case 7:
         if (field_0x234 == 0) {
-            if (field_0x248 == 0) {
+            if (getField_0x248() == 0) {
                 pos.set(mPos);
                 if (mDir_0x98 == 2) {
                     pos.x += -8.0f;
@@ -415,7 +415,7 @@ void Hinox_8049F9B4::update() {
                 field_0x250 = getActorManager_801F856C()->spawnActor_801F9484('OIWA', mLayer_0x4, &pos, 1, -1, -1);
             }
             field_0x248++;
-            if (field_0x248 == 8) {
+            if (getField_0x248() == 8) {
                 ActorBase_804A5770* rock = getActorManager_801F856C()->findActorBySerial_801F666C(field_0x250);
                 if (rock != NULL) {
                     s32 throwAngle = (s16)dirToAngle_801F6874(mDir_0x98);
@@ -429,7 +429,7 @@ void Hinox_8049F9B4::update() {
                     startSound_801F0E34(0x40008, 0);
                 }
             }
-            if (field_0x248 > 10) {
+            if (getField_0x248() > 10) {
                 field_0x240 = 100;
                 field_0x24c++;
                 if (field_0x24c < 3) {
@@ -443,9 +443,9 @@ void Hinox_8049F9B4::update() {
                 }
                 return;
             }
-            field_0x234 = throwTimers_8049F904[field_0x248];
+            field_0x234 = throwTimers_8049F904[getField_0x248()];
         }
-        field_0x264 = throwFrames_8049F8AC[(mDir_0x98 == 2 ? 0 : 11) + field_0x248];
+        field_0x264 = throwFrames_8049F8AC[(mDir_0x98 == 2 ? 0 : 11) + getField_0x248()];
         break;
 
     case 8:
@@ -460,7 +460,7 @@ void Hinox_8049F9B4::update() {
         field_0x24c = 0;
         field_0x25c = 0;
         field_0x260 = 0;
-        field_0x234 = grabTimers_8049F9A0[field_0x248];
+        field_0x234 = grabTimers_8049F9A0[getField_0x248()];
         field_0x238 = 0;
         field_0x284 = 0.0f;
         field_0x280 = 0.0f;
@@ -561,10 +561,10 @@ void Hinox_8049F9B4::update() {
         }
         if (field_0x234 == 0) {
             field_0x248++;
-            if ((field_0x248 & 1) == 0 && field_0x25c < 10 && field_0x254 >= 0 && fn_80236228(field_0x254) > 0) {
+            if ((getField_0x248() & 1) == 0 && field_0x25c < 10 && field_0x254 >= 0 && fn_80236228(field_0x254) > 0) {
                 field_0x248 = 0;
             }
-            if (field_0x248 > 2) {
+            if (getField_0x248() > 2) {
                 if (mDir_0x98 == 2) {
                     vel.set(0.0f, 15.0f, 0.0f);
                 } else {
@@ -582,7 +582,7 @@ void Hinox_8049F9B4::update() {
                     field_0x254 = -1;
                 }
             }
-            if (field_0x248 > 4) {
+            if (getField_0x248() > 4) {
                 field_0x248 = 4;
                 if (field_0x254 >= 0) {
                     if (releasePlayer()) {
@@ -600,12 +600,12 @@ void Hinox_8049F9B4::update() {
                     break;
                 }
             }
-            field_0x234 = grabTimers_8049F9A0[field_0x248];
+            field_0x234 = grabTimers_8049F9A0[getField_0x248()];
         }
-        if (field_0x248 <= 2 && field_0x254 >= 0) {
+        if (getField_0x248() <= 2 && field_0x254 >= 0) {
             fn_8022F820(field_0x254, mSerial, &pos);
         }
-        field_0x264 = grabFrames_8049F978[(mDir_0x98 == 2 ? 0 : 5) + field_0x248];
+        field_0x264 = grabFrames_8049F978[(mDir_0x98 == 2 ? 0 : 5) + getField_0x248()];
         break;
     }
 

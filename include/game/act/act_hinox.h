@@ -18,6 +18,7 @@ public:
     inline s32 releasePlayer();
 
     // SHARED-EDIT: carved from field_0x230[0x58] (game/act_hinox.cpp).
+    s32 getField_0x248() const { return field_0x248; }
     /* 0x230 */ s32 mState;
     /* 0x234 */ s32 field_0x234;
     /* 0x238 */ s32 field_0x238;
