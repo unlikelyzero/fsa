@@ -178,37 +178,43 @@ void cls_801E9AFC::fn_801EA304() {
     GXLoadTexObj(&field_0xf4[1], GX_TEXMAP0);
 }
 
-static inline void drawQuadVertex(const JGeometry::TVec2f& center, f32 dx, f32 dy, s16 angle, f32 z, f32 u, f32 v) {
-    f32 x = center.x + (dx * JMath::sincosTable_.cosShort(-angle) - dy * JMath::sincosTable_.sinShort(-angle));
-    f32 y = center.y + (dx * JMath::sincosTable_.sinShort(-angle) + dy * JMath::sincosTable_.cosShort(-angle));
-    GXPosition3f32(x, z + y, z);
+// (x, y) turned by the angle whose sine and cosine are s and c.
+static inline JGeometry::TVec2f rotate(f32 x, f32 y, const f32& s, const f32& c) {
+    return JGeometry::TVec2f(x * c - y * s, x * s + y * c);
+}
+
+static inline void drawQuadVertex(const JGeometry::TVec2f& center, const f32& dx, const f32& dy, const s16& angle, f32 z, f32 u, f32 v) {
+    JGeometry::TVec2f p = rotate(dx, dy, JMASinShort(angle), JMACosShort(angle));
+    GXPosition3f32(center.x + p.x, z + (center.y + p.y), z);
     GXTexCoord2f32(u, v);
 }
 
-// 0x801EA108: the original reloads the sin/cos table for every vertex instead of CSEing it.
-// FIXME: 52.96 %, missing/extra + reloc-name; behaviour drift.
+// FIXME: 99.09 %, regalloc-only; behaviour clean.
+// Only the registers of the centre's x and y and the r30/r31 pair (angle, table) differ.
 void cls_801E9AFC::fn_801EA108(const JGeometry::TVec2f* pos, s16 angle, f32 z) {
     f32 s0 = 0.0f;
     f32 s1 = 1.0f;
-    f32 centerX = 0.0f;
-    f32 centerY = 2.0f;
+    JGeometry::TVec2f offset(2.0f, 0.0f);
     if (angle < 0) {
         f32 tmp = s0;
-        centerX = -centerX;
+        offset.y = -offset.y;
         s0 = s1;
         s1 = tmp;
-        centerY = -centerY;
+        offset.x = -offset.x;
     }
-    JGeometry::TVec2f center;
-    center.x = (centerY * JMath::sincosTable_.cosShort(-angle) - centerX * JMath::sincosTable_.sinShort(-angle));
-    center.y = (centerY * JMath::sincosTable_.sinShort(-angle) + centerX * JMath::sincosTable_.cosShort(-angle));
-    center.x += pos->x;
-    center.y += pos->y;
+    s32 rot = -angle;
+    f32 x = offset.x * JMACosShort(rot) - offset.y * JMASinShort(rot);
+    f32 y = offset.x * JMASinShort(rot) + offset.y * JMACosShort(rot);
+    JGeometry::TVec2f center(pos->x + x, pos->y + y);
+    f32 left = -4.0f;
+    f32 top = -4.0f;
+    f32 right = 4.0f;
+    f32 bottom = 4.0f;
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-    drawQuadVertex(center, -4.0f, -4.0f, angle, z, s0, 0.0f);
-    drawQuadVertex(center, 4.0f, -4.0f, angle, z, s1, 0.0f);
-    drawQuadVertex(center, 4.0f, 4.0f, angle, z, s1, 1.0f);
-    drawQuadVertex(center, -4.0f, 4.0f, angle, z, s0, 1.0f);
+    drawQuadVertex(center, left, top, rot, z, s0, 0.0f);
+    drawQuadVertex(center, right, top, rot, z, s1, 0.0f);
+    drawQuadVertex(center, right, bottom, rot, z, s1, 1.0f);
+    drawQuadVertex(center, left, bottom, rot, z, s0, 1.0f);
 }
 
 // FIXME: 96.42 %, scheduling+regalloc; behaviour clean.
