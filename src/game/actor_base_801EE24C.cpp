@@ -1175,13 +1175,10 @@ bool ActorBase_804A5770::fn_801F2A10(s32 skipPlayer, s32 type, bool a, bool b) {
 // or 0 when fn_80233DA4 holds for it), else by fn_8023B848 / fn_8023B768
 // (*outFlag 0); on a layer without the view's flag its z must be within 32
 // of mPos.z. *outXY gets the point the test reports. -1 when none.
-// FIXME: 99.82 %, regalloc-only; behaviour clean.
-// Register allocation only: before fn_8023B9CC the target moves
-// arg into r7 before player into r3, ours the other way round.
 // const: the screen box (the inlined getBoxAtPos_801F31C4) loads before the register
 // saves.
 s32 ActorBase_804A5770::findOverlappingPlayer_801F285C(JGeometry::TVec2f* outXY, s32* outFlag, bool arg,
-                                     s32 player) const {
+                                     const s32 player) const {
     JGeometry::TBox2f box;
     getBoxAtPos_801F31C4(&box);
     JGeometry::TVec2f xy;
