@@ -36,7 +36,7 @@ void HardhatBeetle_804A06C0::init() {
     mState = 0;
 }
 
-// FIXME(shotgun): 99.81 %, missing/extra; behaviour clean.
+// FIXME(shotgun): 99.99 %, missing/extra; behaviour clean.
 void HardhatBeetle_804A06C0::update() {
     u16 angle = 0;
     s32 outDir = 0;
@@ -105,24 +105,23 @@ void HardhatBeetle_804A06C0::update() {
             field_0x234[1] = 30;
         }
         s32 target = field_0x9c;
-        ActorBase_804A5770* other = NULL;
         if (target >= 0) {
-            other = getActorManager_801F856C()->findActorBySerial_801F666C(target);
-        }
-        if (other != NULL) {
-            angle = (s32)(JMath::atanTable_.atan2_(other->mPos.x - mPos.x, other->mPos.y - mPos.y) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180()));
-            mVel_0x3c.x = -2.0f * JMath::sincosTable_.sinShort(angle);
-            mVel_0x3c.y = -2.0f * JMath::sincosTable_.cosShort(angle);
-            field_0x26c.z = 0.0f;
-            field_0x26c.y = 0.0f;
-            field_0x26c.x = 0.0f;
-            field_0x248 = 0;
-            if (field_0x234[3] == 0) {
-                startSound_801F0E34(0x400D4, 0);
-                field_0x234[3] = 8;
+            ActorBase_804A5770* other = getActorManager_801F856C()->findActorBySerial_801F666C(target);
+            if (other != NULL) {
+                angle = (s32)(JMath::atanTable_.atan2_(other->mPos.x - mPos.x, other->mPos.y - mPos.y) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180()));
+                mVel_0x3c.x = -2.0f * JMath::sincosTable_.sinShort(angle);
+                mVel_0x3c.y = -2.0f * JMath::sincosTable_.cosShort(angle);
+                field_0x26c.z = 0.0f;
+                field_0x26c.y = 0.0f;
+                field_0x26c.x = 0.0f;
+                field_0x248 = 0;
+                if (field_0x234[3] == 0) {
+                    startSound_801F0E34(0x400D4, 0);
+                    field_0x234[3] = 8;
+                }
+                mState = 1;
+                break;
             }
-            mState = 1;
-            break;
         }
         for (s32 i = 0; i < 4; i++) {
             s32 player = findOverlappingPlayer_801F285C(NULL, NULL, true, i);
