@@ -1314,7 +1314,7 @@ void FileSelect_804AFF60::fn_803CD2DC() {
     }
 }
 
-// FIXME: 99.50 %, regalloc-only; behaviour clean.
+// FIXME: 99.54 %, regalloc-only; behaviour clean.
 // (try.py: different, same length). The &others register, as
 // fn_803C2E24 / fn_803C9F80. Every field, call and branch is the original's.
 //
@@ -1328,7 +1328,7 @@ void FileSelect_804AFF60::fn_803CC760() {
     s32 boardFrames = lbl_8050DB0C.field_0x4c[0x8F];
     s32 buttonDelay = lbl_8050DB0C.field_0x4c[0x90];
     s32 buttonFrames = lbl_8050DB0C.field_0x4c[0x91];
-    s32 buttonStep = lbl_8050DB0C.field_0x4c[0x92];
+    s16 buttonStep = lbl_8050DB0C.field_0x4c[0x92];
     s32 rowDelay = lbl_8050DB0C.field_0x4c[0x93];
     s32 frames = lbl_8050DB0C.field_0x4c[0x94];
     s32 rowStep = lbl_8050DB0C.field_0x4c[0x95];
@@ -1927,7 +1927,7 @@ void FileSelect_804AFF60::fn_803C9898() {
     s32 boardFrames = lbl_8050DB0C.field_0x4c[0xC3];
     s32 buttonDelay = lbl_8050DB0C.field_0x4c[0xC4];
     s32 buttonFrames = lbl_8050DB0C.field_0x4c[0xC5];
-    s32 buttonStep = lbl_8050DB0C.field_0x4c[0xC6];
+    s16 buttonStep = lbl_8050DB0C.field_0x4c[0xC6];
     s16 inDelay = lbl_8050DB0C.field_0x4c[0xC7];
     s32 inFrames = lbl_8050DB0C.field_0x4c[0xC8];
     s32 boardEnd = boardDelay + boardFrames;
@@ -2860,7 +2860,7 @@ void FileSelect_804AFF60::fn_803C3904() {
     }
 }
 
-// FIXME: 99.45 %, regalloc-only; behaviour clean.
+// FIXME: 99.49 %, regalloc-only; behaviour clean.
 // (try.py: different, same length). One instruction moves:
 // the original keeps &others in r29 from the fill loop on (`mr r3, r29` for
 // the fill pointer) and walks it in the row loop; ours computes &others
@@ -2876,7 +2876,7 @@ void FileSelect_804AFF60::fn_803C2E24() {
     s32 boardFrames = lbl_8050DB0C.field_0x4c[0xD5];
     s32 buttonDelay = lbl_8050DB0C.field_0x4c[0xD6];
     s32 buttonFrames = lbl_8050DB0C.field_0x4c[0xD7];
-    s32 buttonStep = lbl_8050DB0C.field_0x4c[0xD8];
+    s16 buttonStep = lbl_8050DB0C.field_0x4c[0xD8];
     s32 rowDelay = lbl_8050DB0C.field_0x4c[0xD9];
     s32 frames = lbl_8050DB0C.field_0x4c[0xDA];
     s32 rowStep = lbl_8050DB0C.field_0x4c[0xDB];
