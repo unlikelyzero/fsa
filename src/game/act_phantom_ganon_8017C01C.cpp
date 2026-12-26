@@ -14,6 +14,7 @@
 #include "game/act/act_sword_soldier.h"
 #include "game/act/act_wizzrobe.h"
 #include "game/EmitterDelete.h"
+#include "game/SimpleMtx.h"
 
 // The 'FGAN' actor's .data tables (0x804A1210): emitter ids per slot, the frame counts of
 // each state, and the "FGAN" resource names / sprite offsets of each draw mode.
@@ -1133,7 +1134,7 @@ void PhantomGanon_804A1318::update() {
     }
 }
 
-// FIXME(shotgun): 94.66 %, scheduling+regalloc; behaviour drift.
+// FIXME(shotgun): 95.87 %, scheduling+regalloc; behaviour drift.
 void PhantomGanon_804A1318::draw() {
     SpriteParams_801F5AE0 params;
     Mtx mtx;
@@ -1170,30 +1171,14 @@ void PhantomGanon_804A1318::draw() {
             params.field_0x1d = -2;
             params.field_0x10.set(0, 0, 0, 100);
             f32 height = 0.8f * field_0x2ac.y;
-            mtx[0][0] = field_0x2ac.x;
-            mtx[0][1] = 0.0f;
-            mtx[0][2] = 0.0f;
-            mtx[1][0] = 0.0f;
-            mtx[1][1] = height;
-            mtx[1][2] = 0.0f;
-            mtx[2][0] = 0.0f;
-            mtx[2][1] = 0.0f;
-            mtx[2][2] = height;
+            setScaleMtx(mtx, field_0x2ac.x, height, height);
             params.mMtx = mtx;
             drawSpriteRes_801EFD34(res, &params, -1, scaleX, scaleY, 0.0f);
         }
         mPos.set(pos);
         params.field_0x1d = field_0x2ba;
         params.field_0x30 = 14;
-        mtx[0][0] = field_0x2ac.x;
-        mtx[0][1] = 0.0f;
-        mtx[0][2] = 0.0f;
-        mtx[1][0] = 0.0f;
-        mtx[1][1] = field_0x2ac.y;
-        mtx[1][2] = 0.0f;
-        mtx[2][0] = 0.0f;
-        mtx[2][1] = 0.0f;
-        mtx[2][2] = field_0x2ac.y;
+        setScaleMtx(mtx, field_0x2ac.x, field_0x2ac.y, field_0x2ac.y);
         params.mMtx = mtx;
         params.field_0x10.set(0xFF, 0xFF, 0xFF, (u8)field_0x290);
         drawSpriteRes_801EFD34(res, &params, -1, scaleX, scaleY, 0.0f);
