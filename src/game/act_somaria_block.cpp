@@ -51,17 +51,17 @@ void CaneOfSomariaBlock_804AA9F0::init() {
     mMapBox_0x80.set(-8.0f, -8.0f, 8.0f, 8.0f);
 }
 
-// FIXME(shotgun): 98.40 %, missing/extra; behaviour drift.
+// FIXME(shotgun): 99.04 %, missing/extra; behaviour drift.
 // Lands on an OBJLift in state 0xB (taking over its 'SMRI' passenger), then: 0 spawns (two
 // emitters), 1 waits 20 frames, 2 idles (tracks which players are clear of it, gets pushed by
 // fn_80238BC4's direction or picked up through fn_8022F9E4), 3 slides one push, 4 is carried,
 // 5 is thrown and bounces once, 6 sinks into the pit tile, 7 breaks into four 'FIRE', 8 rides
 // the lift, 9 leaves it.
 void CaneOfSomariaBlock_804AA9F0::update() {
-    JGeometry::TBox2f box = mBox;
+    JGeometry::TBox2f box(mBox);
     box.i.x += mPos.x;
-    box.f.x += mPos.x;
     box.i.y += mPos.y;
+    box.f.x += mPos.x;
     box.f.y += mPos.y;
     if (mState <= 6 && field_0xc4 == 0 && mPos.z <= 0.0f) {
         s32 end = getActorManager_801F856C()->getActorEnd();
@@ -118,10 +118,10 @@ void CaneOfSomariaBlock_804AA9F0::update() {
         if (!pool_80541738()) {
             break;
         }
-        JGeometry::TBox2f here = mBox;
+        JGeometry::TBox2f here(mBox);
         here.i.x += mPos.x;
-        here.f.x += mPos.x;
         here.i.y += mPos.y;
+        here.f.x += mPos.x;
         here.f.y += mPos.y;
         pool_80541740(&here);
         s32 dir = fn_80238BC4(mSerial);
