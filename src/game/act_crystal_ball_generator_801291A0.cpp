@@ -119,7 +119,7 @@ void CrystalBallGenerator_8049E5B8::fn_8012952C(s32 state) {
     mState = state;
 }
 
-// FIXME: 99.38 %, regalloc-only + reloc-name; behaviour clean.
+// FIXME: 99.43 %, regalloc-only + reloc-name; behaviour clean.
 // try.py class: regalloc-only. In the CASE 2 spawn path the
 // original keeps the LCG state in r5 and the multiplier in r4 (ours r4 / r5),
 // loads mItemCount into r5, and recomputes the multiplier (lis/addi) for the
@@ -144,8 +144,8 @@ bool CrystalBallGenerator_8049E5B8::fn_80129200() {
         mSpawned = getActorManager_801F856C()->spawnActor_801F9484(ACTOR_CRTL, mLayer_0x4, &pos, field_0x280, -1, -1);
         break;
     case 2: {
-        s32 item = mItems[(s32)(mItemCount * gGameRoot_8053AAF8->mRandom.get_ufloat_1())];
-        if (mItemCount == 0) {
+        s32 item = mItems[(s32)(getItemCount() * gGameRoot_8053AAF8->mRandom.get_ufloat_1())];
+        if (getItemCount() == 0) {
             item = mItems[(s32)(10.0f * gGameRoot_8053AAF8->mRandom.get_ufloat_1())];
         }
         u32 arg;
