@@ -12,6 +12,7 @@
 #include "game/Message.h"
 #include "game/save_data_803B8C74.h"
 #include "game/act/act_tennis_shop_801A0710.h"
+#include "game/SimpleMtx.h"
 #include "JSystem/JMath/JMath.h"
 #include "std/math.h"
 
@@ -993,7 +994,7 @@ void TennisShop_804A2BF4::update() {
 
 // Not auto-inlined: draw calls fn_801A0910 / fn_801A0754 out of line in the original (docs/INLINING.md, pragma rule 1).
 #pragma auto_inline off
-// FIXME(shotgun): 93.61 %, scheduling+regalloc; behaviour clean.
+// FIXME(shotgun): 94.97 %, scheduling+regalloc; behaviour clean.
 void TennisShop_804A2BF4::fn_801A0910() {
     SpriteParams_801F5AE0 params;
     Mtx mtx;
@@ -1001,15 +1002,7 @@ void TennisShop_804A2BF4::fn_801A0910() {
     mtx[0][3] = 0.0f;
     mtx[1][3] = 0.0f;
     mtx[2][3] = 0.0f;
-    mtx[0][0] = field_0x324[0];
-    mtx[0][1] = 0.0f;
-    mtx[0][2] = 0.0f;
-    mtx[1][0] = 0.0f;
-    mtx[1][1] = field_0x324[1];
-    mtx[1][2] = 0.0f;
-    mtx[2][0] = 0.0f;
-    mtx[2][1] = 0.0f;
-    mtx[2][2] = field_0x324[1];
+    setScaleMtx(mtx, field_0x324[0], field_0x324[1], field_0x324[1]);
     params.mMtx = mtx;
     mPos.y = savedY + (field_0x33c - 16.0f);
     drawSpriteRes_801EFD34(getBossArchiveResource_804032E8('TIMG', lbl_804A2BE4[field_0x264]), &params, 7, 0.0f, -2.0f, 0.0f);
@@ -1030,25 +1023,9 @@ void TennisShop_804A2BF4::fn_801A0754() {
     mtx[0][3] = 0.0f;
     mtx[1][3] = 0.0f;
     mtx[2][3] = 0.0f;
-    mtx[0][0] = 1.2f;
-    mtx[0][1] = 0.0f;
-    mtx[0][2] = 0.0f;
-    mtx[1][0] = 0.0f;
-    mtx[1][1] = 1.2f;
-    mtx[1][2] = 0.0f;
-    mtx[2][0] = 0.0f;
-    mtx[2][1] = 0.0f;
-    mtx[2][2] = 1.2f;
+    setScaleMtx(mtx, 1.2f, 1.2f, 1.2f);
     if (field_0x274 == 2) {
-        mtx[0][1] = 0.0f;
-        mtx[0][0] = 2.0f;
-        mtx[0][2] = 0.0f;
-        mtx[1][0] = 0.0f;
-        mtx[1][1] = 2.0f;
-        mtx[1][2] = 0.0f;
-        mtx[2][0] = 0.0f;
-        mtx[2][1] = 0.0f;
-        mtx[2][2] = 2.0f;
+        setScaleMtx(mtx, 2.0f, 2.0f, 2.0f);
     }
     params.mMtx = mtx;
     params.field_0x30 = 0x11;
