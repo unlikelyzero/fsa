@@ -431,7 +431,7 @@ void SmallKey_804A8CD8::update() {
     }
 }
 
-// FIXME(shotgun): 98.86 %, missing/extra; behaviour drift.
+// FIXME(shotgun): 99.75 %, missing/extra; behaviour drift.
 // The key on the floor: kind 6 slides with friction; a player touching it picks it up
 // (kinds 3-5 spawn a 'TKRA' instead), players walking into it push it (field_0x2ae the
 // direction), pits and water drop it; keeps its place registered with the view.
@@ -463,10 +463,9 @@ void SmallKey_804A8CD8::fn_802C3AE4() {
         if (!isPlayerActive_8023F264(i) || !fn_80239C00(i, &box, getField_0x4())) {
             continue;
         }
-        s32 kind = field_0x280;
-        if (kind == 3 || kind == 4 || kind == 5) {
+        if (getField_0x280() == 3 || getField_0x280() == 4 || getField_0x280() == 5) {
             getActorManager_801F856C()->spawnActor_801F9484('TKRA', getField_0x4(), &mPos,
-                                                            0x210 + kind + (i << 12), -1, -1);
+                                                            0x210 + getField_0x280() + (i << 12), -1, -1);
             JGeometry::TVec2f pos(field_0x230.x, field_0x230.y);
             s32 layer = field_0x238;
             getGameView_802D6A9C()->fn_802D6C10(pos, layer);
