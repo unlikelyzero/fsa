@@ -202,7 +202,7 @@ void Boulder_8049C4C0::fn_800F5E08() {
     }
 }
 
-// FIXME(shotgun): 99.65 %, missing/extra; behaviour clean.
+// FIXME(shotgun): 99.74 %, missing/extra; behaviour clean.
 void Boulder_8049C4C0::fn_800F555C() {
     JGeometry::TBox2f box(mPos.x - 16.0f, mPos.y - 16.0f, mPos.x + 16.0f, mPos.y + 16.0f);
     s32 anyPlayer = 0;
@@ -316,8 +316,7 @@ void Boulder_8049C4C0::fn_800F555C() {
             }
         }
         if (field_0x232 == -1 && mVel_0x3c.z == 0.0f) {
-            switch (field_0x234) {
-            case 1:
+            if (field_0x234 == 1) {
                 switch (field_0x233) {
                 case 0:
                     field_0x232 = 3;
@@ -332,8 +331,7 @@ void Boulder_8049C4C0::fn_800F555C() {
                     field_0x232 = 1;
                     break;
                 }
-                break;
-            default:
+            } else {
                 switch (field_0x233) {
                 case 0:
                     field_0x232 = 2;
@@ -348,7 +346,6 @@ void Boulder_8049C4C0::fn_800F555C() {
                     field_0x232 = 0;
                     break;
                 }
-                break;
             }
         }
     } else {
