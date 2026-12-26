@@ -356,8 +356,8 @@ void PrincessZeldaSpawnerEscape_804A3698::update() {
             mDir_0x98 = dir;
             field_0x320 = mDir_0x98 << 3;
         }
-        s32 near = 0;
-        for (i = 0; i < 4; i++) {
+        s32 near;
+        for (i = 0, near = 0; i < 4; i++) {
             if (isPlayerActive_8023F264(i) && getField_0x4() == getPlayerLayer_8023DE58(i) &&
                 getRepresentativePlayer_8022EA0C(i) == i && !fn_80230188(i) && !fn_8022DCD8(i) &&
                 !isPlayerDead_80236B50(i) && !fn_8022D534(i)) {
