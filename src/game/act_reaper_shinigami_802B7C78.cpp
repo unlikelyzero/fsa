@@ -280,7 +280,7 @@ void ReaperShinigami_804A886C::fn_802B8078() {
     }
 }
 
-// FIXME: 96.20 %, missing/extra; behaviour near.
+// FIXME: 96.85 %, missing/extra; behaviour near.
 // The original keeps four dead stack stores of the direction temp (frame 0x40,
 // ours 0x30), and reads field_0x260[idx] through this + idx * 4 both times
 // where ours keeps the element's address.
@@ -313,7 +313,7 @@ void ReaperShinigami_804A886C::fn_802B7D1C(s32 idx, s32 arg) {
 
         s32 damage = mParamAtcp_0x114;
         s32 arg3 = 0x12;
-        if (gGameRoot_8053AAF8->field_0x7f == 0) {
+        if (gGameRoot_8053AAF8->getField_0x7f() == 0) {
             damage = getPlayerLife_80237774(field_0x298);
             if (damage > 1) {
                 damage--;
