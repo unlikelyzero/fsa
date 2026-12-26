@@ -1450,7 +1450,7 @@ bool fn_803049F0(s32 layer, s32 index) {
 // files of the GBA program.
 // Prologue only: the zero for the global resets gets its own register instead of the loop counter's.
 // 0x80303CE4
-// FIXME: 98.72 %, missing/extra + reloc-name; behaviour clean.
+// FIXME: 98.84 %, missing/extra + reloc-name; behaviour clean.
 void fn_80303CE4(s32 player) {
     lbl_80506D38[player] = 0;
     lbl_8053ACE0[player] = 0;
@@ -1489,7 +1489,7 @@ void fn_80303CE4(s32 player) {
     queueGbaFile_80304C10(player, "player_sob.szs", 0x02010000, 1, 0);
     queueGbaFile_80304C10(player, "enemy_both_sob.szs", 0x02021000, 1, 0);
     queueGbaFile_80304C10(player, "enemy_both2_sob.szs", 0x02018E00, 1, 0);
-    u8 language = fn_801365A8();
+    u32 language = fn_801365A8();
     if (language == 2) {
         queueGbaFile_80304C10(player, "moji_japan_test_sch.szs", 0x02038000, 1, 0);
     } else if (fn_801365A8() == 0 || fn_801365A8() == 1) {
