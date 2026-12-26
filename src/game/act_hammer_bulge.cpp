@@ -1,3 +1,4 @@
+#include "game/BoxCenter.h"
 #include "game/GameAudio.h"
 #include "game/act/act_hammer_bulge.h"
 #include "game/ActorManager.h"
@@ -35,7 +36,7 @@ void HammerBulge_804A88E8::init() {
     }
 }
 
-// FIXME: scheduling+regalloc + reloc-name (96.70 %). Our frame saves r29-r31 where the original saves r28-r31 (the original keeps one more local live across the loop, so every register from this/loop counter on is shifted by one); the startHeightGridEffect_802F601C argument loading is also scheduled differently.
+// FIXME: scheduling+regalloc + reloc-name (96.73 %). Our frame saves r29-r31 where the original saves r28-r31 (the original keeps one more local live across the loop, so every register from this/loop counter on is shifted by one); the startHeightGridEffect_802F601C argument loading is also scheduled differently.
 void HammerBulge_804A88E8::update() {
     switch (field_0x230) {
     case 0: {
@@ -78,7 +79,7 @@ void HammerBulge_804A88E8::update() {
                 f32 scale = fn_8023725C(j);
                 JGeometry::TBox2f box;
                 box.set(mBox.i.x * scale, mBox.i.y * scale, mBox.f.x * scale, mBox.f.y * scale);
-                box.addPos(mPos.x, mPos.y);
+                offsetBox(&box, mPos.x, mPos.y);
 
                 JGeometry::TVec2f out;
                 if (fn_8023AAF8(j, &box, mLayer_0x4, &out) == 1) {
