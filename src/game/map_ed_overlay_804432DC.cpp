@@ -93,8 +93,6 @@ void MapEdOverlay_804B1AE8::fn_80443494() {
 
 // Starts the window animation of kind 0-7 with timer a and hold time b (only
 // while idle). Returns false.
-// FIXME: 99.82 %, regalloc-only; behaviour clean.
-// The scale division has its two operands in f0 / f1 the other way round.
 bool MapEdOverlay_804B1AE8::fn_804432DC(u8 kind, s16 a, s16 b) {
     if (kind < 8 && mState == 3) {
         mKind = kind;
@@ -118,8 +116,8 @@ bool MapEdOverlay_804B1AE8::fn_804432DC(u8 kind, s16 a, s16 b) {
             mPtestmap->field_0x22 = 0;
             mPtestmap->field_0x24 = 0;
             mPtestmap->moveFromCentre_80402E08((f32)lbl_8048FBA4[mKind], (f32)lbl_8048FBB4[mKind]);
-            f32 scale = lbl_8048FB88[mKind] / mPtestmap->getWidth();
-            mPtestmap->scaleKeepCentre_80402CE0(scale, scale);
+            mPtestmap->scaleKeepCentre_80402CE0(lbl_8048FB88[mKind] / mPtestmap->getWidth(),
+                                                lbl_8048FB88[mKind] / mPtestmap->getWidth());
             mPtestmap->mPane->show();
             mPmapten->mPane->hide();
             mState = 2;
