@@ -249,7 +249,7 @@ BOOL BowSoldier_804A00C8::vfunc_0x54() {
     return FALSE;
 }
 
-// FIXME(shotgun): 99.76 %, missing/extra; behaviour near.
+// FIXME(shotgun): 99.77 %, missing/extra; behaviour near.
 void BowSoldier_804A00C8::update() {
     JGeometry::TVec3f pos = mPos;
     u8 moved = 0;
@@ -597,7 +597,7 @@ void BowSoldier_804A00C8::update() {
             f32 py = getPlayerPos_8023E724(field_0x268)->y + 70.0f * c;
             f32 dy = mPos.y - py;
             dist = sqrtf_80154378(dx * dx + dy * dy);
-            angle = (s32)(10430.378f * JMath::atanTable_.atan2_(-dx, -dy));
+            angle = (s32)(JMath::atanTable_.atan2_(-dx, -dy) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180()));
             if (dir != -1) {
                 mDir_0x98 = dir;
             }
@@ -609,7 +609,7 @@ void BowSoldier_804A00C8::update() {
                     f32 ldy = leader->mPos.y - mPos.y;
                     field_0x250 = (s32)((f32)(field_0x27c & 7) * randFloat_80154744()) + 20;
                     if (sqrtf_80154378(ldx * ldx + ldy * ldy) > 40.0f) {
-                        angle = (s32)(10430.378f * JMath::atanTable_.atan2_(ldx, ldy));
+                        angle = (s32)(JMath::atanTable_.atan2_(ldx, ldy) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180()));
                         angle += (s32)(4096.0f - 8192.0f * randFloat_80154744());
                     }
                 }
