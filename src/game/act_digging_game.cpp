@@ -92,8 +92,10 @@ void DiggingGameKeeper_8049C970::init() {
     }
 }
 
-// Registers only: case 1's first loop keeps its counter in r25 where the original has r30.
-// FIXME: 99.63 %, regalloc-only; behaviour clean.
+// Same instructions up to order and registers: case 1's first loop keeps its counter in another register,
+// and case 4 schedules the 0x3b argument in another order. A `u8` local for fn_8022FD8C's result scores
+// higher (99.63 %) but adds a mask the original doesn't have.
+// FIXME: 99.28 %, scheduling+regalloc; behaviour clean.
 void DiggingGameKeeper_8049C970::update() {
     JGeometry::TVec3f pos = mPos;
     pos.y -= 50.0f;
@@ -230,8 +232,7 @@ void DiggingGameKeeper_8049C970::update() {
         }
         if (field_0x244 > 50 && field_0x250 == 1) {
             fn_8022FE80(0, getPlayerLayer_8023DE58(0), mSerial, false, false);
-            u8 player = fn_8022FD8C(mSerial);
-            if (player == 0) {
+            if (fn_8022FD8C(mSerial) == 0) {
                 openMessage_8038AD24(0, 0x331, getSerial(), getField_0x4(), pos, 2);
                 field_0x230 = 6;
                 field_0x244 = 0;
