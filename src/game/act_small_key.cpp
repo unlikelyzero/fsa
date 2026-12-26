@@ -1241,11 +1241,7 @@ void SmallKey_804A8CD8::fn_802C1D30(const JGeometry::TVec3f& pos, s32 layer) {
 
 // The tile codes as act_bombchu's isBlocked_0x4C (a != chain, the 0x25 / 0x26 results narrowed as
 // bytes).
-// FIXME: 99.02 %, scheduling+regalloc; behaviour clean.
-// Scheduling and register allocation only: pos and layer take r30 / r28 the
-// other way round (the target copies pos to r30 in the prologue, layer to r28 after the
-// first argument move).
-bool SmallKey_804A8CD8::fn_802C1970(s32 layer, const JGeometry::TVec3f* pos) {
+bool SmallKey_804A8CD8::fn_802C1970(const s32 layer, const JGeometry::TVec3f* pos) {
     s32 tileCode = getTileCollisionCode_8022461C(pos, layer);
     s32 rawCode = getRawTile_80226850(pos, layer);
     if (rawCode == 0x230 || rawCode == 0x231) {
