@@ -181,7 +181,7 @@ void TreasureChest_804AA178::update() {
 void TreasureChest_804AA178::draw() {}
 
 // Differs only in register numbers.
-// FIXME: 99.41 %, scheduling+regalloc; behaviour clean.
+// FIXME: 99.42 %, scheduling+regalloc; behaviour clean.
 bool TreasureChest_804AA178::vfunc_0x54() {
     s32 layer;
     bool ok = false;
@@ -256,10 +256,12 @@ bool TreasureChest_804AA178::vfunc_0x54() {
                     }
                 }
             } else {
-                if (hasPlayerLeader_8022F514(i) == true && getPlayerLeader_8022F3DC(i) == field_0x248 && i == field_0x240) {
-                    u32 code = field_0x234 + (i << 24) + (field_0x240 << 26) + 0x00800000;
-                    layer = getPlayerLayer_8023DE58(i);
-                    getActorManager_801F856C()->spawnActor_801F9484(ACTOR_IMUP, layer, &at, code, -1, -1);
+                if (hasPlayerLeader_8022F514(i) == true && getPlayerLeader_8022F3DC(i) == field_0x248) {
+                    if (i == field_0x240) {
+                        u32 code = field_0x234 + (i << 24) + (field_0x240 << 26) + 0x00800000;
+                        layer = getPlayerLayer_8023DE58(i);
+                        getActorManager_801F856C()->spawnActor_801F9484(ACTOR_IMUP, layer, &at, code, -1, -1);
+                    }
                 } else if (i == field_0x248 && i == field_0x240) {
                     u32 code = field_0x234 + (i << 24) + (field_0x240 << 26) + 0x00800000;
                     layer = getPlayerLayer_8023DE58(i);
