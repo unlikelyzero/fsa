@@ -176,13 +176,13 @@ void VaatiBoss_804A4958::fn_801E5754() {
     }
 }
 
-// FIXME: 99.14 %, missing/extra; behaviour near.
+// FIXME: 99.24 %, missing/extra; behaviour near.
 // FIXME(shotgun): written from asm
 void VaatiBoss_804A4958::fn_801E4D88() {
     ActorBase_804A5770* actors[ACTOR_MANAGER_MAX_ACTORS];
     s32 count = getActorManager_801F856C()->collectActorsById_801F7818('HBMB', mLayer_0x4, actors, -1);
 
-    for (s32 i = 0; i < 0x10; i++) {
+    for (int i = 0; i < 0x10; i++) {
         if (field_0x308[i].field_0x4 != 0) {
             s32 serial = field_0x308[i].field_0x0;
             if (serial < 0) {
