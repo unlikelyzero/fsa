@@ -95,10 +95,10 @@ static inline bool behind(cls_804A51E4* a, f32 x) {
 static inline void enterFromEdge(cls_804A51E4* a) {
     a->mFlags |= 0x4000;
     a->field_0x2c4.y = a->mPos.y;
-    JGeometry::TBox2f* box = layerBox(a->mLayer_0x4);
+    JGeometry::TBox2f* box = layerBox(a->getField_0x4());
     f32 right = 30.0f + box->f.x;
     f32 left = box->i.x - 30.0f;
-    if (inLeftHalf(a->mLayer_0x4, a->mPos.x) && left < a->mPos.x) {
+    if (inLeftHalf(a->getField_0x4(), a->mPos.x) && left < a->mPos.x) {
         a->field_0x2c4.x = right;
     } else {
         a->field_0x2c4.x = left;
@@ -924,7 +924,7 @@ void cls_804A51E4::fn_801E002C(ActorBase_804A5770* target) {
     }
 }
 
-// FIXME(shotgun): 99.94 %, regalloc-only; behaviour clean.
+// FIXME(shotgun): 99.98 %, regalloc-only; behaviour clean.
 void cls_804A51E4::fn_801DF9D8(ActorBase_804A5770* target) {
     if (mStateTimer < field_0x250) {
         return;
