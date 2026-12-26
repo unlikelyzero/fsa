@@ -75,7 +75,7 @@ static inline void steerPieces(Bee_804AC600* self) {
 static inline s32 findNearestBomb(Bee_804AC600* self) {
     f32 best = 1024.0f;
     s32 found = -1;
-    s32 count = getActorManager_801F856C()->mActorEnd;
+    s32 count = getActorManager_801F856C()->getActorEnd();
     for (s32 i = 0; i < count; i++) {
         ActorBase_804A5770* actor = getActorManager_801F856C()->getActor(i);
         if (actor != NULL && actor->mActorId == ACTOR_HBMB && actor->mAlive == 1 && actor->mSpawnParam_0x90 != 1 &&
@@ -91,15 +91,16 @@ static inline s32 findNearestBomb(Bee_804AC600* self) {
 }
 
 // 0x80343D90.
-// FIXME(shotgun): 99.01 %, scheduling+regalloc; behaviour clean.
+// FIXME(shotgun): 99.82 %, scheduling+regalloc; behaviour clean.
 void Bee_804AC600::update() {
+    s32 serial;
     JGeometry::TVec3f diff;
     diff.x = diff.y = diff.z = 0.0f;
     if (field_0x230 != 0) {
         if (field_0x230 != 6 && field_0x230 != 1) {
             if (updateHitReaction_801F3D94(1) == 0) {
                 bool handled = false;
-                s32 serial = findOverlappingActor_801F2718('HBMB');
+                serial = findOverlappingActor_801F2718('HBMB');
                 if (serial >= 0) {
                     ActorBase_804A5770* actor = getActorManager_801F856C()->findActorBySerial_801F666C(serial);
                     if (actor != NULL && actor->field_0x94 != 0) {
@@ -223,7 +224,7 @@ void Bee_804AC600::update() {
     case 3:
         if (field_0x238 <= 0) {
             field_0x248 = findNearestBomb(this);
-            s32 serial = field_0x248;
+            serial = field_0x248;
             if (serial >= 0) {
                 ActorBase_804A5770* actor = getActorManager_801F856C()->findActorBySerial_801F666C(serial);
                 if (actor != NULL) {
