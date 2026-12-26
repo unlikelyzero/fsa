@@ -72,17 +72,6 @@ static inline bool contains(const JGeometry::TBox2f& box, const JGeometry::TVec3
     return p.x >= box.i.x && p.y >= box.i.y && p.x < box.f.x && p.y < box.f.y;
 }
 
-// Scales v to unit length when it is longer than 32 * FLT_EPSILON.
-static inline void normalize2D(JGeometry::TVec2f& v) {
-    f32 sq = v.x * v.x + v.y * v.y;
-    if (sq <= 32.0f * FLT_EPSILON) {
-        return;
-    }
-    f32 norm = JGeometry::TUtil<f32>::inv_sqrt(sq);
-    v.x *= norm;
-    v.y *= norm;
-}
-
 // getTileCollisionCodeAlt_802265FC reads only the x and y of its position, so the 8-byte
 // TVec2f temporaries are passed as the TVec3f it declares.
 static inline u16 probeTile(const JGeometry::TVec2f& p, s32 layer) {
@@ -1836,7 +1825,7 @@ void Player_804A6F38::fn_802685D4() {
             JGeometry::TVec2f step1(mPos.x, mPos.y);
             step1.set(mPos.x - mPrevPos_0x2c.x, mPos.y - mPrevPos_0x2c.y);
             if (step1.squared() >= 25.0f) {
-                normalize2D(step1);
+                step1.normalize();
                 step1.x *= 5.0f;
                 step1.y *= 5.0f;
             }
@@ -1847,7 +1836,7 @@ void Player_804A6F38::fn_802685D4() {
                 JGeometry::TVec2f step2(mPos.x, mPos.y);
                 step2.set(mPos.x - mPrevPos_0x2c.x, mPos.y - mPrevPos_0x2c.y);
                 if (step2.squared() >= 25.0f) {
-                    normalize2D(step2);
+                    step2.normalize();
                     step2.x *= 5.0f;
                     step2.y *= 5.0f;
                 }
@@ -1858,7 +1847,7 @@ void Player_804A6F38::fn_802685D4() {
                 step3.set(mPos.x - mPrevPos_0x2c.x, mPos.y - mPrevPos_0x2c.y);
                 f32 lenSq = step3.squared();
                 if (lenSq >= 42.25f && lenSq <= 400.0f && !field_0xce8 && !fn_80240D64()) {
-                    normalize2D(step3);
+                    step3.normalize();
                     step3.x *= 6.5f;
                     step3.y *= 6.5f;
                     mPos.x = mPrevPos_0x2c.x + step3.x;
