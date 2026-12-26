@@ -1096,7 +1096,7 @@ config.libs = [
         Object(Matching, "game/act_logic_switch_control_80104C3C.cpp"),
         Object(NonMatching, "game/act_cloud.cpp"),
         Object(NonMatching, "game/act_room_transfer_lift.cpp"),
-        Object(NonMatching, "game/act_wind_environment.cpp"),
+        Object(Matching, "game/act_wind_environment.cpp"),
         Object(NonMatching, "game/act_cannon.cpp"),
         Object(Matching, "game/act_merchant.cpp"),
         Object(NonMatching, "game/act_shop_item.cpp"),
