@@ -397,7 +397,7 @@ void TileMap_804AA858::fn_802FF2D8() {
     fn_802FEE68();
 }
 
-// FIXME: 93.37 %, different + reloc-name; behaviour clean.
+// FIXME: 93.90 %, different + reloc-name; behaviour clean.
 // Scheduling and registers only: the original keeps i, the flag,
 // the lbl_8053ACF0 pointer and the three per-player pointers in r22-r29 (ours
 // r24-r31, one pointer induction fewer) and loads field_0x210[i] before
@@ -408,7 +408,7 @@ void TileMap_804AA858::fn_802FF2D8() {
 // passes a count, one in state 2 fades in by its lbl_8053ACF0 counter.
 void TileMap_804AA858::drawPlayerPanels_802FF0EC() {
     bool window = false;
-    for (s32 i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         if (field_0x148[i] == 0 || gGameRoot_8053AAF8->field_0x4c == 12) {
             continue;
         }
