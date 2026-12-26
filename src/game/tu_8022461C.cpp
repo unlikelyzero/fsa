@@ -133,8 +133,8 @@ static inline int collisionCodeAt(const V* pos, int layer) {
         }
         return code;
     } else if (code == 0xE && gGameRoot_8053AAF8->field_0x7f != 0) {
-        if ((getGameView_802D6A9C()->mStage_0x4 == 7 && getGameView_802D6A9C()->mLevel_0x8 == 2) ||
-            (getGameView_802D6A9C()->mStage_0x4 == 7 && getGameView_802D6A9C()->mLevel_0x8 == 3 &&
+        if ((getGameView_802D6A9C()->getStage() == 7 && getGameView_802D6A9C()->mLevel_0x8 == 2) ||
+            (getGameView_802D6A9C()->getStage() == 7 && getGameView_802D6A9C()->mLevel_0x8 == 3 &&
              screenValueIs(0x10) &&
              pos->y > 2470.0f)) {
             return 0x51;
@@ -280,18 +280,15 @@ bool fn_80225EF4(const JGeometry::TVec3f* pos, s32 layer) {
 }
 
 // Whether the collision code at pos is one of the first nine of lbl_8046AAC8.
-// FIXME(shotgun): 98.62 %, scheduling+regalloc; behaviour clean.
 bool fn_80225BE4(const JGeometry::TVec3f* pos, s32 layer) {
     return inList(collisionCodeAt(pos, layer), lbl_8046AAC8, 9);
 }
 
-// FIXME(shotgun): 98.62 %, scheduling+regalloc; behaviour clean.
 bool fn_802258D4(const JGeometry::TVec3f* pos, s32 layer) {
     return inList(collisionCodeAt(pos, layer), lbl_8046AAC8, 9);
 }
 
 // Whether the collision code at pos is one of the first five of lbl_8046AADC.
-// FIXME(shotgun): 98.47 %, scheduling+regalloc; behaviour clean.
 bool fn_80225614(const JGeometry::TVec3f* pos, s32 layer) {
     return inList(collisionCodeAt(pos, layer), lbl_8046AADC, 5);
 }
@@ -392,7 +389,7 @@ bool fn_8022486C(const JGeometry::TVec3f* pos, s32 layer) {
 // The tile's collision code: the raw tile code (as getRawTile_80226850) through lbl_8046CB88, adjusted
 // when the layer's GameView byte 0x131DF + layer is set (0 -> 2, 0x61 -> 0) and on stage (7, 2) /
 // (7, 3) (0xE -> 0x51).
-// FIXME(shotgun): 97.30 %, missing/extra; behaviour near.
+// FIXME(shotgun): 99.12 %, missing/extra; behaviour near.
 u16 getTileCollisionCode_8022461C(const JGeometry::TVec3f* pos, s32 layer) {
     return collisionCodeAt(pos, layer);
 }
