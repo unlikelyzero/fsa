@@ -169,15 +169,16 @@ void cls_801D7730::fn_801D70BC(const JGeometry::TVec3f* pos, s32 player) {
     field_0x44 = 4;
 }
 
-// FIXME(shotgun): 99.64 %, regalloc-only; behaviour clean.
+// FIXME(shotgun): 99.76 %, regalloc-only; behaviour clean.
 void cls_801D7730::fn_801D6E20(const JGeometry::TVec3f* pos) {
+    s32 serial;
     field_0x48.set(pos->x, -22.0f + pos->y, pos->z);
     if (isUpperLayer_801CD2F8(field_0x40)) {
         field_0x48.y = -25.0f + pos->y;
     }
     switch (field_0x44) {
     case 1: {
-        s32 serial = field_0x0[0];
+        serial = field_0x0[0];
         if (serial >= 0) {
             ActorBase_804A5770* a = getActorManager_801F856C()->findActorBySerial_801F666C(serial);
             if (a != NULL) {
@@ -221,7 +222,7 @@ void cls_801D7730::fn_801D6E20(const JGeometry::TVec3f* pos) {
         return;
     }
     for (s32 i = 0; i < 16; i++) {
-        s32 serial = field_0x0[i];
+        serial = field_0x0[i];
         if (serial >= 0) {
             ActorBase_804A5770* a = getActorManager_801F856C()->findActorBySerial_801F666C(serial);
             if (a != NULL) {
