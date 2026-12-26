@@ -1279,9 +1279,6 @@ void Player_804A6F38::fn_8028286C() {
     field_0xcea = 0;
 }
 
-// FIXME: 99.40 %, scheduling+regalloc; behaviour clean.
-// Scheduling only: before the ground mark (startHeightGridEffect_802F601C) the original computes &mPos
-// (addi r4) ahead of the layer compare, ours after loading gGameRoot2_8053AB10.
 // Update of state 0x4D (fired from a cannon): sound 0x10003 at frame 72 (0x394); while the landing
 // wait 0x3FC runs (and the GBA link fn_80301CD0 is free), a pending switch 0xCEA moves the player
 // to layer 0xCE4 at 0xCD4 (keeping the return point 0xCB0 when leaving layers 0-7; speed y
@@ -1327,8 +1324,9 @@ void Player_804A6F38::fn_80282178() {
             mStateTimer_0x3fc--;
             if (mStateTimer_0x3fc == 0) {
                 fn_80290D58();
+                const JGeometry::TVec3f* pos = &mPos;
                 if (mLayer_0x3b4 < 8) {
-                    gGameRoot2_8053AB10->field_0x20->startHeightGridEffect_802F601C(&mPos, 1, NULL, 1.0f, -2.0f);
+                    gGameRoot2_8053AB10->field_0x20->startHeightGridEffect_802F601C(pos, 1, NULL, 1.0f, -2.0f);
                 }
                 spawnEmitter_8013CC50(mLayer_0x3b4, &mPos, 0x17d, 1, 0, NULL, NULL, true, 1.0f);
                 mStateLocked_0x124d = 0;
