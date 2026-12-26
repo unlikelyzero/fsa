@@ -1,5 +1,6 @@
 // The actor manager (include/game/ActorManager.h) and its helpers.
 
+#include "game/BoxCenter.h"
 #include "game/GameAudio.h"
 #include "game/ActorId.h"
 #include <float.h>
@@ -792,7 +793,7 @@ void addCalcAngle2_801F714C(u16* value, u16 target, u16 step, u16 maxStep) {
     }
 }
 
-// FIXME(shotgun): 97.89 %, scheduling+regalloc; behaviour clean.
+// FIXME(shotgun): 98.97 %, scheduling+regalloc; behaviour clean.
 // The pairwise push pass over the actors fn_801F871C listed in mPushSerials_0x201c: each pair on the
 // same layer whose boxes overlap (and the second's 0xBC is not lower) records the other's
 // serial in field_0x9c. Kind 2 (0xB8) only records it; the others are pushed out of the overlap
@@ -811,7 +812,7 @@ void ActorManager_804A5800::fn_801F6A4C() {
             continue;
         }
         boxA = a->mBox;
-        boxA.addPos(a->mPos.x, a->mPos.y);
+        offsetBox(&boxA, a->mPos.x, a->mPos.y);
         a->field_0x9c = -1;
         for (s32 j = 0; j < mPushSerialNum_0x301c; j++) {
             ActorBase_804A5770* b =
@@ -825,7 +826,7 @@ void ActorManager_804A5800::fn_801F6A4C() {
                 continue;
             }
             boxB = b->mBox;
-            boxB.addPos(b->mPos.x, b->mPos.y);
+            offsetBox(&boxB, b->mPos.x, b->mPos.y);
             if ((u8)a->field_0xb8 == 2) {
                 JGeometry::TBox2f overlap = boxA;
                 if (overlap.intersect(boxB)) {
@@ -858,7 +859,7 @@ void ActorManager_804A5800::fn_801F6A4C() {
                 if (!a->fn_801F23BC(a->mLayer_0x4, &pos, &a->mPos, &a->mMapBox_0x80, NULL, NULL, false)) {
                     tries++;
                     a->mPos = pos;
-                    boxA.addPos(a->mPos.x, a->mPos.y);
+                    offsetBox(&boxA, a->mPos.x, a->mPos.y);
                 } else {
                     tries = 100;
                 }
