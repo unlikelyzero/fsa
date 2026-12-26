@@ -1454,7 +1454,7 @@ config.libs = [
         Object(NonMatching, "game/act_tingle_first.cpp"),
         Object(Matching, "game/act_special_conversation_npc.cpp"),
         Object(NonMatching, "game/act_force_gem_winged.cpp"),
-        Object(NonMatching, "game/act_force_gem_fleeing.cpp"),
+        Object(Matching, "game/act_force_gem_fleeing.cpp"),
         Object(Matching, "game/act_force_gem_wooden.cpp"),
         Object(Matching, "game/act_force_gem_buried.cpp"),
         Object(Matching, "game/act_fire_manager.cpp"),
