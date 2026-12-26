@@ -50,10 +50,10 @@ public:
     void fn_801C6784();
     // game/act_shadow_link_2_801C5B08.cpp (0x801C5EBC): the turn toward player `player`,
     // called by fn_801C5B08 with its flag argument.
-    void fn_801C5EBC(s32 player, bool flag);
+    void fn_801C5EBC(s32 player, u8 flag);
     // game/act_shadow_link_2_801C5B08.cpp (0x801C5B08): the per-tick driver of the Shadow
     // Link 2 state machine (fn_801C2ED4 calls it).
-    void fn_801C5B08(bool flag);
+    void fn_801C5B08(u8 flag);
     // game/act_shadow_link_2_801C5B08.cpp (0x801C6260, not written yet): called by fn_801C5B08
     // after field_0x338 is set to the nearest player.
     void fn_801C6260();

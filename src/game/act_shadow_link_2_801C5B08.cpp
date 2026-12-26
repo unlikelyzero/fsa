@@ -100,7 +100,7 @@ void ShadowLink2_804A43E8::fn_801C6260() {
 // The turn toward player `player`. With `flag` set, the turn is a side pick
 // (or fn_801D11FC) and the counter field_0x595 restarts; otherwise the
 // counter counts up to field_0x596 before the turn is redone.
-void ShadowLink2_804A43E8::fn_801C5EBC(s32 player, bool flag) {
+void ShadowLink2_804A43E8::fn_801C5EBC(s32 player, u8 flag) {
     u8 viewFlag = viewLayerFlag(mLayer_0x4);
     if (flag) {
         field_0x595 = 0;
@@ -178,7 +178,7 @@ void ShadowLink2_804A43E8::fn_801C5EBC(s32 player, bool flag) {
 // The per-tick driver of the state machine: picks the nearest player within
 // field_0x5ac and, in state 0x1B, a rail or a turn toward it; otherwise it
 // steers toward the player (fn_801C5EBC).
-void ShadowLink2_804A43E8::fn_801C5B08(bool flag) {
+void ShadowLink2_804A43E8::fn_801C5B08(u8 flag) {
     if (fn_801C5340()) {
         mFlags |= 0x2000000;
         setState_801C3B7C(0x1E);

@@ -727,7 +727,7 @@ void ShadowLink2_804A43E8::setState_801C3B7C(int state) {
 }
 
 // 0x801C2ED4.
-// FIXME(shotgun): 99.55 %, missing/extra; behaviour drift.
+// FIXME(shotgun): 99.99 %, missing/extra; behaviour drift.
 void ShadowLink2_804A43E8::updateState_0x90(u8 mapHit) {
     if (mapHit) {
         if (isBlocked_0x4C(mLayer_0x4, &mPos)) {
