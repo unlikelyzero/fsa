@@ -360,7 +360,7 @@ void Thief_804A5A30::setState_80205E0C(s32 newState) {
     mState = newState;
 }
 
-// FIXME: 95.48 %, missing/extra + reloc-name; behaviour drift.
+// FIXME: 96.73 %, missing/extra + reloc-name; behaviour drift.
 // Ours has four more instructions: mapHit is converted to bool for fn_8021B904 (the original
 // passes the register as it is), and the layer argument of isWayBlocked_801CF888 in states 0 and 6
 // is loaded into a saved register before getPlayerPos_8023E724 in the original. The rest is
@@ -446,13 +446,13 @@ void Thief_804A5A30::updateState_0x90(u8 mapHit) {
             if (field_0x94 == 1) {
                 setState_80205E0C(8);
             } else {
-                field_0x33c = field_0x368.fn_80217374(field_0x33c);
+                field_0x33c = field_0x368.fn_80217374(getField_0x33c());
             }
         } else if (mState == 8) {
             if (mapHit) {
                 fn_801D11FC();
             }
-            field_0x33c = field_0x374.fn_8021B904(field_0x33c, mapHit);
+            field_0x33c = field_0x374.fn_8021B904(getField_0x33c(), mapHit);
         }
         break;
     case 1: {
@@ -556,7 +556,7 @@ void Thief_804A5A30::updateState_0x90(u8 mapHit) {
         if (mapHit) {
             fn_801D11FC();
         }
-        field_0x33c = field_0x374.fn_8021B904(field_0x33c, mapHit);
+        field_0x33c = field_0x374.fn_8021B904(getField_0x33c(), mapHit);
         break;
     }
 
@@ -565,7 +565,7 @@ void Thief_804A5A30::updateState_0x90(u8 mapHit) {
     case 6:
     case 8:
     case 9:
-        mDir_0x98 = angleToDir_801F681C((u16)field_0x33c);
+        mDir_0x98 = angleToDir_801F681C((u16)getField_0x33c());
         break;
     case 3:
     case 4:
@@ -574,7 +574,7 @@ void Thief_804A5A30::updateState_0x90(u8 mapHit) {
         break;
     default:
         field_0x33c = fn_801D02E0(&field_0x32c);
-        mDir_0x98 = angleToDir_801F681C((u16)field_0x33c);
+        mDir_0x98 = angleToDir_801F681C((u16)getField_0x33c());
         break;
     }
 }
