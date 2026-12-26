@@ -478,11 +478,13 @@ void Log_804ACD70::fn_80354FE8() {
     }
 }
 
-// FIXME(shotgun): 99.75 %, regalloc-only; behaviour clean.
 bool Log_804ACD70::fn_80354D64(u8 dir) {
     bool ok = false;
     JGeometry::TVec3f saved(mPos);
-    mVel_0x3c.set(lbl_804722F0[dir][0], lbl_804722F0[dir][1], lbl_804722F0[dir][2]);
+    f32 x = lbl_804722F0[dir][0];
+    f32 y = lbl_804722F0[dir][1];
+    f32 z = lbl_804722F0[dir][2];
+    mVel_0x3c.set(x, y, z);
     mPos += mVel_0x3c;
     JGeometry::TVec3f out(0.0f, 0.0f, 0.0f);
     if (sweepMapBox_801F2618(&out, false)) {
