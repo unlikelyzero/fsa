@@ -81,8 +81,6 @@ inline void ShadowLinkCutscene_8049DB90::movePlayers_8011C4A8() {
     }
 }
 
-// Only register numbers differ.
-// FIXME: 99.96 %, regalloc-only; behaviour drift.
 void ShadowLinkCutscene_8049DB90::update() {
     DemoActorBase_8049D140::update();
     if (field_0x238 >= 2 && field_0x238 <= 11) {
@@ -485,7 +483,7 @@ void ShadowLinkCutscene_8049DB90::spawnFlash() {
 // State 9 of update: the hop of state 4 with mVel_0x3c.y -0.5 and mVel_0x3c.x left alone.
 // FAKEMATCH(crack-pass): pool helper failing R2 (1 call site, 8-line definition): split out only where the .sdata2 order needs it.
 void ShadowLinkCutscene_8049DB90::hopDown() {
-    s32 t = fn_8011921C()->field_0x8 - lbl_80464AF8[9];
+    s32 t = fn_8011921C()->getField_0x8() - lbl_80464AF8[9];
     mVel_0x3c.z = 4.5f - 0.2f * t;
     mVel_0x3c.y = -0.5f;
     if (t > 1 && mPos.z <= 0.0f) {
