@@ -35,7 +35,7 @@ inline void cls_801E9B54::drawOutlines() {
 }
 
 inline void cls_801E9B54::drawSprites() {
-    for (s32 i = 0, n = field_0x60; i < n; i++) {
+    for (s32 i = 0, n = getField_0x60(); i < n; i++) {
         if (field_0x0[i].actor != NULL) {
             field_0x0[i].actor->fn_801E801C();
         }
@@ -186,7 +186,7 @@ static inline void drawQuadVertex(const JGeometry::TVec2f& center, f32 dx, f32 d
 }
 
 // 0x801EA108: the original reloads the sin/cos table for every vertex instead of CSEing it.
-// FIXME: 52.65 %, missing/extra + reloc-name; behaviour drift.
+// FIXME: 52.96 %, missing/extra + reloc-name; behaviour drift.
 void cls_801E9AFC::fn_801EA108(const JGeometry::TVec2f* pos, s16 angle, f32 z) {
     f32 s0 = 0.0f;
     f32 s1 = 1.0f;
@@ -200,8 +200,10 @@ void cls_801E9AFC::fn_801EA108(const JGeometry::TVec2f* pos, s16 angle, f32 z) {
         centerY = -centerY;
     }
     JGeometry::TVec2f center;
-    center.x = pos->x + (centerY * JMath::sincosTable_.cosShort(-angle) - centerX * JMath::sincosTable_.sinShort(-angle));
-    center.y = pos->y + (centerY * JMath::sincosTable_.sinShort(-angle) + centerX * JMath::sincosTable_.cosShort(-angle));
+    center.x = (centerY * JMath::sincosTable_.cosShort(-angle) - centerX * JMath::sincosTable_.sinShort(-angle));
+    center.y = (centerY * JMath::sincosTable_.sinShort(-angle) + centerX * JMath::sincosTable_.cosShort(-angle));
+    center.x += pos->x;
+    center.y += pos->y;
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     drawQuadVertex(center, -4.0f, -4.0f, angle, z, s0, 0.0f);
     drawQuadVertex(center, 4.0f, -4.0f, angle, z, s1, 0.0f);
@@ -209,7 +211,7 @@ void cls_801E9AFC::fn_801EA108(const JGeometry::TVec2f* pos, s16 angle, f32 z) {
     drawQuadVertex(center, -4.0f, 4.0f, angle, z, s0, 1.0f);
 }
 
-// FIXME: 96.21 %, scheduling+regalloc; behaviour clean.
+// FIXME: 96.42 %, scheduling+regalloc; behaviour clean.
 // Same instructions as the original; registers and order still differ.
 void cls_801E9AFC::fn_801E9C74() {
     u8 both = getGameView_802D6A9C()->isInTransition_802DCD0C();
