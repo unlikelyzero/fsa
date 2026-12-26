@@ -1,6 +1,5 @@
 #include "game/GameAudio.h"
 #include "game/GameGlobals.h"
-#include "game/GameMath.h"
 #include "game/GameView.h"
 #include "game/ViewLayer.h"
 #include "game/act/act_force_gem_winged.h"
@@ -11,6 +10,7 @@
 #include "game/Camera.h"
 #include "game/Effect.h"
 #include "game/Message.h"
+#include "game/GameMath.h"
 
 // Emitter ids by kind (field_0x270) for the three effects of state 1, then the frame
 // lengths of the four-frame animation (normal, and while carried in state 6).
@@ -152,7 +152,7 @@ void WingedForceGem_804AB098::init() {
     }
 }
 
-// FIXME(shotgun): 99.68 %, scheduling+regalloc; behaviour near.
+// FIXME(shotgun): 99.73 %, scheduling+regalloc; behaviour near.
 void WingedForceGem_804AB098::update() {
     if (field_0x281 == 1) {
         if (isScreenFlagSet_0x34() == 1) {
@@ -381,9 +381,7 @@ void WingedForceGem_804AB098::update() {
     }
     case 4: {
         mVel_0x3c.z -= field_0x244;
-        f32 dx = mPos.x - field_0x2a4.x;
-        f32 dy = mPos.y - field_0x2a4.y;
-        if (JGeometry::TUtil<f32>::sqrt(square(dx) + square(dy)) < 2.0f) {
+        if (JGeometry::TUtil<f32>::sqrt(planarDistSq(mPos, field_0x2a4)) < 2.0f) {
             mPos.x = field_0x2a4.x;
             mPos.y = field_0x2a4.y;
             field_0x274 = 1;
