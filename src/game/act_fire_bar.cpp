@@ -17,9 +17,8 @@ FireBarManager_804A3F90::FireBarManager_804A3F90() {
     mTangent = 0;
 }
 
-// Same instructions; saved registers are numbered differently and a few
-// instructions around the sin/cos table load are ordered differently.
-// FIXME: 96.95 %, scheduling+regalloc; behaviour clean.
+// Same instructions; saved registers are numbered differently.
+// FIXME: 99.34 %, regalloc-only; behaviour clean.
 void FireBarManager_804A3F90::init() {
     EnemyBase_804A4808::init();
     if (!((mSpawnParam_0x90 >> 17) & 1)) {
@@ -73,24 +72,23 @@ void FireBarManager_804A3F90::init() {
     } else {
         mTangent = mAngle + 0x4000;
     }
-    f32 dx = JMASinShort(mAngle) * 16.0f;
-    f32 dy = JMACosShort(mAngle) * 16.0f;
+    JGeometry::TVec2f step(JMASinShort(mAngle), JMACosShort(mAngle));
+    step.scale(16.0f);
     JGeometry::TVec3f pos = mPos;
-    pos.x += mStep * dx;
-    pos.y += mStep * dy;
+    pos.x += mStep * step.x;
+    pos.y += mStep * step.y;
     for (s32 i = 0; i < mCount; i++) {
         mBars[i] = getActorManager_801F856C()->spawnActor_801F9484(ACTOR_FBOB, mLayer_0x4, &pos, mFlag ? 0 : 1, -1, -1);
         static_cast<cls_804A4038*>(getActorManager_801F856C()->findActorBySerial_801F666C(mBars[i]))->fn_801BD8C0(&pos, mTangent);
-        pos.x += dx;
-        pos.y += dy;
+        pos.x += step.x;
+        pos.y += step.y;
     }
 }
 
-// FIXME: 93.61 %, scheduling+regalloc; behaviour clean.
+// FIXME: 97.82 %, scheduling+regalloc; behaviour clean.
 // Same instructions; `mr r31, r3` is scheduled before the first
-// loads of mFlagBit/mSpeed instead of after, the second getSpeed() inline gets
-// r30/r29 for bit/speed (target r29/r30), and the sin/cos table base and angle
-// take r3/r4 swapped (target angle in r3, base in r4).
+// loads of mFlagBit/mSpeed instead of after, and the second getSpeed() inline gets
+// r30/r29 for bit/speed (target r29/r30).
 void FireBarManager_804A3F90::update() {
     mAngle += getSpeed();
     if (getSpeed() < 0) {
@@ -98,15 +96,15 @@ void FireBarManager_804A3F90::update() {
     } else {
         mTangent = mAngle + 0x4000;
     }
-    f32 dx = JMASinShort(mAngle) * 16.0f;
-    f32 dy = JMACosShort(mAngle) * 16.0f;
+    JGeometry::TVec2f step(JMASinShort(mAngle), JMACosShort(mAngle));
+    step.scale(16.0f);
     JGeometry::TVec3f pos = mPos;
-    pos.x += mStep * dx;
-    pos.y += mStep * dy;
+    pos.x += mStep * step.x;
+    pos.y += mStep * step.y;
     for (s32 i = 0; i < mCount; i++) {
         static_cast<cls_804A4038*>(getActorManager_801F856C()->findActorBySerial_801F666C(mBars[i]))->fn_801BD8C0(&pos, mTangent);
-        pos.x += dx;
-        pos.y += dy;
+        pos.x += step.x;
+        pos.y += step.y;
     }
 }
 
