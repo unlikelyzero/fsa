@@ -78,6 +78,15 @@ void RoomTransferLift_8049CC40::update() {
     }
 }
 
+// Draws the 'TIMG' image `name` at pos with params, below layer 8.
+static inline void drawTimg(RoomTransferLift_8049CC40* self, const JGeometry::TVec3f* pos, const char* name,
+                            SpriteParams_801F5AE0* params) {
+    if (self->mLayer_0x4 < 8) {
+        void* res = gGameRoot_8053AAF8->field_0xa4->getResource('TIMG', name);
+        gGameRoot2_8053AB10->field_0x20->drawTimgImage_802F745C(pos, res, params);
+    }
+}
+
 // Variant of game/RotMatrix.h's setRotScaleMtx with a scale per column (inlined twice in draw).
 static inline void setRotScaleMtx(Mtx m, const JGeometry::TVec3f& rot, f32 scaleX, f32 scaleY, f32 scaleZ) {
     f32 cz, cy, cx, sz, sy, sx;
@@ -101,9 +110,6 @@ static inline void setRotScaleMtx(Mtx m, const JGeometry::TVec3f& rot, f32 scale
     m[2][2] = scaleZ * (cx * cy);
 }
 
-// FIXME: 97.08%, scheduling+regalloc. Same instructions as the target; the float registers (f25-f31)
-// holding the sines, cosines and the two scales in the two inlined setRotScaleMtx copies differ, so the fmuls/stfs
-// are ordered differently.
 void RoomTransferLift_8049CC40::draw() {
     Mtx mtx1;
 
@@ -124,10 +130,7 @@ void RoomTransferLift_8049CC40::draw() {
     setRotScaleMtx(mtx2, JGeometry::TVec3f(0.0f, 0.0f, 0.0f), sx2, 1.0f, sz2);
     params.mMtx = mtx2;
 
-    if (mLayer_0x4 < 8) {
-        void* res = gGameRoot_8053AAF8->field_0xa4->getResource('TIMG', lbl_80539EC8[0]);
-        gGameRoot2_8053AB10->field_0x20->drawTimgImage_802F745C(&mPos, res, &mSpriteParams);
-    }
+    drawTimg(this, &mPos, lbl_80539EC8[0], &mSpriteParams);
 }
 
 RoomTransferLift_8049CC40::~RoomTransferLift_8049CC40() {}
