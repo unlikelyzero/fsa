@@ -1860,7 +1860,7 @@ void fn_8030275C(const cls_804AA858Sub11C* record, s32 player, u8 flag, bool set
 // first) in order of their kinds (fn_803074A4), each list from its end towards its start.
 // 0x803022C4
 // Still differs: scheduling and register allocation.
-// FIXME: 97.86 %, scheduling+regalloc; behaviour clean.
+// FIXME: 98.83 %, scheduling+regalloc; behaviour clean.
 void fn_803022C4(const cls_804AA858Sub11C* record, s32 player, u8 flag, bool set) {
     s32 order[4];
     for (int i = 0; i < 4; i++) {
@@ -1880,7 +1880,7 @@ void fn_803022C4(const cls_804AA858Sub11C* record, s32 player, u8 flag, bool set
     }
     s32 i28 = 18;
     s32 i27 = 18;
-    s32 n = 3;
+    int n = 3;
     for (; i28 >= 0; i28--) {
         if (lbl_80506F88[player][0][i28].f.field_0x3_0 != 1 || lbl_80506F88[player][0][i28].f.field_0x2 != 0x80) {
             break;
