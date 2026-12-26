@@ -260,7 +260,7 @@ void Dodongo_804A3334::init() {
 }
 
 
-// FIXME: 99.94 %, scheduling+regalloc; behaviour near.
+// FIXME: 99.98 %, scheduling+regalloc; behaviour near.
 void Dodongo_804A3334::fn_801ACFF4() {
     JGeometry::TVec3f pos;
     JGeometry::TVec2f center(mPos.x, mPos.y);
@@ -518,7 +518,7 @@ void Dodongo_804A3334::fn_801ACFF4() {
                     pos.y += lbl_804A3108[mDir_0x98][1];
                 }
                 mTargetSerial = getActorManager_801F856C()->spawnActor_801F9484('DDGO', mLayer_0x4, &pos, (field_0x294 << 4) | 1, -1, -1);
-                s32 serial = mTargetSerial;
+                s32 serial = getTargetSerial();
                 if (serial >= 0) {
                     ActorBase_804A5770* child = getActorManager_801F856C()->findActorBySerial_801F666C(serial);
                     if (child == NULL) {
@@ -537,7 +537,7 @@ void Dodongo_804A3334::fn_801ACFF4() {
                 mBox.set(mouthScale * lbl_804A3188[mDir_0x98][0], mouthScale * lbl_804A3188[mDir_0x98][1],
                          mouthScale * lbl_804A3188[mDir_0x98][2], mouthScale * lbl_804A3188[mDir_0x98][3]);
                 field_0x264 = findOverlappingActor_801F2718('HBMB');
-                s32 serial = field_0x264;
+                s32 serial = getField_0x264();
                 if (serial >= 0) {
                     ActorBase_804A5770* bombBase = getActorManager_801F856C()->findActorBySerial_801F666C(serial);
                     if (bombBase != NULL && bombBase->field_0x94 == 0) {
@@ -559,7 +559,7 @@ void Dodongo_804A3334::fn_801ACFF4() {
             }
         } else {
             if (mTimers[2] == 10) {
-                s32 serial = mTargetSerial;
+                s32 serial = getTargetSerial();
                 if (serial >= 0) {
                     ActorBase_804A5770* child = getActorManager_801F856C()->findActorBySerial_801F666C(serial);
                     if (child != NULL) {
@@ -577,7 +577,7 @@ void Dodongo_804A3334::fn_801ACFF4() {
         break;
     case 6:
         setAnim(2);
-        s32 serial = field_0x264;
+        s32 serial = getField_0x264();
         if (serial >= 0) {
             ActorBase_804A5770* bombBase = getActorManager_801F856C()->findActorBySerial_801F666C(serial);
             if (bombBase != NULL && bombBase->field_0x94 == 0) {
@@ -605,7 +605,7 @@ void Dodongo_804A3334::fn_801ACFF4() {
             }
         }
         if (field_0x298 != 0) {
-            s32 serial = field_0x264;
+            s32 serial = getField_0x264();
             if (serial >= 0) {
                 ActorBase_804A5770* bomb = getActorManager_801F856C()->findActorBySerial_801F666C(serial);
                 if (bomb != NULL && bomb->field_0x94 == 0) {

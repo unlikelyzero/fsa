@@ -48,6 +48,8 @@ public:
         }
     }
 
+    s32 getField_0x264() const { return field_0x264; }
+    s32 getTargetSerial() const { return mTargetSerial; }
     /* 0x230 */ s32 field_0x230;
     /* 0x234 */ s32 field_0x234;
     /* 0x238 */ s32 mTimers[5];
