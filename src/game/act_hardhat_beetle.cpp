@@ -36,7 +36,7 @@ void HardhatBeetle_804A06C0::init() {
     mState = 0;
 }
 
-// FIXME(shotgun): 99.59 %, missing/extra; behaviour clean.
+// FIXME(shotgun): 99.81 %, missing/extra; behaviour clean.
 void HardhatBeetle_804A06C0::update() {
     u16 angle = 0;
     s32 outDir = 0;
@@ -130,11 +130,9 @@ void HardhatBeetle_804A06C0::update() {
                 continue;
             }
             JGeometry::TVec3f p = mPos;
-            f32 x0 = mBox.i.x + p.x;
-            f32 x1 = mBox.f.x + p.x;
-            f32 y0 = mBox.i.y + p.y;
-            f32 y1 = mBox.f.y + p.y;
-            JGeometry::TVec2f mid(0.5f * (x0 - x1) + x1, 0.5f * (y0 - y1) + y1);
+            JGeometry::TBox2f box(mBox);
+            box.addPos(p.x, p.y);
+            JGeometry::TVec2f mid(0.5f * (box.i.x - box.f.x) + box.f.x, 0.5f * (box.i.y - box.f.y) + box.f.y);
             if (fn_80237948(player, &mid) && field_0x234[3] == 0) {
                 spawnEmitter_8013CC50(mLayer_0x4, &mPos, 0x117, 0, 1, NULL, NULL, true, 1.0f);
                 spawnEmitter_8013CC50(mLayer_0x4, &mPos, 0x118, 0, 1, NULL, NULL, true, 1.0f);
