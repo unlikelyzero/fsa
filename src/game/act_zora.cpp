@@ -273,9 +273,6 @@ void ZoraEnemy_804A3D7C::vfunc_0xA0() {
     }
 }
 
-// FIXME: 98.21 %, missing/extra; behaviour near.
-// The original materialises isZero()'s result as a bool before testing it
-// (mfcr; extrwi.; bne); ours branches on the compare (beq).
 void ZoraEnemy_804A3D7C::draw() {
     switch (mState) {
     case 0:
@@ -284,28 +281,27 @@ void ZoraEnemy_804A3D7C::draw() {
     default:
         break;
     }
-    if (field_0x54.isZero()) {
-        return;
+    if (field_0x54.isZero() == false) {
+        SpriteParams_801F5AE0 params;
+        Mtx mtx;
+        mtx[0][3] = 0.0f;
+        mtx[1][3] = 0.0f;
+        mtx[2][3] = 0.0f;
+        setScaleMtx(mtx, field_0x54);
+        params.mMtx = mtx;
+        switch (mAnim.mCel) {
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+        case 14:
+        case 15:
+            params.field_0x1c = -1;
+            break;
+        }
+        drawSprite_801F06F0("enemy_gc_sob.bin", mAnim.mCel + 0xD5, &params, -1, 1.0f, 1.0f);
     }
-    SpriteParams_801F5AE0 params;
-    Mtx mtx;
-    mtx[0][3] = 0.0f;
-    mtx[1][3] = 0.0f;
-    mtx[2][3] = 0.0f;
-    setScaleMtx(mtx, field_0x54);
-    params.mMtx = mtx;
-    switch (mAnim.mCel) {
-    case 9:
-    case 10:
-    case 11:
-    case 12:
-    case 13:
-    case 14:
-    case 15:
-        params.field_0x1c = -1;
-        break;
-    }
-    drawSprite_801F06F0("enemy_gc_sob.bin", mAnim.mCel + 0xD5, &params, -1, 1.0f, 1.0f);
 }
 
 void ZoraEnemy_804A3D7C::vfunc_0xA4() {}
