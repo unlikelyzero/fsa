@@ -110,7 +110,7 @@ void FourSwordCutscene_8049DA0C::init() {
     mEmitter2a8 = spawnEmitter_8013CC50(mLayer_0x4, &pos, 0x33e, 0, 0, NULL, NULL, true, 1.0f);
 }
 
-// FIXME: 98.48 %, missing/extra; behaviour drift.
+// FIXME: 98.74 %, missing/extra; behaviour drift.
 // Same length. Differences: fn_8038BD08's result is converted from a byte in the original
 // (clrlwi / neg / or / srwi.; the shared declaration returns bool); the box corner adds store in another
 // order; case 2's camera setup reloads mPos.x / mPos.y where the original reuses registers; the loop
@@ -169,7 +169,7 @@ void FourSwordCutscene_8049DA0C::update() {
         }
         break;
     case 2:
-        if (fn_8011921C()->field_0x8 == 60) {
+        if (fn_8011921C()->getField_0x8() == 60) {
             mDrawEnabled = false;
             field_0x244.x = mPos.x;
             field_0x244.y = mPos.y;
@@ -183,7 +183,7 @@ void FourSwordCutscene_8049DA0C::update() {
             mAnim250.setFrame_801D1F14(0.0f);
             mAnim250.mFrameCtrl.setRate(0.0f);
         }
-        if (fn_8011921C()->field_0x8 > 60) {
+        if (fn_8011921C()->getField_0x8() > 60) {
             Camera_804AA9E4* camera = gGameRoot2_8053AB10->field_0x24;
             if (camera->mBlendBoxOn_0x840 == 0) {
                 camera->mBlendBoxOn_0x840 = 1;
@@ -195,7 +195,7 @@ void FourSwordCutscene_8049DA0C::update() {
             }
             gGameRoot2_8053AB10->field_0x24->addFocusPoint_8030C210(&mPos);
         }
-        if (fn_8011921C()->field_0x8 >= 50) {
+        if (fn_8011921C()->getField_0x8() >= 50) {
             fn_8011921C()->field_0x2 = 1;
         }
         break;
@@ -212,7 +212,7 @@ void FourSwordCutscene_8049DA0C::update() {
                 fn_80230FD0(i, 0x10001);
             }
         }
-        if (fn_8011921C()->field_0x8 == lbl_80464A7C[9] - 30) {
+        if (fn_8011921C()->getField_0x8() == lbl_80464A7C[9] - 30) {
             JGeometry::TVec3f pos;
             setCenter(pos, getGameView_802D6A9C()->mVisibleBox);
             spawnEmitter_8013CC50(mLayer_0x4, &pos, 0x102, 0, 0, NULL, NULL, true, 1.0f);
