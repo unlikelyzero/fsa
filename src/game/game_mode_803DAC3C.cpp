@@ -575,12 +575,13 @@ void GameMode_804B0688::fn_803DEC44() {
 // State 2: slides the other entry out and the picked one up, fades the
 // entry panes out and the sub-menu panes in, then starts the movie and goes
 // to state 3.
-// FIXME: 97.47 %, different + reloc-name; behaviour near.
+// FIXME: 97.52 %, different + reloc-name; behaviour near.
 // The original stores the first other entry through the
 // pointer (ours stores it straight to the stack slot) and sets up the tag
 // table base (lbl_804774C8, ours via the section) one instruction earlier;
 // the alpha loops' counter and tag pointer registers are swapped.
 void GameMode_804B0688::fn_803DE58C() {
+    s32 j;
     s32 others[2];
     field_0x9c++;
     s32* other = others;
@@ -602,12 +603,12 @@ void GameMode_804B0688::fn_803DE58C() {
             f32 alpha = (f32)(t * t) / 64.0f;
             switch (others[i]) {
             case 0:
-                for (s32 j = 0; j < 17; j++) {
+                for (j = 0; j < 17; j++) {
                     mScreen->search(lbl_80477688[j])->setAlpha((1.0f - alpha) * field_0xdb[j]);
                 }
                 break;
             case 1:
-                for (s32 j = 0; j < 20; j++) {
+                for (j = 0; j < 20; j++) {
                     mScreen->search(lbl_80477710[j])->setAlpha((1.0f - alpha) * field_0xec[j]);
                 }
                 break;
@@ -625,7 +626,7 @@ void GameMode_804B0688::fn_803DE58C() {
             t = 15;
         }
         f32 alpha = 1.0f - (f32)(t * t) / 225.0f;
-        for (s32 j = 0; j < 6; j++) {
+        for (j = 0; j < 6; j++) {
             mScreen->search(lbl_80477658[j])->setAlpha(alpha * field_0xd5[j]);
         }
     }
@@ -639,7 +640,7 @@ void GameMode_804B0688::fn_803DE58C() {
             t = 20;
         }
         f32 alpha = (f32)(t * t) / 400.0f;
-        for (s32 j = 0; j < 50; j++) {
+        for (j = 0; j < 50; j++) {
             if (j == 0) {
                 mMovieScreen->search(lbl_804774C8[j])->setAlpha(alpha * field_0xa3[j]);
             } else {
@@ -656,11 +657,11 @@ void GameMode_804B0688::fn_803DE58C() {
             }
             f32 alpha = (f32)(t * t) / 400.0f;
             if (i == 0) {
-                for (s32 j = 0; j < 5; j++) {
+                for (j = 0; j < 5; j++) {
                     mScreen->search(lbl_80477830[j])->setAlpha(alpha * field_0x110[j]);
                 }
             } else {
-                for (s32 j = 0; j < 5; j++) {
+                for (j = 0; j < 5; j++) {
                     mScreen->search(lbl_80477858[j])->setAlpha(alpha * field_0x115[j]);
                 }
             }
@@ -797,13 +798,14 @@ void GameMode_804B0688::fn_803DE05C() {
 
 // State 4: back from the sub-menu to the entry menu (state 2 in reverse),
 // then state 1.
-// FIXME: 97.47 %, different + reloc-name; behaviour near.
+// FIXME: 97.51 %, different + reloc-name; behaviour near.
 // Same length; try.py says "different" only for the prologue:
 // the original sets up the tag table base (lbl_804774C8; ours goes through
 // the section symbol) after `field_0x9c++` and stores the first other entry
 // through the pointer (ours straight to the stack slot). The rest is
 // registers: the loop counters / tag pointers and f30 / f31 are swapped.
 void GameMode_804B0688::fn_803DD970() {
+    s32 j;
     s32 others[2];
     field_0x9c++;
     s32* other = others;
@@ -824,7 +826,7 @@ void GameMode_804B0688::fn_803DD970() {
             t = 20;
         }
         f32 alpha = 1.0f - (f32)(t * t) / 400.0f;
-        for (s32 j = 0; j < 50; j++) {
+        for (j = 0; j < 50; j++) {
             if (j == 0) {
                 mMovieScreen->search(lbl_804774C8[j])->setAlpha(alpha * field_0xa3[j]);
             } else {
@@ -841,11 +843,11 @@ void GameMode_804B0688::fn_803DD970() {
             }
             f32 alpha = (f32)(t * t) / 400.0f;
             if (i == 0) {
-                for (s32 j = 0; j < 5; j++) {
+                for (j = 0; j < 5; j++) {
                     mScreen->search(lbl_80477830[j])->setAlpha((1.0f - alpha) * field_0x110[j]);
                 }
             } else {
-                for (s32 j = 0; j < 5; j++) {
+                for (j = 0; j < 5; j++) {
                     mScreen->search(lbl_80477858[j])->setAlpha((1.0f - alpha) * field_0x115[j]);
                 }
             }
@@ -866,12 +868,12 @@ void GameMode_804B0688::fn_803DD970() {
             f32 alpha = (f32)(t * t) / 400.0f;
             switch (others[i]) {
             case 0:
-                for (s32 j = 0; j < 17; j++) {
+                for (j = 0; j < 17; j++) {
                     mScreen->search(lbl_80477688[j])->setAlpha(alpha * field_0xdb[j]);
                 }
                 break;
             case 1:
-                for (s32 j = 0; j < 20; j++) {
+                for (j = 0; j < 20; j++) {
                     mScreen->search(lbl_80477710[j])->setAlpha(alpha * field_0xec[j]);
                 }
                 break;
@@ -885,7 +887,7 @@ void GameMode_804B0688::fn_803DD970() {
             t = 15;
         }
         f32 alpha = (f32)(t * t) / 225.0f;
-        for (s32 j = 0; j < 6; j++) {
+        for (j = 0; j < 6; j++) {
             mScreen->search(lbl_80477658[j])->setAlpha(alpha * field_0xd5[j]);
         }
     }
