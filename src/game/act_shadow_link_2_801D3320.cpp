@@ -13,7 +13,7 @@
 // Still differs: the original copies the loop counter's zero from the
 // best/numUsable zero (mr), widens the u8 `sel` and `player` a second time
 // (clrlwi) and copies `player` once more for the search loop; registers follow.
-// FIXME: 96.78 %, missing/extra; behaviour near.
+// FIXME: 97.08 %, missing/extra; behaviour near.
 void ShadowLink2_804A43E8::fn_801D3320() {
     s32 layer;
     bool ok;
@@ -74,7 +74,7 @@ void ShadowLink2_804A43E8::fn_801D3320() {
             }
         }
         s32 num = numUsable;
-        u8 sel = usable[randInt_801CD664(num)];
+        const u8 sel = usable[randInt_801CD664(num)];
         field_0x358.fn_80214244()->setIndex(sel);
         getRailPointPos_800FE294(&railB, field_0x358.fn_80214244(), 0xFF);
         field_0x32c.set(railB);
