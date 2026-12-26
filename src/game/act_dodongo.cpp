@@ -260,20 +260,19 @@ void Dodongo_804A3334::init() {
 }
 
 
-// FIXME: 99.93 %, scheduling+regalloc; behaviour near.
+// FIXME: 99.94 %, scheduling+regalloc; behaviour near.
 void Dodongo_804A3334::fn_801ACFF4() {
     JGeometry::TVec3f pos;
-    f32 posX = mPos.x;
-    f32 posY = mPos.y;
+    JGeometry::TVec2f center(mPos.x, mPos.y);
     f32 boxIX = mBox.i.x;
     f32 boxIY = mBox.i.y;
     f32 boxFX = mBox.f.x;
     f32 boxFY = mBox.f.y;
     gGameRoot2_8053AB10->field_0x24->addFocusPoint_8030C210(&mPos);
-    boxIX += posX;
-    boxIY += posY;
-    boxFX += posX;
-    boxFY += posY;
+    boxIX += center.x;
+    boxIY += center.y;
+    boxFX += center.x;
+    boxFY += center.y;
 
     f32 scale = 1.0f;
     if (field_0x294 == 1) {
@@ -546,7 +545,8 @@ void Dodongo_804A3334::fn_801ACFF4() {
                             f32 dx = bombBase->mPos.x - mPos.x;
                             f32 dy = bombBase->mPos.y - mPos.y;
                             s16 angle = (s16)(JMath::atanTable_.atan2_(dx, dy) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180()));
-                            if (angleToDir_801F681C((u16)angle) == mDir_0x98) {
+                            s32 dir = angleToDir_801F681C((u16)angle);
+                            if (dir == mDir_0x98) {
                                 Bomb_8049F784* bomb = static_cast<Bomb_8049F784*>(bombBase);
                                 bomb->field_0x280 = 1;
                                 field_0x230 = 6;
