@@ -176,7 +176,7 @@ void VaatiBoss_804A4958::fn_801E5754() {
     }
 }
 
-// FIXME: 99.13 %, missing/extra; behaviour near.
+// FIXME: 99.14 %, missing/extra; behaviour near.
 // FIXME(shotgun): written from asm
 void VaatiBoss_804A4958::fn_801E4D88() {
     ActorBase_804A5770* actors[ACTOR_MANAGER_MAX_ACTORS];
@@ -196,7 +196,7 @@ void VaatiBoss_804A4958::fn_801E4D88() {
                 } else {
                     s32 j;
                     for (j = 0; j < count; j++) {
-                        if (act->mSerial == actors[j]->mSerial) {
+                        if (act->getSerial() == actors[j]->mSerial) {
                             break;
                         }
                     }
@@ -216,7 +216,7 @@ void VaatiBoss_804A4958::fn_801E4D88() {
         if (hasBombEntry4(this, actor) && hasBombEntry5(this, actor)) {
             actor->mVel_0x3c = JGeometry::TVec3f(0.0f, 0.0f, 0.0f);
             for (s32 j = 0; j < 0x10; j++) {
-                if (field_0x308[j].field_0x0 == actor->mSerial && field_0x308[j].field_0x4 != 0 &&
+                if (field_0x308[j].field_0x0 == actor->getSerial() && field_0x308[j].field_0x4 != 0 &&
                     field_0x308[j].field_0x5 != 0) {
                     cls_801D6A58* entry = &field_0x308[j];
                     entry->fn_801D7830();
@@ -259,7 +259,7 @@ void VaatiBoss_804A4958::fn_801E4D88() {
                         for (s32 j = 0; j < 0x10; j++) {
                             if (field_0x308[j].field_0x4 == 0) {
                                 cls_801D6A58* entry = &field_0x308[j];
-                                entry->field_0x0 = actor->mSerial;
+                                entry->field_0x0 = actor->getSerial();
                                 entry->field_0x4 = 1;
                                 break;
                             }
