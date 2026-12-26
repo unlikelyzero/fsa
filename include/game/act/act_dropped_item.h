@@ -28,6 +28,7 @@ public:
         return (field_0x244 << 24) | ((viewCol & 0xFF) << 16) | ((viewRow & 0xFF) << 8) | (mLayer_0x4 & 0xFF);
     }
 
+    u32 getField_0x264() const { return field_0x264; }
     /* 0x230 */ s32 field_0x230;
     /* 0x234 */ s32 field_0x234;
     /* 0x238 */ s32 field_0x238;

@@ -395,7 +395,7 @@ void DroppedItem_804A8C80::draw() {
     drawShadow(mLayer_0x4, &mPos, JUtility::TColor(0, 0, 0, 0x80), 32.0f);
 }
 
-// FIXME: 95.57 %, missing/extra; behaviour clean.
+// FIXME: 95.67 %, missing/extra; behaviour clean.
 // Still differs: the 0x30000000 addis comes after the (player << 26) add in the original, and registers.
 bool DroppedItem_804A8C80::fn_802BFF30(s32 player) {
     s32 leader = leaderOrSelf(player);
@@ -451,7 +451,7 @@ bool DroppedItem_804A8C80::fn_802BFF30(s32 player) {
     if (field_0x244 >= 0) {
         // The original loads these two before the TVec2f argument copy.
         u32 v270 = field_0x270;
-        u32 v264 = field_0x264;
+        u32 v264 = getField_0x264();
         getGameView_802D6A9C()->fn_802D6F38(v264, field_0x268, v270, false);
     }
     return true;
