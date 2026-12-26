@@ -397,7 +397,7 @@ void TileMap_804AA858::fn_802FF2D8() {
     fn_802FEE68();
 }
 
-// FIXME: 92.07 %, different + reloc-name; behaviour clean.
+// FIXME: 93.37 %, different + reloc-name; behaviour clean.
 // Scheduling and registers only: the original keeps i, the flag,
 // the lbl_8053ACF0 pointer and the three per-player pointers in r22-r29 (ours
 // r24-r31, one pointer induction fewer) and loads field_0x210[i] before
@@ -421,7 +421,8 @@ void TileMap_804AA858::drawPlayerPanels_802FF0EC() {
         }
         s32 count = 0;
         s32 alpha = 0xFF;
-        if (fn_80301D30(i) == 1) {
+        s32 link = fn_80301D30(i);
+        if (link == 1) {
             count = lbl_8053ACF0[i] / 2;
         } else if (fn_80301D30(i) == 2) {
             if (lbl_8053AD30->fn_8030A364(getPlayerInputSlot_8030AAF4(i)) || lbl_80506D88[i] == lbl_80506D98[i]) {
