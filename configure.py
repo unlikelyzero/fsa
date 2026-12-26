@@ -1217,7 +1217,7 @@ config.libs = [
         Object(NonMatching, "game/act_rope.cpp"),
         Object(Matching, "game/act_terrorpin.cpp"),
         Object(NonMatching, "game/act_gibdo.cpp"),
-        Object(NonMatching, "game/act_zora.cpp"),
+        Object(Matching, "game/act_zora.cpp"),
         Object(NonMatching, "game/act_wallmaster.cpp"),
         Object(NonMatching, "game/act_fire_bar.cpp"),
         Object(Matching, "game/tu_801BD8C0.cpp"),
