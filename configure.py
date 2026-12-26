@@ -1532,7 +1532,7 @@ config.libs = [
         Object(NonMatching, "game/act_rock_dropped_into_the_river_11_80376FA0.cpp"),
         Object(Matching, "game/act_horse_race_end_area.cpp"),
         Object(NonMatching, "game/act_ice_melted_by_four_players.cpp"),
-        Object(NonMatching, "game/act_push_switch_in_pyramid.cpp"),
+        Object(Matching, "game/act_push_switch_in_pyramid.cpp"),
         Object(Matching, "game/act_warp_entrance_wall.cpp"),
         Object(NonMatching, "game/tu_80379F84.cpp"),
         Object(Matching, "game/tu_8037ACC4.cpp"),
