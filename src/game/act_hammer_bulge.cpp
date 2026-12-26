@@ -2,12 +2,12 @@
 #include "game/act/act_hammer_bulge.h"
 #include "game/ActorManager.h"
 #include "game/GameGlobals.h"
-#include "game/GameMath.h"
 #include "game/GameView.h"
 #include "game/Map.h"
 #include "game/Player.h"
 #include "game/Effect.h"
 #include "JSystem/JMath/JMath.h"
+#include "game/GameMath.h"
 
 void HammerBulge_804A88E8::init() {
     mBox.set(-50.0f, -50.0f, 50.0f, 50.0f);
@@ -35,7 +35,7 @@ void HammerBulge_804A88E8::init() {
     }
 }
 
-// FIXME: scheduling+regalloc + reloc-name (95.83 %). Our frame saves r29-r31 where the original saves r28-r31 (the original keeps one more local live across the loop, so every register from this/loop counter on is shifted by one); the startHeightGridEffect_802F601C argument loading is also scheduled differently.
+// FIXME: scheduling+regalloc + reloc-name (95.93 %). Our frame saves r29-r31 where the original saves r28-r31 (the original keeps one more local live across the loop, so every register from this/loop counter on is shifted by one); the startHeightGridEffect_802F601C argument loading is also scheduled differently.
 void HammerBulge_804A88E8::update() {
     switch (field_0x230) {
     case 0: {
@@ -176,9 +176,7 @@ void HammerBulge_804A88E8::update() {
         for (int i = 0; i < 4; i++) {
             if (fn_8023A51C(i) == true && fn_8023A5B8(i) == true) {
                 JGeometry::TVec3f* playerPos = fn_8023A478(i);
-                f32 dx = playerPos->x - mPos.x;
-                f32 dy = playerPos->y - mPos.y;
-                f32 dist = JGeometry::TUtil<f32>::sqrt(square(dx) + square(dy));
+                f32 dist = JGeometry::TUtil<f32>::sqrt(planarDistSq(*playerPos, mPos));
                 field_0x23c = (s32)dist >> 3;
             }
         }
