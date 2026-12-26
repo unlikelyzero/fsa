@@ -13,16 +13,6 @@ s32 lbl_804A8858[5] = {0, 1, 2, 3, 3};
 // Frame offsets into the "SOB " bank, picked by field_0x24c.
 const s32 lbl_8046CB60[4] = {0, 1, 0, 2};
 
-static inline void normalize(JGeometry::TVec2f& v) {
-    f32 sq = v.x * v.x + v.y * v.y;
-    if (sq <= 32.0f * FLT_EPSILON) {
-        return;
-    }
-    f32 norm = JGeometry::TUtil<f32>::inv_sqrt(sq);
-    v.x *= norm;
-    v.y *= norm;
-}
-
 void ReaperShinigami_804A886C::init() {
     mBox.i.x = -8.0f;
     mBox.i.y = -8.0f;
@@ -136,7 +126,7 @@ void ReaperShinigami_804A886C::update() {
             dir.x -= mPos.x;
             dir.y -= mPos.y;
             field_0x284 = dir;
-            normalize(field_0x284);
+            field_0x284.normalize();
             field_0x254 = field_0x284.x * field_0x268[1];
             field_0x258 = field_0x284.y * field_0x268[1];
             addCalc2_801F71A4(&mVel_0x3c.x, field_0x254, 0.3f, field_0x260[1]);
@@ -312,7 +302,7 @@ void ReaperShinigami_804A886C::fn_802B7D1C(s32 idx, s32 arg) {
         dir.x -= mPos.x;
         dir.y -= mPos.y;
         field_0x284 = dir;
-        normalize(field_0x284);
+        field_0x284.normalize();
 
         field_0x254 = field_0x284.x * field_0x268[idx];
         field_0x258 = field_0x284.y * field_0x268[idx];
