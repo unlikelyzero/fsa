@@ -457,8 +457,7 @@ void Boulder_8049C4C0::update() {
     }
 }
 
-// FIXME(shotgun): 91.96 %, scheduling+regalloc; behaviour clean.
-bool Boulder_8049C4C0::isBlocked_0x4C(s32 layer, const JGeometry::TVec3f* pos) {
+bool Boulder_8049C4C0::isBlocked_0x4C(const s32 layer, const JGeometry::TVec3f* pos) {
     s32 code = getTileCollisionCode_8022461C(pos, layer);
     if (code == 3 || code == 0xE || code == 2) {
         return false;
