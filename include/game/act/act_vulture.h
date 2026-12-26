@@ -19,6 +19,8 @@ public:
     /* 0x60 */ virtual u8 checkHitByActor_0x60();
     /* 0x74 */ virtual void onHitReactionEnd_0x74();
     /* 0x88 */ virtual void calcVelocity_0x88();
+    // Inlined in updateState_0x90: on a layer with the view's flag, whether the tile below has code 2.
+    bool isAboveTile2();
     /* 0x90 */ virtual void updateState_0x90(u8 mapHit);
     /* 0x94 */ virtual void updateAnim_0x94();
 
