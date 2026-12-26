@@ -1289,7 +1289,7 @@ config.libs = [
         Object(NonMatching, "game/act_antlion_80212E3C.cpp"),
         Object(Matching, "game/act_unknown_slef_80213E00.cpp"),
         Object(Matching, "game/tu_80214244.cpp"),
-        Object(NonMatching, "game/tu_802144F0.cpp"),
+        Object(Matching, "game/tu_802144F0.cpp"),
         Object(Matching, "game/tu_802153A8.cpp"),
         Object(Matching, "game/tu_802157B8.cpp"),
         Object(NonMatching, "game/horse_race_table_80215A94.cpp"),
