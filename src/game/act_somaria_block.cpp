@@ -303,11 +303,7 @@ void CaneOfSomariaBlock_804AA9F0::draw() {
 
 // Same shape as act_bombchu's isBlocked_0x4C (the blocking tile codes as a != chain, the 0x25 /
 // 0x26 results narrowed as bytes).
-// FIXME: 96.79 %, scheduling+regalloc; behaviour clean.
-// Scheduling and register allocation only: the target copies layer to r31
-// after the field_0x245 test (pos to r29 in the prologue), ours both in the prologue (pos
-// r30, layer r29, the tile code r31).
-bool CaneOfSomariaBlock_804AA9F0::isBlocked_0x4C(s32 layer, const JGeometry::TVec3f* pos) {
+bool CaneOfSomariaBlock_804AA9F0::isBlocked_0x4C(const s32 layer, const JGeometry::TVec3f* pos) {
     if (field_0x245 != 0) {
         return false;
     }
