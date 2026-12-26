@@ -734,7 +734,7 @@ BOOL StageSelectWindow_804B1600::fn_8042EC7C() {
         } else {
             s32 n = (11 - field_0x10) * (11 - field_0x10);
             field_0x8->moveFromCentre_80402E08(0.0f, 26.0f * n / 9.0f);
-            field_0xc->mPane->setAlpha(field_0xc->field_0x28);
+            field_0xc->mPane->setAlpha(field_0xc->getAlpha());
             if (field_0x10 >= 11) {
                 field_0x8->field_0x22 = 0;
                 field_0xc->field_0x26 = 0;
@@ -748,7 +748,7 @@ BOOL StageSelectWindow_804B1600::fn_8042EC7C() {
 BOOL StageSelectWindow_804B1600::fn_8042EBEC() {
     if (field_0x12 != 0) {
         u8 done = field_0x8->animateMoveY_80402940(10, 0, 0.0f, -480.0f);
-        field_0xc->animateAlpha_80402628(10, field_0xc->field_0x28, 0);
+        field_0xc->animateAlpha_80402628(10, field_0xc->getAlpha(), 0);
         if (done == 0) {
             return false;
         }
