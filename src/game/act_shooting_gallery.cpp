@@ -460,7 +460,7 @@ void ShootingGallery_804A2B18::fn_8019F3AC() {
     }
 }
 
-// FIXME: 96.51 %, missing/extra; behaviour near.
+// FIXME: 96.56 %, missing/extra; behaviour near.
 // missing/extra: ours has 2 fewer instrs. The original stores p (0x24(r1)) before the box
 // copy is offset and reloads mPos.x/y for the addPos; ours adds in registers. Also gGameRoot_8053AAF8 and
 // 0x19660D swap r4/r5 in mRandom.get_ufloat_1(), and r29/r30 for this.
@@ -514,32 +514,29 @@ void ShootingGallery_804A2B18::fn_8019EE74() {
                 playSe_801F0D20(4);
                 return;
             }
-        }
-        break;
-    }
-
-    if (field_0x268 == 1) {
-        if (mTimers[1] != 0) {
-            if (mTimers[1] == 1) {
-                if (gGameRoot_8053AAF8->mRandom.get_ufloat_1() < 0.8f) {
-                    mDir_0x98 ^= 1;
-                    field_0x2a0 = 0.7f;
-                    if (mDir_0x98 != 0) {
-                        field_0x2a0 = -0.7f;
+            if (field_0x268 == 1 && mTimers[1] != 0) {
+                if (mTimers[1] == 1) {
+                    if (gGameRoot_8053AAF8->mRandom.get_ufloat_1() < 0.8f) {
+                        mDir_0x98 ^= 1;
+                        field_0x2a0 = 0.7f;
+                        if (mDir_0x98 != 0) {
+                            field_0x2a0 = -0.7f;
+                        }
+                    }
+                }
+            } else {
+                if (mDir_0x98 == 0) {
+                    if (mPos.x > 360.0f) {
+                        mAlive = false;
+                    }
+                } else {
+                    if (mPos.x < 150.0f) {
+                        mAlive = false;
                     }
                 }
             }
         }
-    } else {
-        if (mDir_0x98 == 0) {
-            if (mPos.x > 360.0f) {
-                mAlive = false;
-            }
-        } else {
-            if (mPos.x < 150.0f) {
-                mAlive = false;
-            }
-        }
+        break;
     }
 
     if (mTimers[0] == 0) {
