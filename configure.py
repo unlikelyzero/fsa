@@ -1564,7 +1564,7 @@ config.libs = [
         Object(NonMatching, "game/game_mode_803DAC3C.cpp"),
         Object(NonMatching, "game/adv_entry_screen_803E1668.cpp"),
         Object(NonMatching, "game/connect_screen_803F0A54.cpp"),
-        Object(NonMatching, "game/boot_loader_803FF2C4.cpp"),
+        Object(Matching, "game/boot_loader_803FF2C4.cpp"),
         Object(Matching, "game/tu_80400DC4.cpp"),
         Object(Matching, "game/dvd_mount_aram_archive_command_80401848.cpp"),
         Object(NonMatching, "game/pane_ctrl_804023D0.cpp"),
