@@ -244,7 +244,7 @@ inline s32 Boulder_8049C4C0::push(s32 pushers) {
     return dir;
 }
 
-// FIXME(shotgun): 99.86 %, missing/extra; behaviour clean.
+// FIXME: 99.97 %, only the stack slots of the vector temporaries differ; behaviour clean.
 void Boulder_8049C4C0::fn_800F555C() {
     JGeometry::TBox2f box(mPos.x - 16.0f, mPos.y - 16.0f, mPos.x + 16.0f, mPos.y + 16.0f);
     s32 anyPlayer = 0;
@@ -333,7 +333,8 @@ void Boulder_8049C4C0::fn_800F555C() {
             }
         }
         if (field_0x232 == -1 && mVel_0x3c.z == 0.0f) {
-            if (field_0x234 == 1) {
+            s32 pushDir = field_0x234;
+            if (pushDir == 1) {
                 switch (field_0x233) {
                 case 0:
                     field_0x232 = 3;
