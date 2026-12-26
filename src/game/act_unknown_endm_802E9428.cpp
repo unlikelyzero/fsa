@@ -435,10 +435,9 @@ void UnknownENDM_804AA0FC::update() {
 // Whether the focus `pos` has reached the edge of the 512 x 384 tile (the walk direction in
 // field_0x290: 0 up, 1 down, 2 left, 3 right); in the settling state (field_0x297 set) it
 // clears the flag once the edge is passed.
-// FIXME(shotgun): 98.02 %, scheduling+regalloc; behaviour clean.
 bool UnknownENDM_804AA0FC::fn_802E9884(JGeometry::TVec3f pos) {
-    s32 ry = (s32)pos.y % 384 - 30;
     s32 rx = (s32)pos.x % 512;
+    s32 ry = (s32)pos.y % 384 - 30;
     if (field_0x297 == 0) {
         u8 dir = *field_0x290;
         if (dir == 0xFF) {
@@ -498,9 +497,9 @@ bool UnknownENDM_804AA0FC::fn_802E9884(JGeometry::TVec3f pos) {
             break;
         }
         }
-    }
-    if (field_0x297 == 0) {
-        getGameView_802D6A9C()->fn_802D9CB0();
+        if (field_0x297 == 0) {
+            getGameView_802D6A9C()->fn_802D9CB0();
+        }
     }
     return false;
 }
