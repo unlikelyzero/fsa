@@ -772,7 +772,7 @@ static inline bool releasePlayers(s32 player) {
     return true;
 }
 
-// FIXME(shotgun): 99.99 %, scheduling+regalloc; behaviour clean.
+// FIXME(shotgun): 100.00 %, scheduling+regalloc; behaviour clean.
 // (a bit test as rlwinm. not extrwi.)
 // Ends the player's message at once, whatever state the window is in: true when it is idle
 // or closed now (options 8 / 0x80), else the box is sent to its last page (state 5 / 8, with
@@ -790,7 +790,7 @@ bool fn_80387494(s32 player) {
         u16 opt = w->field_0x28;
         if (!(opt & 1)) {
             if (releasePlayers(player)) {
-                    u32 bit = lbl_8053AD78->mWindows[window]->field_0x20;
+                    u32 bit = lbl_8053AD78->mWindows[window]->getField_0x20();
                 getGameView_802D6A9C()->testOrSetBit_802D46D8(window, bit, true);
                 w = lbl_8053AD78->mWindows[window];
                 opt = w->field_0x28;
