@@ -217,7 +217,7 @@ static void updateSandHole(Warp_804A6DC8* self);
 // 0x80227F50. Every frame: tracks whether a player is near (the sand shake), lets the kind-0x20 warp
 // swallow a player with a drawn box, then pushes the actors lying on the pad (per kind) to the
 // warp's destination (field_0x238) or nudges their velocity.
-// FIXME(shotgun): 95.94 %, missing/extra; behaviour clean.
+// FIXME(shotgun): 98.17 %, missing/extra; behaviour clean.
 void Warp_804A6DC8::update() {
     // 'NULL'-ended actor id lists, addressed off one base (0x8046ABE8, +0x38, +0x44): the pushed
     // actors, then two lists chosen by kind.
@@ -447,12 +447,12 @@ static void updateSandHole(Warp_804A6DC8* self) {
         if (fn_802373EC(i) == 1 && fn_8023A51C(i)) {
             JGeometry::TVec3f pos = *fn_8023A478(i);
             if (__fabsf(self->mPos.x - pos.x) < 64.0f && __fabsf(self->mPos.y - pos.y) < 64.0f) {
-                gBgRewrite_8053AC98->fn_802A3948(&JGeometry::TVec3f(self->mPos.x - 8.0f, self->mPos.y - 8.0f, 0.0f), i, self->mLayer_0x4, 0xC);
-                gBgRewrite_8053AC98->fn_802A3948(&JGeometry::TVec3f(self->mPos.x + 8.0f, self->mPos.y - 8.0f, 0.0f), i, self->mLayer_0x4, 0xC);
-                gBgRewrite_8053AC98->fn_802A3948(&JGeometry::TVec3f(self->mPos.x - 8.0f, self->mPos.y + 8.0f, 0.0f), i, self->mLayer_0x4, 0xC);
-                gBgRewrite_8053AC98->fn_802A3948(&JGeometry::TVec3f(self->mPos.x + 8.0f, self->mPos.y + 8.0f, 0.0f), i, self->mLayer_0x4, 0xC);
+                gBgRewrite_8053AC98->fn_802A3948(&JGeometry::TVec3f(self->mPos.x - 8.0f, self->mPos.y - 8.0f, 0.0f), i, self->getField_0x4(), 0xC);
+                gBgRewrite_8053AC98->fn_802A3948(&JGeometry::TVec3f(self->mPos.x + 8.0f, self->mPos.y - 8.0f, 0.0f), i, self->getField_0x4(), 0xC);
+                gBgRewrite_8053AC98->fn_802A3948(&JGeometry::TVec3f(self->mPos.x - 8.0f, self->mPos.y + 8.0f, 0.0f), i, self->getField_0x4(), 0xC);
+                gBgRewrite_8053AC98->fn_802A3948(&JGeometry::TVec3f(self->mPos.x + 8.0f, self->mPos.y + 8.0f, 0.0f), i, self->getField_0x4(), 0xC);
                 if (self->field_0x255 == 0) {
-                    spawnEmitter_8013CC50(self->mLayer_0x4, &self->mPos, 0x3E3, 0, -2, NULL, NULL, true, 1.0f);
+                    spawnEmitter_8013CC50(self->getField_0x4(), &self->mPos, 0x3E3, 0, -2, NULL, NULL, true, 1.0f);
                     self->field_0x255 = 1;
                 }
                 break;
