@@ -161,9 +161,7 @@ void BgRewrite_804A7C98::writeTileMarkView_802A3884(const JGeometry::TVec3f* pos
     writeTileMarkView(pos, layer, tile, false);
 }
 
-// FIXME: 97.69 %, different; behaviour near.
-// As fn_802A3948: only the clrlwi r6, r31, 16 on tile is missing.
-void BgRewrite_804A7C98::writeTile_802A381C(const JGeometry::TVec3f* pos, s32 layer, u16 tile) {
+void BgRewrite_804A7C98::writeTile_802A381C(const JGeometry::TVec3f* pos, const s32 layer, const u16 tile) {
     JGeometry::TVec2f p(pos->x, pos->y);
     s32 cell = getCellIndex_80226BC4(&p, layer & 0xFE);
     gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, cell, tile);
@@ -1398,69 +1396,57 @@ void BgRewrite_804A7C98::writeFourTiles_8029DD50(s32 layer, s32 cell, s32 vertic
     }
 }
 
-// FIXME(shotgun): 93.07 %, missing/extra; behaviour drift.
-// (register copies of layer / cell)
-void BgRewrite_804A7C98::writeTileRun_8029DB2C(s32 layer, s32 cell, s32 vertical, u16 a, u16 b, u16 c, u16 d, u16 e, u16 f) {
-    s32 pos = cell;
+// The cell below `cell`, across the 16-row block boundary.
+static inline s32 cellBelow(s32 cell) {
+    s32 below = cell + 0x10;
+    if ((cell & 0x100) != (below & 0x100)) {
+        below = cell + 0x110;
+    }
+    return below;
+}
+
+// FIXME: 99.74 %, regalloc-only; behaviour clean.
+void BgRewrite_804A7C98::writeTileRun_8029DB2C(const s32 layer, s32 cell, const s32 vertical, const u16 a, const u16 b,
+                                               const u16 c, const u16 d, const u16 e, const u16 f) {
     if (vertical == 0) {
-        gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, pos, a);
-        pos++;
-        if ((pos & 0xF) == 0) {
-            pos += 0xF0;
+        gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, cell, a);
+        cell++;
+        if ((cell & 0xF) == 0) {
+            cell += 0xF0;
         }
-        gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, pos, b);
-        pos++;
-        if ((pos & 0xF) == 0) {
-            pos += 0xF0;
+        gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, cell, b);
+        cell++;
+        if ((cell & 0xF) == 0) {
+            cell += 0xF0;
         }
-        gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, pos, c);
-        pos++;
-        if ((pos & 0xF) == 0) {
-            pos += 0xF0;
+        gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, cell, c);
+        cell++;
+        if ((cell & 0xF) == 0) {
+            cell += 0xF0;
         }
-        gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, pos, d);
-        pos++;
-        if ((pos & 0xF) == 0) {
-            pos += 0xF0;
+        gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, cell, d);
+        cell++;
+        if ((cell & 0xF) == 0) {
+            cell += 0xF0;
         }
-        gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, pos, e);
-        pos++;
-        if ((pos & 0xF) == 0) {
-            pos += 0xF0;
+        gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, cell, e);
+        cell++;
+        if ((cell & 0xF) == 0) {
+            cell += 0xF0;
         }
-        gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, pos, f);
+        gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, cell, f);
     } else {
-        gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, pos, a);
-        s32 below0 = pos + 0x10;
-        if ((pos & 0x100) != (below0 & 0x100)) {
-            below0 = pos + 0x110;
-        }
-        pos = below0;
-        gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, pos, b);
-        s32 below1 = pos + 0x10;
-        if ((pos & 0x100) != (below1 & 0x100)) {
-            below1 = pos + 0x110;
-        }
-        pos = below1;
-        gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, pos, c);
-        s32 below2 = pos + 0x10;
-        if ((pos & 0x100) != (below2 & 0x100)) {
-            below2 = pos + 0x110;
-        }
-        pos = below2;
-        gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, pos, d);
-        s32 below3 = pos + 0x10;
-        if ((pos & 0x100) != (below3 & 0x100)) {
-            below3 = pos + 0x110;
-        }
-        pos = below3;
-        gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, pos, e);
-        s32 below4 = pos + 0x10;
-        if ((pos & 0x100) != (below4 & 0x100)) {
-            below4 = pos + 0x110;
-        }
-        pos = below4;
-        gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, pos, f);
+        gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, cell, a);
+        cell = cellBelow(cell);
+        gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, cell, b);
+        cell = cellBelow(cell);
+        gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, cell, c);
+        cell = cellBelow(cell);
+        gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, cell, d);
+        cell = cellBelow(cell);
+        gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, cell, e);
+        cell = cellBelow(cell);
+        gGameRoot2_8053AB10->field_0x20->setTile_802F9974(layer, cell, f);
     }
 }
 
