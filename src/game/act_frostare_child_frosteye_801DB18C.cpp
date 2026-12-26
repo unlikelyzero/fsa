@@ -265,8 +265,6 @@ void FrostareChildFrosteye_804A4EE8::updateBehavior_0x9C(u8 mapHit) {
     setEmitterPos_8013CB44(field_0x2e4, &mPos, 1, 0, true);
 }
 
-// FIXME: 99.07 %, regalloc-only; behaviour clean.
-// FIXME(shotgun): remaining diff is instruction scheduling and registers only.
 void FrostareChildFrosteye_804A4EE8::calcVelocity_0x88() {
     if (field_0x2b4 != 0.0f) {
         if (mState == 0) {
@@ -292,9 +290,9 @@ void FrostareChildFrosteye_804A4EE8::calcVelocity_0x88() {
         mVel_0x3c.set(field_0x2b4, field_0x2b8, 0.0f);
         return;
     }
-    f32 sinv = JMath::sincosTable_.sinShort(mAngle) * mRadius;
-    f32 cosv = JMath::sincosTable_.cosShort(mAngle) * mRadius;
-    mVel_0x3c.set(mSearchPos.x + sinv - mPos.x, mSearchPos.y + cosv - mPos.y, 0.0f);
+    JGeometry::TVec2f offset(JMath::sincosTable_.sinShort(mAngle), JMath::sincosTable_.cosShort(mAngle));
+    offset.scale(mRadius);
+    mVel_0x3c.set(mSearchPos.x + offset.x - mPos.x, mSearchPos.y + offset.y - mPos.y, 0.0f);
 }
 
 u8 FrostareChildFrosteye_804A4EE8::attackPlayers_0x68() {
