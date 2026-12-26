@@ -912,8 +912,7 @@ void StoneArrghus_8049C718::update() {
     fn_800FA6B0();
 }
 
-// FIXME(shotgun): 91.96 %, scheduling+regalloc; behaviour clean.
-bool StoneArrghus_8049C718::isBlocked_0x4C(s32 layer, const JGeometry::TVec3f* pos) {
+bool StoneArrghus_8049C718::isBlocked_0x4C(const s32 layer, const JGeometry::TVec3f* pos) {
     s32 kind = getTileCollisionCode_8022461C(pos, layer);
     if (kind == 3 || kind == 14 || kind == 2) {
         return false;
