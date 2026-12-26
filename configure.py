@@ -1304,7 +1304,7 @@ config.libs = [
         Object(Matching, "game/wander_steer_timer_8021B904.cpp"),
         Object(Matching, "game/tu_8021BCBC.cpp"),
         Object(Matching, "game/tu_8021BFA8.cpp"),
-        Object(NonMatching, "game/flying_pieces_8021C2B4.cpp"),
+        Object(Matching, "game/flying_pieces_8021C2B4.cpp"),
         Object(Matching, "game/frame_count_seq_8021C848.cpp"),
         Object(Matching, "game/act_shadow_link_2_8021CDE4.cpp"),
         Object(Matching, "game/act_fireball_generator.cpp"),
