@@ -364,7 +364,7 @@ f32 WarningWindow_804B1634::fn_80430368(u8 noun, s32 count, char* out) {
     return 0.0f;
 }
 
-// FIXME(shotgun): 99.20 %, scheduling+regalloc; behaviour clean.
+// FIXME(shotgun): 99.27 %, scheduling+regalloc; behaviour clean.
 // WarningWindow_804B1634
 void WarningWindow_804B1634::fn_8042F6DC() {
     f32 w = field_0xb8[0] + 48.0f;
@@ -485,11 +485,11 @@ void WarningWindow_804B1634::fn_8042F6DC() {
         f32 height1 = field_0x8->search(0x0050776375723031ull)->getHeight();
         J2DPane* cur1 = field_0x8->search(0x0050776375723031ull);
         field_0x8->search(0x0050776375723031ull)
-            ->rotate(cur1->getWidth() / 2.0f, height1 / 2.0f, J2DROTATE_Z, lbl_80543AE8[field_0xeb]);
+            ->rotate(cur1->getWidth() * 0.5f, height1 * 0.5f, J2DROTATE_Z, lbl_80543AE8[field_0xeb]);
         f32 height2 = field_0x8->search(0x0050776375723032ull)->getHeight();
         J2DPane* cur2 = field_0x8->search(0x0050776375723032ull);
         field_0x8->search(0x0050776375723032ull)
-            ->rotate(cur2->getWidth() / 2.0f, height2 / 2.0f, J2DROTATE_Z, lbl_80543AF0[field_0xeb]);
+            ->rotate(cur2->getWidth() * 0.5f, height2 * 0.5f, J2DROTATE_Z, lbl_80543AF0[field_0xeb]);
     }
 }
 
