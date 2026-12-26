@@ -120,9 +120,7 @@ static inline void spawnHitEffect(s32 layer, const JGeometry::TVec3f* pos) {
     }
 }
 
-// Remaining: register order of layer/pos and the ids constants come from sdata2 in the original.
-// FIXME: 98.30 %, scheduling+regalloc + reloc-name; behaviour clean.
-bool SlingshotSeed_804AB3A8::isBlocked_0x4C(s32 layer, const JGeometry::TVec3f* pos) {
+bool SlingshotSeed_804AB3A8::isBlocked_0x4C(const s32 layer, const JGeometry::TVec3f* pos) {
     u32 ids[2] = {'TOMI', ACTOR_NULL};
     s32 serial = mSerial;
     CollisionBoxes_8020D58C* boxes = fn_8020D58C();
