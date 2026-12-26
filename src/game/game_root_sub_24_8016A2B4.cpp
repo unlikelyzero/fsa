@@ -241,7 +241,7 @@ void cls_8016ED88::fn_8016ED88() {
 }
 
 // Still differs: the stack slots of the first two zero vectors are swapped.
-// FIXME: 99.87 %, scheduling+regalloc; behaviour clean.
+// FIXME: 99.93 %, scheduling+regalloc; behaviour clean.
 void GameRootSub24_8016A3AC::fn_8016DE30() {
     if (isGameModeSet()) {
         if (field_0x1d2) {
@@ -290,16 +290,17 @@ void GameRootSub24_8016A3AC::fn_8016DE30() {
         }
 
         if (field_0x1c4 && (getGameView_802D6A9C()->isInTransition_802DCD0C() || !field_0x1bc)) {
-            TileMap_804AA858* map = gGameRoot2_8053AB10->field_0x20;
             Camera_804AA9E4* camera = gGameRoot2_8053AB10->field_0x24;
+            TileMap_804AA858* map = gGameRoot2_8053AB10->field_0x20;
             f32 camX = -camera->mViewMtx_0x4[0][3];
             f32 camY = -camera->mViewMtx_0x4[1][3];
             f32 halfX = 0.5f * camX;
             f32 halfY = 0.5f * camY;
-            f32 width = 8.0f * map->mHeightGridCellsX_0x2380;
-            f32 height = 8.0f * map->mHeightGridCellsY_0x2384;
-            JGeometry::TVec3f pos(width * (s32)(halfX / width) + (camX - halfX),
-                                  height * (s32)(halfY / height) + (camY - halfY), 0.0f);
+            JGeometry::TVec2f size;
+            size.x = 8.0f * map->mHeightGridCellsX_0x2380;
+            size.y = 8.0f * map->mHeightGridCellsY_0x2384;
+            JGeometry::TVec3f pos(size.x * (s32)(halfX / size.x) + (camX - halfX),
+                                  size.y * (s32)(halfY / size.y) + (camY - halfY), 0.0f);
             if (field_0x138 != NULL) {
                 setEmitterPos_8013CB44(field_0x138, &pos, -1, 0, true);
             } else {
