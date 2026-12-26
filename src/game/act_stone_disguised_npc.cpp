@@ -7,16 +7,6 @@
 #include "game/Vec2Ops.h"
 #include "game/act/act_stone_disguised_npc.h"
 
-static inline void normalize(JGeometry::TVec2f& v) {
-    f32 sq = v.x * v.x + v.y * v.y;
-    if (sq <= 32.0f * FLT_EPSILON) {
-        return;
-    }
-    f32 norm = JGeometry::TUtil<f32>::inv_sqrt(sq);
-    v.x *= norm;
-    v.y *= norm;
-}
-
 void NPCDisguisedAsAStone_804A8750::init() {
     mBox.set(-40.0f, -40.0f, 40.0f, 40.0f);
     mMapBox_0x80.set(-2.0f, -2.0f, 2.0f, 2.0f);
@@ -78,7 +68,7 @@ void NPCDisguisedAsAStone_804A8750::update() {
     case 3: {
         JGeometry::TVec3f* target = getPlayerPos_8023E724(field_0x24c);
         JGeometry::TVec2f dir = xy(*target) - xy(mPos);
-        normalize(dir);
+        dir.normalize();
         field_0x234 = dir.x * field_0x244;
         field_0x238 = dir.y * field_0x244;
         addCalc2_801F71A4(&mVel_0x3c.x, field_0x234, 0.3f, field_0x240);
