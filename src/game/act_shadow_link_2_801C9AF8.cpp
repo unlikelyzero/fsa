@@ -354,7 +354,9 @@ u8 ShadowLink2_804A43E8::attackPlayers_0x68() {
     return ret;
 }
 
-bool ShadowLink2_804A43E8::fn_801CA0F8() {
+// FIXME: 99.37 %, missing/extra; behaviour clean. The original returns hit without the mask that
+// the u8 return type of EnemyBase's slot 0x60 adds: the slot is probably bool.
+u8 ShadowLink2_804A43E8::checkHitByActor_0x60() {
     if (mBox.f.x - mBox.i.x <= 0.0f || mBox.f.y - mBox.i.y <= 0.0f || fn_801C53C4()) {
         return false;
     }

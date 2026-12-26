@@ -25,6 +25,8 @@ public:
     /* 0x0C */ virtual void init();
     /* 0x74 */ virtual void onHitReactionEnd_0x74();
     /* 0x88 */ virtual void calcVelocity_0x88();
+    // Inlined in updateState_0x90: back to the last position, then 8 units toward field_0x32c.
+    void stepOutOfWall();
     /* 0x90 */ virtual void updateState_0x90(u8 mapHit);
     /* 0x98 */ virtual void move_0x98();
     /* 0x9C */ virtual void updateBehavior_0x9C(u8 mapHit);
@@ -170,8 +172,8 @@ public:
     bool fn_801CAEF4(const JGeometry::TVec3f* pos, s32 layer);
     // game/act_shadow_link_2_801C9AF8.cpp (0x801CA0F8): hits the actor overlapping this one
     // (findOverlappingActor_801F82CC) with takeHit_801F37AC unless it is 'SWBM' or 'FLME'; true if it hit.
-    bool fn_801CA0F8();
     /* 0x5C */ virtual u8 checkHitByPlayer_0x5C();
+    /* 0x60 */ virtual u8 checkHitByActor_0x60();
     /* 0x68 */ virtual u8 attackPlayers_0x68();
     /* 0x58 */ virtual bool vfunc_0x58();
     /* 0x64 */ virtual u8 sweepMap_0x64();
