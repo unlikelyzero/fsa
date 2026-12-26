@@ -1212,7 +1212,7 @@ config.libs = [
         Object(NonMatching, "game/act_princess_zelda_spawner_escape_801B27DC.cpp"),
         Object(NonMatching, "game/act_princess_zelda_motion_spawner.cpp"),
         Object(NonMatching, "game/act_tingles_tower_warp_801B4D0C.cpp"),
-        Object(NonMatching, "game/act_tingle_wallet.cpp"),
+        Object(Matching, "game/act_tingle_wallet.cpp"),
         Object(NonMatching, "game/act_goal_warp_801B6C50.cpp"),
         Object(NonMatching, "game/act_rope.cpp"),
         Object(NonMatching, "game/act_terrorpin.cpp"),
