@@ -346,7 +346,7 @@ void CollectScreen_804B1D58::fn_804522C8() {
 // Steps the screen's states (field_0xfa): slides the tabs and data panes in and out, moves the
 // cursor between the three tabs, runs the yes/no window, plays the two row-clear sequences;
 // then blinks 'Pswbli' / 'Pcul01', runs the animations and keeps the emitters on their panes.
-// FIXME: 98.99 %, missing/extra; behaviour drift.
+// FIXME: 99.01 %, missing/extra; behaviour drift.
 s32 CollectScreen_804B1D58::fn_8044F680() {
     field_0x184 = 9;
     s16 start = lbl_8050DB0C.field_0x4c[(0x238 - 0x4C) / 2];
@@ -900,8 +900,8 @@ s32 CollectScreen_804B1D58::fn_8044F680() {
             f32 w = mScreen->search(lbl_804911D8[field_0x138])->getWidth();
             JGeometry::TVec3f pos;
             fn_80178EB8(field_0xa4[i], fn_80453874(&pos,
-                            w * 0.5f + (mScreen->search('Ndata06')->getBounds()->i.x + mScreen->search(lbl_804911D8[field_0x138])->getBounds()->i.x),
-                            h * 0.5f + (mScreen->search('Ndata06')->getBounds()->i.y + mScreen->search(lbl_804911D8[field_0x138])->getBounds()->i.y),
+                            w / 2.0f + (mScreen->search('Ndata06')->getBounds()->i.x + mScreen->search(lbl_804911D8[field_0x138])->getBounds()->i.x),
+                            h / 2.0f + (mScreen->search('Ndata06')->getBounds()->i.y + mScreen->search(lbl_804911D8[field_0x138])->getBounds()->i.y),
                             0.0f));
         }
         if (field_0xc0[i] != NULL) {
@@ -909,9 +909,9 @@ s32 CollectScreen_804B1D58::fn_8044F680() {
             f32 w = mScreen->search(lbl_80491230[field_0x138])->getWidth();
             JGeometry::TVec3f pos;
             fn_80178EB8(field_0xc0[i], fn_80453874(&pos,
-                            w * 0.5f + (mScreen->search(lbl_80491230[field_0x138])->getBounds()->i.x +
+                            w / 2.0f + (mScreen->search(lbl_80491230[field_0x138])->getBounds()->i.x +
                                         (mScreen->search('Ndataj01')->getBounds()->i.x + mScreen->search(lbl_80491210[field_0x138])->getBounds()->i.x)),
-                            h * 0.5f + (mScreen->search(lbl_80491230[field_0x138])->getBounds()->i.y +
+                            h / 2.0f + (mScreen->search(lbl_80491230[field_0x138])->getBounds()->i.y +
                                         (mScreen->search('Ndataj01')->getBounds()->i.y + mScreen->search(lbl_80491210[field_0x138])->getBounds()->i.y)),
                             0.0f));
         }
@@ -923,8 +923,8 @@ s32 CollectScreen_804B1D58::fn_8044F680() {
             f32 w = mScreen->search(lbl_804911D8[i])->getWidth();
             JGeometry::TVec3f pos;
             fn_80178EB8(field_0x88[i], fn_80453874(&pos,
-                            w * 0.5f + (mScreen->search('Ndata06')->getBounds()->i.x + mScreen->search(lbl_804911D8[i])->getBounds()->i.x),
-                            h * 0.5f + (mScreen->search('Ndata06')->getBounds()->i.y + mScreen->search(lbl_804911D8[i])->getBounds()->i.y),
+                            w / 2.0f + (mScreen->search('Ndata06')->getBounds()->i.x + mScreen->search(lbl_804911D8[i])->getBounds()->i.x),
+                            h / 2.0f + (mScreen->search('Ndata06')->getBounds()->i.y + mScreen->search(lbl_804911D8[i])->getBounds()->i.y),
                             0.0f));
             field_0x88[i]->setGlobalAlpha(mScreen->search(lbl_80491168[i])->getAlpha());
         }
@@ -933,8 +933,8 @@ s32 CollectScreen_804B1D58::fn_8044F680() {
             f32 w = mScreen->search(lbl_804911D8[i])->getWidth();
             JGeometry::TVec3f pos;
             fn_80178EB8(field_0x6c[i], fn_80453874(&pos,
-                            w * 0.5f + (mScreen->search('Ndata06')->getBounds()->i.x + mScreen->search(lbl_804911D8[i])->getBounds()->i.x),
-                            h * 0.5f + (mScreen->search('Ndata06')->getBounds()->i.y + mScreen->search(lbl_804911D8[i])->getBounds()->i.y),
+                            w / 2.0f + (mScreen->search('Ndata06')->getBounds()->i.x + mScreen->search(lbl_804911D8[i])->getBounds()->i.x),
+                            h / 2.0f + (mScreen->search('Ndata06')->getBounds()->i.y + mScreen->search(lbl_804911D8[i])->getBounds()->i.y),
                             0.0f));
             field_0x6c[i]->setGlobalAlpha(mScreen->search(lbl_80491168[i])->getAlpha());
         }
@@ -946,9 +946,9 @@ s32 CollectScreen_804B1D58::fn_8044F680() {
             f32 w = mScreen->search(lbl_80491230[i])->getWidth();
             JGeometry::TVec3f pos;
             fn_80178EB8(field_0xb0[i], fn_80453874(&pos,
-                            w * 0.5f + (mScreen->search(lbl_80491230[i])->getBounds()->i.x +
+                            w / 2.0f + (mScreen->search(lbl_80491230[i])->getBounds()->i.x +
                                         (mScreen->search('Ndataj01')->getBounds()->i.x + mScreen->search(lbl_80491210[i])->getBounds()->i.x)),
-                            h * 0.5f + (mScreen->search(lbl_80491230[i])->getBounds()->i.y +
+                            h / 2.0f + (mScreen->search(lbl_80491230[i])->getBounds()->i.y +
                                         (mScreen->search('Ndataj01')->getBounds()->i.y + mScreen->search(lbl_80491210[i])->getBounds()->i.y)),
                             0.0f));
             field_0xb0[i]->setGlobalAlpha(mScreen->search(lbl_80491230[i])->getAlpha());
