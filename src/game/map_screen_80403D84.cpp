@@ -2375,9 +2375,6 @@ void MapScreen_804B1288::fn_80409330() {
     }
 }
 
-// FIXME: 99.60 %, scheduling+regalloc; behaviour clean.
-// scheduling+regalloc: for each rotate call the original loads field_0x1c
-// before field_0x18 and multiplies the height first; ours does the width first.
 void MapScreen_804B1288::fn_80409014() {
     field_0x422++;
     if (field_0x422 >= 15) {
@@ -2402,22 +2399,22 @@ void MapScreen_804B1288::fn_80409014() {
     if (mStickAnimTimer_0x420 < 45) {
         f32 t = (mStickAnimTimer_0x420 * mStickAnimTimer_0x420) / 2025.0f;
         picture->setBlendRatio(1.0f - t, t, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-        picture->rotate(field_0x23c->field_0x18 * 0.5f, field_0x23c->getHeight() * 0.5f, J2DROTATE_Z, 90.0f);
+        picture->rotate(field_0x23c->getWidth() / 2.0f, field_0x23c->getHeight() / 2.0f, J2DROTATE_Z, 90.0f);
     } else if (mStickAnimTimer_0x420 < 90) {
         s32 n = mStickAnimTimer_0x420 - 45;
         f32 t = (n * n) / 2025.0f;
         picture->setBlendRatio(t, 1.0f - t, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-        picture->rotate(field_0x23c->field_0x18 * 0.5f, field_0x23c->getHeight() * 0.5f, J2DROTATE_Z, 90.0f);
+        picture->rotate(field_0x23c->getWidth() / 2.0f, field_0x23c->getHeight() / 2.0f, J2DROTATE_Z, 90.0f);
     } else if (mStickAnimTimer_0x420 < 135) {
         s32 n = mStickAnimTimer_0x420 - 90;
         f32 t = (n * n) / 2025.0f;
         picture->setBlendRatio(1.0f - t, t, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-        picture->rotate(field_0x23c->field_0x18 * 0.5f, field_0x23c->getHeight() * 0.5f, J2DROTATE_Z, 270.0f);
+        picture->rotate(field_0x23c->getWidth() / 2.0f, field_0x23c->getHeight() / 2.0f, J2DROTATE_Z, 270.0f);
     } else {
         s32 n = mStickAnimTimer_0x420 - 135;
         f32 t = (n * n) / 2025.0f;
         picture->setBlendRatio(t, 1.0f - t, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-        picture->rotate(field_0x23c->field_0x18 * 0.5f, field_0x23c->getHeight() * 0.5f, J2DROTATE_Z, 270.0f);
+        picture->rotate(field_0x23c->getWidth() / 2.0f, field_0x23c->getHeight() / 2.0f, J2DROTATE_Z, 270.0f);
     }
 }
 
