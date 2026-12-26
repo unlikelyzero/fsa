@@ -41,11 +41,12 @@ void ForceGemRain_804A8010::init() {
     }
 }
 
-// FIXME: 98.47 %, different + reloc-name; behaviour near.
+// FIXME: 98.48 %, different + reloc-name; behaviour near.
 // FIXME: the angle loop's setup (the original copies i's zero into a second register with mr) and
 // the order of the 32.0f circle's pos.set differ; also registers and literal names.
 void ForceGemRain_804A8010::update() {
     f32 twoRange;
+    s32 i;
     s32 layer = mLayer_0x4;
     GameView_804A9950* view = getGameView_802D6A9C();
     JGeometry::TBox2f* box = (layer < 8) ? &view->mVisibleBox : &view->field_0xdc;
@@ -289,7 +290,7 @@ void ForceGemRain_804A8010::update() {
         if (field_0x23c < field_0x240) {
             break;
         }
-        for (s32 i = 0; i < field_0x234; i++) {
+        for (i = 0; i < field_0x234; i++) {
             pos.x = mPos.x;
             pos.y = mPos.y;
             pos.z = mPos.z;
