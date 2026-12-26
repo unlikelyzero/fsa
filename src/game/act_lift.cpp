@@ -65,10 +65,10 @@ void Lift_804A6F6C::init() {
     }
 }
 
-// FIXME(shotgun): 84.92 %, missing/extra; behaviour drift.
+// FIXME(shotgun): 89.55 %, missing/extra; behaviour drift.
 // the player-position vector arithmetic, the atan2 argument order and the tile-index math are scheduled differently
 bool Lift_804A6F6C::fn_802565BC(s32 index) {
-    if (mLayer_0x4 != getPlayerLayer_8023DE58(index)) {
+    if (getField_0x4() != getPlayerLayer_8023DE58(index)) {
         return false;
     }
     for (s32 i = 0; i < 8; i++) {
@@ -81,7 +81,8 @@ bool Lift_804A6F6C::fn_802565BC(s32 index) {
         f32 len = JGeometry::TUtil<f32>::sqrt(p.x * p.x + p.y * p.y);
         p.set(len * JMath::sincosTable_.cosShort(angle), len * JMath::sincosTable_.sinShort(angle), 0.0f);
         bool inside = false;
-        if (p.x >= mBox.i.x && p.y >= mBox.i.y && p.x < mBox.f.x && p.y < mBox.f.y) {
+        JGeometry::TBox2f box(mBox);
+        if (p.x >= box.i.x && p.y >= box.i.y && p.x < box.f.x && p.y < box.f.y) {
             inside = true;
         }
         if (inside) {
