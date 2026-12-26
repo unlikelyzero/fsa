@@ -168,6 +168,7 @@ inline void GameView_804A9950::clearScreenBits() {
 // (no out-of-line copy). Clears the screen masks (fn_802DEE2C), the per-screen layer
 // masks, the layer slot lists and the per-screen bit tables.
 inline void GameView_804A9950::clearStageTables() {
+    int k;
     fn_802DEE2C();
     for (int row = 0; row < 10; row++) {
         for (int col = 0; col < 10; col++) {
@@ -181,7 +182,7 @@ inline void GameView_804A9950::clearStageTables() {
             getGameView_802D6A9C()->field_0x2948[layer][i] = 0;
         }
     }
-    for (int k = 0; k < 4; k++) {
+    for (k = 0; k < 4; k++) {
         for (int i = 0; i < 0x80; i++) {
             getGameView_802D6A9C()->field_0x2d48[k][i] = 0;
         }
@@ -476,7 +477,7 @@ GameView_804A9950::GameView_804A9950() {
 
 GameView_804A9950::~GameView_804A9950() {}
 
-// FIXME: 99.08 %, regalloc-only; behaviour clean.
+// FIXME: 99.36 %, regalloc-only; behaviour clean.
 // Regalloc only: clearStageTables' first loop (zero and row counters swapped, as
 // resetStage_802DA8DC) and the registers around the four save-file flag tests. The flags
 // are tested directly: through isStageFlagSet the bit-12 test becomes extrwi. where the
@@ -738,7 +739,7 @@ u8 GameView_804A9950::isInTransition_802DCD0C() {
     return gGameRoot2_8053AB10->field_0x24->mInTransition_0x1e8;
 }
 
-// FIXME: 98.81 %, missing/extra; behaviour clean.
+// FIXME: 99.06 %, missing/extra; behaviour clean.
 // Structurally close, one instruction: regalloc in clearStageTables' first loop
 // (as resetStage_802DA8DC; the target copies its zero with two mr, ours one li), clearScreenState's
 // bit-table loop as in fn_802DB6F0, and fn_802D7970's inlined view in r3 / value in r4
@@ -881,7 +882,7 @@ void GameView_804A9950::fn_802DB6F0() {
     }
 }
 
-// FIXME: 98.63 %, different; behaviour clean.
+// FIXME: 98.91 %, different; behaviour clean.
 // Structurally close: regalloc in clearStageTables' first loop (the target's
 // zero and row counters are r3 / r4, ours r4 / r3, as in restartStage_802DBD60 and vfunc_0xC) and one
 // instruction in clearScreenState's bit-table loop (the target copies the 0 with mr r8, r0
