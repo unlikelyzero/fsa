@@ -17,8 +17,17 @@ FireBarManager_804A3F90::FireBarManager_804A3F90() {
     mTangent = 0;
 }
 
+static inline s32 clampInt(s32 value, s32 min, s32 max) {
+    if (value > max) {
+        value = max;
+    } else if (value < min) {
+        value = min;
+    }
+    return value;
+}
+
 // Same instructions; saved registers are numbered differently.
-// FIXME: 99.45 %, regalloc-only; behaviour clean.
+// FIXME: 99.53 %, regalloc-only; behaviour clean.
 void FireBarManager_804A3F90::init() {
     EnemyBase_804A4808::init();
     if (!((mSpawnParam_0x90 >> 17) & 1)) {
@@ -26,20 +35,11 @@ void FireBarManager_804A3F90::init() {
     }
     mFlag = (mSpawnParam_0x90 >> 31) ^ 1;
     mFlagBit = (mSpawnParam_0x90 >> 26) & 0x1F;
-    s32 speedSel = (mSpawnParam_0x90 >> 24) & 3;
-    if (speedSel > 2) {
-        speedSel = 2;
-    } else if (speedSel < 0) {
-        speedSel = 0;
-    }
+    s32 speedSel = clampInt((mSpawnParam_0x90 >> 24) & 3, 0, 2);
     mStep = ((mSpawnParam_0x90 >> 20) & 0xF) + 1;
     s32 dir = (mSpawnParam_0x90 >> 8) & 0xFF;
     bool forward = (mSpawnParam_0x90 >> 16) & 1;
-    if (dir > 3) {
-        dir = 3;
-    } else if (dir < 0) {
-        dir = 0;
-    }
+    dir = clampInt(dir, 0, 3);
     s32 count = mSpawnParam_0x90 & 0xFF;
     if (count > 16) {
         count = 16;
