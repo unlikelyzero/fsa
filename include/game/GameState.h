@@ -313,6 +313,9 @@ public:
     f32 getY() const { return field_0xc; }
     f32 getWidth() const { return field_0x18; }
     f32 getHeight() const { return field_0x1c; }
+    f32 getCentreX() const { return field_0x10; }
+    f32 getCentreY() const { return field_0x14; }
+    u8 getAlpha() const { return field_0x28; }
     // Inlined setters (MapScreen_804B1288::fn_804049DC / fn_80404648: one 0 shared by
     // every store up to the end of the route-pane loop).
     void setField_0x20(s16 value) { field_0x20 = value; }
