@@ -1538,8 +1538,6 @@ void Player_804A6F38::fn_8025A9C0() {
     field_0xb8c = 0;
 }
 
-// regalloc-only: the box's f.x / f.y take their fadds operands the other way
-// round in cases 0 and 2.
 // State 0x44 (item 6 below level 2; enter fn_8025A9C0, exit fn_8025A0B0): the Fire Rod
 // flame of state 0x45 without the Somaria block. Frame 11 holds while the button is held
 // (0xB84): the player walks at 1.125 with the 28-frame walk cycle (lbl_8046B150), a 'FIRE'
@@ -1548,7 +1546,6 @@ void Player_804A6F38::fn_8025A9C0() {
 // turn to the facing. Letting go stops them and, when no flame is out and no 'FIRE' of
 // field_0xb1c is alive, places one 8 in front (argument 0x1000 | facing << 4 | player)
 // into the first free slot of field_0xb1c (its layer in field_0xb5c, field_0xb78 set).
-// FIXME: 99.96 %, regalloc-only; behaviour clean.
 void Player_804A6F38::fn_8025A15C() {
     if (field_0xb8c > 0) {
         field_0xb8c--;
@@ -1575,27 +1572,28 @@ void Player_804A6F38::fn_8025A15C() {
     if (mAnimTimer_0x3fa == 11) {
         JGeometry::TVec3f pos = mPos;
         JGeometry::TBox2f box;
+        f32 length = 36.0f;
         switch (mFacing_0x3dc) {
         case 0:
             pos.x += 18.0f;
-            box.set(pos.x, pos.y - 6.0f, pos.x + 36.0f, pos.y + 6.0f);
+            box.set(pos.x, pos.y - 6.0f, pos.x + length, pos.y + 6.0f);
             field_0x580.set(box);
             break;
         case 1:
             pos.x -= 18.0f;
-            box.set(pos.x - 36.0f, pos.y - 6.0f, pos.x, pos.y + 6.0f);
+            box.set(pos.x - length, pos.y - 6.0f, pos.x, pos.y + 6.0f);
             field_0x580.set(box);
             break;
         case 2:
             pos.x += 4.0f;
             pos.y += 12.0f;
-            box.set(pos.x - 6.0f, pos.y, pos.x + 6.0f, pos.y + 36.0f);
+            box.set(pos.x - 6.0f, pos.y, pos.x + 6.0f, pos.y + length);
             field_0x580.set(box);
             break;
         case 3:
             pos.x -= 4.0f;
             pos.y -= 20.0f;
-            box.set(pos.x - 6.0f, pos.y - 36.0f, pos.x + 6.0f, pos.y);
+            box.set(pos.x - 6.0f, pos.y - length, pos.x + 6.0f, pos.y);
             field_0x580.set(box);
             break;
         }
@@ -1743,9 +1741,6 @@ void Player_804A6F38::fn_8025A04C() {
     field_0xb8c = 0;
 }
 
-// FIXME: 99.96 %, regalloc-only; behaviour clean.
-// FIXME: regalloc-only: the box's f.x / f.y (pos + 36) take their fadds
-// operands the other way round in cases 0 and 2.
 // State 0x45 (item 6 at level >= 2; enter fn_8025A04C, exit fn_80259784): frame 11 places
 // a Cane of Somaria block ('SMRI', 16 in front, field_0xb2c; message 0xE8 once, 0xBB8)
 // or acts on the one that exists (fn_8030EA00); while the button is held (0xB84,
@@ -1810,27 +1805,28 @@ void Player_804A6F38::fn_80259830() {
     if (mAnimTimer_0x3fa == 12) {
         JGeometry::TVec3f pos = mPos;
         JGeometry::TBox2f box;
+        f32 length = 36.0f;
         switch (mFacing_0x3dc) {
         case 0:
             pos.x += 18.0f;
-            box.set(pos.x, pos.y - 6.0f, pos.x + 36.0f, pos.y + 6.0f);
+            box.set(pos.x, pos.y - 6.0f, pos.x + length, pos.y + 6.0f);
             field_0x580.set(box);
             break;
         case 1:
             pos.x -= 18.0f;
-            box.set(pos.x - 36.0f, pos.y - 6.0f, pos.x, pos.y + 6.0f);
+            box.set(pos.x - length, pos.y - 6.0f, pos.x, pos.y + 6.0f);
             field_0x580.set(box);
             break;
         case 2:
             pos.x += 4.0f;
             pos.y += 12.0f;
-            box.set(pos.x - 6.0f, pos.y, pos.x + 6.0f, pos.y + 36.0f);
+            box.set(pos.x - 6.0f, pos.y, pos.x + 6.0f, pos.y + length);
             field_0x580.set(box);
             break;
         case 3:
             pos.x -= 4.0f;
             pos.y -= 20.0f;
-            box.set(pos.x - 6.0f, pos.y - 36.0f, pos.x + 6.0f, pos.y);
+            box.set(pos.x - 6.0f, pos.y - length, pos.x + 6.0f, pos.y);
             field_0x580.set(box);
             break;
         }
