@@ -244,7 +244,6 @@ inline s32 Boulder_8049C4C0::push(s32 pushers) {
     return dir;
 }
 
-// FIXME: 99.97 %, only the stack slots of the vector temporaries differ; behaviour clean.
 void Boulder_8049C4C0::fn_800F555C() {
     JGeometry::TBox2f box(mPos.x - 16.0f, mPos.y - 16.0f, mPos.x + 16.0f, mPos.y + 16.0f);
     s32 anyPlayer = 0;
@@ -303,7 +302,8 @@ void Boulder_8049C4C0::fn_800F555C() {
         }
         s32 code = getTileCollisionCode_8022461C(&mPos, mLayer_0x4);
         if (code == 3 || code == 0xE || code == 2) {
-            fn_800F82CC(&mVel_0x3c, JGeometry::TVec3f(0.0f, 0.0f, 0.0f), 0.22f);
+            JGeometry::TVec3f zero(0.0f, 0.0f, 0.0f);
+            fn_800F82CC(&mVel_0x3c, zero, 0.22f);
             if (mVel_0x3c.x == 0.0f && mVel_0x3c.y == 0.0f) {
                 getGameView_802D6A9C()->fn_802D79E8(mLayer_0x4, 4.0f, 0.0f, false);
                 spawnEmitter_8013CC50(mLayer_0x4, &mPos, 0x3CF, 0, 0, NULL, NULL, true, 1.2f);
@@ -369,19 +369,7 @@ void Boulder_8049C4C0::fn_800F555C() {
     } else {
         for (s32 i = 0; i < 4; i++) {
             if (getPlayerLayer_8023DE58(i) == getField_0x4()) {
-                JGeometry::TBox2f box = mBox;
-                box.i.x += mPos.x;
-                box.i.y += mPos.y;
-                box.f.x += mPos.x;
-                box.f.y += mPos.y;
-                for (s32 j = 0; j < 8; j++) {
-                    JGeometry::TVec3f p;
-                    fn_8022E088(i, j, &p);
-                    if (containsPoint(box, p)) {
-                        fn_8022DF48(i);
-                        break;
-                    }
-                }
+                hurtPlayer(this, i);
             }
         }
         return;
