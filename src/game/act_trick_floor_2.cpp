@@ -9,6 +9,7 @@
 #include "JSystem/JMath/JMath.h"
 #include <math.h>
 #include "game/act/act_trick_floor_2.h"
+#include "game/SimpleMtx.h"
 
 static const s32 lbl_8046F788[7] = {4, 4, 6, 4, 6, 6, 4};
 static const s32 lbl_8046F7A4[7] = {4, 4, 5, 5, 6, 6, 4};
@@ -26,20 +27,24 @@ static const f32 lbl_8046F834[7] = {1.0f, 1.0f, 1.3f, 1.3f, 1.0f, 1.0f, 1.0f};
 // The rotation part of m from Euler angles (R = Rz Ry Rx), as setRotScaleMtx (game/RotMatrix.h)
 // without the scale and with the cosines first (z, y, x, then the sines).
 static inline void setRotMtx(Mtx m, f32 x, f32 y, f32 z) {
-    f32 cz = cos(z);
-    f32 cy = cos(y);
-    f32 cx = cos(x);
-    f32 sz = sin(z);
-    f32 sy = sin(y);
-    f32 sx = sin(x);
+    f32 sx, sy, sz, cx, cy, cz;
+    cz = cos(z);
+    cy = cos(y);
+    cx = cos(x);
+    sz = sin(z);
+    sy = sin(y);
+    sx = sin(x);
+    f32 cxcz = cx * cz;
+    f32 sxsy = sx * sy;
+    f32 cxsz = cx * sz;
     m[0][0] = cy * cz;
     m[1][0] = cy * sz;
     m[2][0] = -sy;
-    m[0][1] = sx * sy * cz - cx * sz;
-    m[1][1] = sx * sy * sz + cx * cz;
+    m[0][1] = sxsy * cz - cxsz;
+    m[1][1] = sxsy * sz + cxcz;
     m[2][1] = sx * cy;
-    m[0][2] = cx * cz * sy + sx * sz;
-    m[1][2] = cx * sz * sy - sx * cz;
+    m[0][2] = cxcz * sy + sx * sz;
+    m[1][2] = cxsz * sy - sx * cz;
     m[2][2] = cx * cy;
 }
 
@@ -424,7 +429,7 @@ void TrickFloor2_804AA628::update() {
     }
 }
 
-// FIXME(shotgun): 97.54 %, missing/extra; behaviour clean.
+// FIXME: 99.84 %, regalloc-only (the sines and cosines of the inlined setRotMtx).
 // The hole picture "otosiana_bg_s.bti" under the floor (scaled per type), then the floor's two
 // halves tilted by field_0x248 (the left one about its edge, the right one mirrored); types 4 / 5
 // draw the ground or the house instead while falling.
@@ -436,15 +441,7 @@ void TrickFloor2_804AA628::draw() {
     m[0][3] = 0.0f;
     m[1][3] = 0.0f;
     m[2][3] = 0.0f;
-    m[0][1] = 0.0f;
-    m[0][0] = lbl_8046F818[mType];
-    m[0][2] = 0.0f;
-    m[1][0] = 0.0f;
-    m[1][1] = 1.0f;
-    m[1][2] = 0.0f;
-    m[2][0] = 0.0f;
-    m[2][1] = 0.0f;
-    m[2][2] = lbl_8046F834[mType];
+    setScaleMtx(m, lbl_8046F818[mType], 1.0f, lbl_8046F834[mType]);
     sp.mMtx = m;
     void* res = gGameRoot_8053AAF8->field_0xa4->getResource('TIMG', "otosiana_bg_s.bti");
     JGeometry::TVec3f hole(mPos.x + lbl_8046F7E0[mType], mPos.y + lbl_8046F7FC[mType], mPos.z);
