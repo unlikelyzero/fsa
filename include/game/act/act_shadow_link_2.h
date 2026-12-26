@@ -53,6 +53,8 @@ public:
     void fn_801C5EBC(s32 player, u8 flag);
     // game/act_shadow_link_2_801C5B08.cpp (0x801C5B08): the per-tick driver of the Shadow
     // Link 2 state machine (fn_801C2ED4 calls it).
+    // Inlined in fn_801C5B08: whether it is within 32 of its rail and at a point to stop at.
+    bool isAtRailStop();
     void fn_801C5B08(u8 flag);
     // game/act_shadow_link_2_801C5B08.cpp (0x801C6260, not written yet): called by fn_801C5B08
     // after field_0x338 is set to the nearest player.
@@ -121,6 +123,15 @@ public:
     // `player`, else 1.
     bool fn_801CAED4(int player);
     u8 fn_801C976C();
+    // Inlined in fn_801C8C84: whether fn_800FD5E8 holds for the current rail point (or
+    // mFlags has 0x200000) or, with field_0x524's 0x100, for one of its neighbours.
+    bool isAtRailEnd();
+    // Inlined in fn_801C8C84: false with field_0x59b set, on a layer with the view's flag, or
+    // where fn_800FD5E8 holds for the current rail point (with field_0x524's 0x100).
+    bool canDetour();
+    // Inlined in fn_801C71BC and fn_801C8C84: at a rail point whose neighbour fn_800FD4C0
+    // accepts, clears the path and makes that point the target (field_0x32c). Whether it did.
+    bool snapToRailPoint();
     // Inlined in fn_801C976C: the rail indices one step forward and one step
     // back from the current point; the current index is restored after each step.
     void getRailNeighbours(u8* next, u8* prev) {
@@ -138,7 +149,7 @@ public:
     u8 stepRail(s32 dir, u8 start) {
         field_0x358.fn_80214244()->fn_800FD818(dir);
         u8 index = field_0x358.fn_80214244()->field_0x3;
-        field_0x358.fn_80214244()->setIndex(start);
+        field_0x358.fn_80214244()->setIndex((u8)start);
         return index;
     }
     // The same with the current index as well.
