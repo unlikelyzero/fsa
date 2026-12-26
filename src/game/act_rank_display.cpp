@@ -74,8 +74,9 @@ void RankDisplay_804A8F74::init() {
 }
 
 // Register allocation only: the loop counters sit in other callee-saved registers.
-// FIXME: 99.67 %, regalloc-only; behaviour clean.
+// FIXME: 99.81 %, regalloc-only; behaviour clean.
 void RankDisplay_804A8F74::update() {
+    s32 k;
     JGeometry::TVec3f* player = getPlayerPos_8023E724(0);
     mPos.x = player->x;
     mPos.y = player->y;
@@ -166,7 +167,7 @@ void RankDisplay_804A8F74::update() {
         }
     }
 
-    for (s32 k = 0; k < 4; k++) {
+    for (k = 0; k < 4; k++) {
         field_0x274[k] = 0xFF;
         if (fn_8022D75C(k)) {
             field_0x274[k] = fn_8023BCD4(k);
