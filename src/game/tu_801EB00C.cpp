@@ -179,11 +179,25 @@ void cls_801EB8CC::fn_801EB1F4(const JGeometry::TVec3f* pos, JGeometry::TVec3f* 
     }
 }
 
+// Where value lies between from and to, clamped to 0..1.
+static inline f32 ratio(f32 value, f32 from, f32 to) {
+    f32 t = 0.0f;
+    if (from != to) {
+        t = (value - from) * (1.0f / (to - from));
+    }
+    if (t > 1.0f) {
+        t = 1.0f;
+    } else if (t < 0.0f) {
+        t = 0.0f;
+    }
+    return t;
+}
+
 // fn_801EB00C: the push for a point at *pos: towards field_0x0 in x / y (up to
 // field_0xc.field_0x8 high) inside field_0xc.field_0xc, faster nearer
 // field_0xc.field_0x10 (field_0xc.field_0x14 to field_0xc.field_0x18, never past
 // field_0x0), plus fn_801EB1F4's step.
-// FIXME: 97.42 %, missing/extra; behaviour near.
+// FIXME: 97.70 %, missing/extra; behaviour near.
 // missing/extra: one frsp after the fsel (the intrinsic returns a
 // double; the original scales by the fsel result directly).
 void cls_801EB8CC::fn_801EB00C(const JGeometry::TVec3f* pos, JGeometry::TVec3f* out) const {
@@ -193,15 +207,7 @@ void cls_801EB8CC::fn_801EB00C(const JGeometry::TVec3f* pos, JGeometry::TVec3f* 
         f32 dy = pos->y - field_0x0.y;
         f32 dist = JMAFastSqrt(square(dx) + square(dy));
         if (dist <= field_0xc.field_0xc) {
-            f32 t = 0.0f;
-            if (field_0xc.field_0xc != field_0xc.field_0x10) {
-                t = (dist - field_0xc.field_0xc) * (1.0f / (field_0xc.field_0x10 - field_0xc.field_0xc));
-            }
-            if (t > 1.0f) {
-                t = 1.0f;
-            } else if (t < 0.0f) {
-                t = 0.0f;
-            }
+            f32 t = ratio(dist, field_0xc.field_0xc, field_0xc.field_0x10);
             f32 speed = t * (field_0xc.field_0x18 - field_0xc.field_0x14) + field_0xc.field_0x14;
             push.sub(field_0x0, *pos);
             push.z = 0.0f;
