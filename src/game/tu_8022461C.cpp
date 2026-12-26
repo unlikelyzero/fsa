@@ -222,7 +222,7 @@ bool fn_802265DC(const JGeometry::TVec3f* pos, s32 layer, bool flag) {
 
 // Whether the tile at pos blocks, from its collision code (and the position inside the cell for
 // the half-cell codes); `flag` selects further cases.
-// FIXME(shotgun): 99.56 %, scheduling+regalloc; behaviour clean.
+// FIXME(shotgun): 99.67 %, scheduling+regalloc; behaviour clean.
 bool fn_802260DC(const JGeometry::TVec2f* pos, s32 layer, bool flag) {
     s32 code = (u16)collisionCodeAt(pos, layer);
     if (code == 0 || code == 2 || code == 0x50) {
@@ -247,29 +247,38 @@ bool fn_802260DC(const JGeometry::TVec2f* pos, s32 layer, bool flag) {
         return (u8)(getGameView_802D6A9C()->field_0x171 == 1);
     }
     // Half and quarter cells: which 8-unit part of the 16-unit cell is solid.
-    if (code == 4 && ((s32)pos->y & 0xF) >= 8) {
-        return false;
-    }
-    if (code == 5 && ((s32)pos->y & 0xF) < 8) {
-        return false;
-    }
-    if (code == 6 && ((s32)pos->x & 0xF) >= 8) {
-        return false;
-    }
-    if (code == 7 && ((s32)pos->x & 0xF) < 8) {
-        return false;
-    }
-    if (code == 0x18 && (((s32)pos->x & 0xF) >= 8 || ((s32)pos->y & 0xF) >= 8)) {
-        return false;
-    }
-    if (code == 0x19 && (((s32)pos->x & 0xF) < 8 || ((s32)pos->y & 0xF) >= 8)) {
-        return false;
-    }
-    if (code == 0x1A && (((s32)pos->x & 0xF) >= 8 || ((s32)pos->y & 0xF) < 8)) {
-        return false;
-    }
-    if (code == 0x1B && (((s32)pos->x & 0xF) < 8 || ((s32)pos->y & 0xF) < 8)) {
-        return false;
+    if (code == 4) {
+        if (((s32)pos->y & 0xF) >= 8) {
+            return false;
+        }
+    } else if (code == 5) {
+        if (((s32)pos->y & 0xF) < 8) {
+            return false;
+        }
+    } else if (code == 6) {
+        if (((s32)pos->x & 0xF) >= 8) {
+            return false;
+        }
+    } else if (code == 7) {
+        if (((s32)pos->x & 0xF) < 8) {
+            return false;
+        }
+    } else if (code == 0x18) {
+        if (((s32)pos->x & 0xF) >= 8 || ((s32)pos->y & 0xF) >= 8) {
+            return false;
+        }
+    } else if (code == 0x19) {
+        if (((s32)pos->x & 0xF) < 8 || ((s32)pos->y & 0xF) >= 8) {
+            return false;
+        }
+    } else if (code == 0x1A) {
+        if (((s32)pos->x & 0xF) >= 8 || ((s32)pos->y & 0xF) < 8) {
+            return false;
+        }
+    } else if (code == 0x1B) {
+        if (((s32)pos->x & 0xF) < 8 || ((s32)pos->y & 0xF) < 8) {
+            return false;
+        }
     }
     return true;
 }
