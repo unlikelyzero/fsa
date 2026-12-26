@@ -44,6 +44,7 @@ inline void SlimeManager_804A5BD8::spawnSlimes() {
 }
 
 inline bool SlimeManager_804A5BD8::checkTrigger() {
+    s32 i;
     f32 range = 16.0f * field_0x344;
     bool trigger = false;
     switch (field_0x340) {
@@ -51,7 +52,7 @@ inline bool SlimeManager_804A5BD8::checkTrigger() {
         trigger = true;
         break;
     case 1:
-        for (s32 i = 0; i < 4; i++) {
+        for (i = 0; i < 4; i++) {
             if (fn_801D08B4(i, &mPos, range)) {
                 trigger = true;
                 break;
@@ -59,7 +60,7 @@ inline bool SlimeManager_804A5BD8::checkTrigger() {
         }
         break;
     case 2:
-        for (s32 i = 0; i < 4; i++) {
+        for (i = 0; i < 4; i++) {
             if (field_0x345 & (1 << i)) {
                 if (canTargetPlayer_801D0B44(i) && !fn_801D0D50(i, &mPos, range)) {
                     trigger = true;
@@ -287,8 +288,6 @@ void SlimeManager_804A5BD8::setState_80208244(int state) {
     mState = state;
 }
 
-// FIXME: 99.80 %, regalloc-only; behaviour clean.
-// (regalloc-only). r29 vs r27 for loop counter i in checkTrigger case 2.
 void SlimeManager_804A5BD8::updateState_0x90(u8 mapHit) {
     fn_80207A60();
     switch (mState) {
