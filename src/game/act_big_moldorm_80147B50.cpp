@@ -424,8 +424,9 @@ static inline BigMoldorm_8049F6C8* findDigdogger(s32 serial) {
     return static_cast<BigMoldorm_8049F6C8*>(getActorManager_801F856C()->findActorBySerial_801F666C(serial));
 }
 
-// FIXME(shotgun): 99.08 %, missing/extra; behaviour drift.
+// FIXME(shotgun): 99.16 %, missing/extra; behaviour drift.
 void BigMoldorm_8049F6C8::update() {
+    s32 i;
     // The copy of the velocity is never read, as in the original (0x8014827C).
     JGeometry::TVec3f pos;
     JGeometry::TVec3f vel = mVel_0x3c;
@@ -463,13 +464,13 @@ void BigMoldorm_8049F6C8::update() {
         if (field_0x254 == 1) {
             field_0x240 = 300;
             field_0x250 = 300;
-            for (s32 i = 0; i < 2; i++) {
+            for (i = 0; i < 2; i++) {
                 deleteEmitter(&mEmitters7c0[i]);
             }
         }
         fn_80149FDC();
         mBox.set(-10.0f, -10.0f, 10.0f, 10.0f);
-        for (s32 i = 0; i < 4; i++) {
+        for (i = 0; i < 4; i++) {
             s32 player = findOverlappingPlayer_801F285C(NULL, NULL, false, i);
             if (player < 0) {
                 continue;
@@ -502,7 +503,7 @@ void BigMoldorm_8049F6C8::update() {
                     field_0x270 = 21;
                 }
             }
-            for (s32 i = 1; i <= 7; i++) {
+            for (i = 1; i <= 7; i++) {
                 addCalc2_801F71A4(&field_0x2c0[i].x, mPos.x, 1.0f, 5.0f);
                 addCalc2_801F71A4(&field_0x2c0[i].y, mPos.y, 1.0f, 5.0f);
             }
@@ -510,7 +511,7 @@ void BigMoldorm_8049F6C8::update() {
             field_0x238 = 0;
             field_0x240 = 300;
             field_0x250 = 300;
-            for (s32 i = 0; i < 2; i++) {
+            for (i = 0; i < 2; i++) {
                 setEmitterPos_8013CB44(mEmitters7c0[i], &field_0x2c0[7], 0, 0, true);
             }
             field_0x284 += 0x1000;
@@ -525,7 +526,7 @@ void BigMoldorm_8049F6C8::update() {
         ActorBase_804A5770* list[0x400];
         s32 layer = lbl_8053AB38;
         s32 n = getActorManager_801F856C()->collectActorsById_801F7818('DGTL', layer, list, -1);
-        for (s32 i = 0; i < n; i++) {
+        for (i = 0; i < n; i++) {
             ActorBase_804A5770* actor = list[i];
             if (actor != NULL && lbl_80539F58 != actor->mSerial && actor->mSpawnParam_0x90 == 3) {
                 lbl_80539F5C = actor->mSerial;
@@ -544,7 +545,7 @@ void BigMoldorm_8049F6C8::update() {
         ActorBase_804A5770* list[0x400];
         s32 layer = lbl_8053AB38;
         s32 n = getActorManager_801F856C()->collectActorsById_801F7818('DGTL', layer, list, -1);
-        for (s32 i = 0; i < n; i++) {
+        for (i = 0; i < n; i++) {
             ActorBase_804A5770* actor = list[i];
             if (actor != NULL && actor->mSpawnParam_0x90 == 2) {
                 lbl_80539F58 = actor->mSerial;
@@ -635,7 +636,7 @@ void BigMoldorm_8049F6C8::update() {
                 field_0x286 = angle;
             } else if (field_0x23c == 0) {
                 if (gGameRoot_8053AAF8->getPlayerCount_80138A30() > 1) {
-                    for (s32 i = 0; i < 4; i++) {
+                    for (i = 0; i < 4; i++) {
                         if (i != field_0x280 && isPlayerActive_8023F264(i) && !hasPlayerLeader_8022F514(i) && getField_0x4() == getPlayerLayer_8023DE58(i) &&
                             !fn_80230188(i) && !fn_8022DCD8(i)) {
                             field_0x280 = i;
@@ -784,7 +785,7 @@ void BigMoldorm_8049F6C8::update() {
             spawnEmitter_8013CC50(mLayer_0x4, &pos, 0x119, 0, 7, NULL, NULL, true, 1.0f);
             spawnEmitter_8013CC50(mLayer_0x4, &pos, 0x11A, 0, 7, NULL, NULL, true, 1.0f);
             spawnEmitter_8013CC50(mLayer_0x4, &pos, 0x11B, 0, 7, NULL, NULL, true, 1.0f);
-            for (s32 i = 0; i < (s32)(2.99f * gGameRoot_8053AAF8->mRandom.get_ufloat_1()) + 1; i++) {
+            for (i = 0; i < (s32)(2.99f * gGameRoot_8053AAF8->mRandom.get_ufloat_1()) + 1; i++) {
                 pos.set(mPos);
                 pos.x += 8.0f - randomFloat(16.0f);
                 pos.y += 8.0f - randomFloat(16.0f);
