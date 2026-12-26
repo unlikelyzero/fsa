@@ -204,6 +204,7 @@ struct GameRoot_8049EF20 {
     // (field_0x4c) and deleteModeScreen_801352F4 (0x801352F4) deletes again; each is made in
     // field_0x98 with its heap group ID set to 1.
     u8 getField_0x7f() const { return field_0x7f; }
+    GameRootSub04_801F856C* getField_0x4() const { return field_0x4; }
     /* 0x04 */ GameRootSub04_801F856C* field_0x4; // mode 7 (0x38 bytes); -> 0x8: the actor manager
     // Copied from lbl_80529DEC's field_0x5c / field_0x60 by the constructor
     // (the input object cls_804AA8C8 and the 4-byte cls_804AA8B8); the
