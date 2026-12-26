@@ -15,10 +15,6 @@ void IronBallManager_804ABA38::init() {
     field_0x248 = (mSpawnParam_0x90 >> 4) & 0xF;
 }
 
-// FIXME: 98.9 %. Only the clear of bit 0 in mSpawnParam_0x90 differs: the original
-// loads -2 into r0 early (li r0, -2) and does `and r0, r3, r0` with the
-// decremented counter in r3; ours emits `clrrwi r0, r0, 1` (one instruction
-// fewer) and keeps the counter in r0.
 void IronBallManager_804ABA38::update() {
     JGeometry::TVec3f pos = field_0x230;
     if (!isScreenFlagSet_0x34()) {
@@ -29,7 +25,8 @@ void IronBallManager_804ABA38::update() {
                     mSpawnParam_0x90 |= 1;
                 } else {
                     field_0x246--;
-                    mSpawnParam_0x90 &= ~1;
+                    // 64-bit mask to match (li r0, -2; and): every 32-bit one becomes a clrrwi.
+                    mSpawnParam_0x90 &= ~1LL;
                     if (field_0x248 < 2) {
                         if (gGameRoot_8053AAF8->mRandom.get_ufloat_1() <= field_0x23c) {
                             pos.x += 8.0;
