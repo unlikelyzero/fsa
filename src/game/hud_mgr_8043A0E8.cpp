@@ -173,9 +173,9 @@ HudMgr_804B1920::HudMgr_804B1920() {
     field_0xf4 = 0.0f;
     field_0xf8 = 0.0f;
     field_0x10d = 0;
-    JUTResFont* font = lbl_8053AD78->mFont;
+    JUTResFont* font = lbl_8053AD78->getFont();
     static_cast<J2DTextBox*>(field_0x4->search('Tmmt02'))->setFont(font);
-    font = lbl_8053AD78->mFont;
+    font = lbl_8053AD78->getFont();
     static_cast<J2DTextBox*>(field_0x4->search('Tmmt01'))->setFont(font);
 
     for (s32 i = 0; i < 12; i++) {
