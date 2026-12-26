@@ -19,6 +19,7 @@ game/tu_80021840.cpp:
 	.text       start:0x80021840 end:0x80021D60
 	.ctors      start:0x8045BD04 end:0x8045BD08
 	.bss        start:0x804B2140 end:0x804B2240
+	.sbss       start:0x8053A280 end:0x8053A2B8
 
 JSystem/JAudio/Interface/JAIAudience.cpp:
 	.text       start:0x80021D60 end:0x80021F24
