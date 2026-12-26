@@ -103,6 +103,8 @@ void Boulder_8049C4C0::init() {
     }
 }
 
+// The actor with this serial, or NULL. This file looks actors up through one inline helper, used at
+// all 3 sites: written out by hand, fn_800F5E08 differs more (docs/analysis/INLINE_LEADS.md).
 static inline ActorBase_804A5770* actorBySerial(s32 serial) {
     return getActorManager_801F856C()->findActorBySerial_801F666C(serial);
 }
@@ -176,7 +178,7 @@ void Boulder_8049C4C0::fn_800F5E08() {
     damagePlayersInBox_801F2B7C(2, -1, 6);
     s32 serial = findOverlappingActor_801F2718(ACTOR_OIWA);
     if (serial != -1) {
-        ActorBase_804A5770* other = getActorManager_801F856C()->findActorBySerial_801F666C(serial);
+        ActorBase_804A5770* other = actorBySerial(serial);
         JGeometry::TVec3f d;
         d.sub(mPos, other->mPos);
         if (d.x > 0.0f) {
@@ -625,7 +627,7 @@ void BoulderSpawner_8049C46C::update() {
             pos = mPos;
             pos.z += 200.0f;
             s32 serial = getActorManager_801F856C()->spawnActor_801F9484(ACTOR_OIWA, mLayer_0x4, &pos, 1, -1, -1);
-            ActorBase_804A5770* actor = getActorManager_801F856C()->findActorBySerial_801F666C(serial);
+            ActorBase_804A5770* actor = actorBySerial(serial);
             actor->mVel_0x3c = JGeometry::TVec3f(0.0f, -0.01f, 0.0f);
             field_0x234 = (s32)(50.0f * gGameRoot_8053AAF8->mRandom.get_ufloat_1()) + 0x96;
             break;
