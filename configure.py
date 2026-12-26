@@ -1338,7 +1338,7 @@ config.libs = [
         Object(NonMatching, "game/act_magic_circle.cpp"),
         Object(NonMatching, "game/act_block.cpp"),
         Object(NonMatching, "game/act_spiral_staircase_8028DD78.cpp"),
-        Object(NonMatching, "game/player_8028FBA0.cpp"),
+        Object(Matching, "game/player_8028FBA0.cpp"),
         Object(NonMatching, "game/act_moving_house_802957CC.cpp"),
         Object(Matching, "game/act_push_switch.cpp"),
         Object(Matching, "game/act_burning_block.cpp"),
