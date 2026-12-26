@@ -192,7 +192,6 @@ static JGeometry::TVec3f lbl_8050C088[4] = {
 };
 
 // Destructor at 0x80366D44.
-// FIXME(shotgun): 97.82 %, regalloc-only; behaviour clean.
 OtherCharactersEnding_804ADF28::~OtherCharactersEnding_804ADF28() {
     if (field_0x234 == 3) {
         deleteEmitter(&field_0x300);
@@ -1298,7 +1297,7 @@ static inline u32 anyPlayerInput(u32 mask) {
 
 // Still differs: the original keeps the 0 that clears field_0x30c[i] in r26 (shared with case 6's
 // player counter) and colours i before the two loop pointers; the jump table's name.
-// FIXME: 97.90 %, different; behaviour drift.
+// FIXME: 99.37 %, different; behaviour drift.
 void OtherCharactersEnding_804ADF28::fn_80362C44() {
     s32 i;
     s32 skip = 0;
@@ -1433,8 +1432,8 @@ void OtherCharactersEnding_804ADF28::fn_80362C44() {
     case 7:
         gGameRoot2_8053AB10->field_0x2c->field_0xc = 0;
         skip = 1;
-        getEffectSystem_8013C824()->mEmitterManager->forceDeleteEmitter(field_0x304);
-        getEffectSystem_8013C824()->mEmitterManager->forceDeleteEmitter(field_0x308);
+        getEffectSystem_8013C824()->getEmitterManager()->forceDeleteEmitter(field_0x304);
+        getEffectSystem_8013C824()->getEmitterManager()->forceDeleteEmitter(field_0x308);
         gGameRoot_8053AAF8->fn_8013670C(1);
         field_0x238++;
         break;
