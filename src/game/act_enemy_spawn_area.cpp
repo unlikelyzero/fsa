@@ -54,7 +54,7 @@ void EnemySpawnArea_804A2CB0::init() {
     mState = 0;
 }
 
-// FIXME: 99.71 %, scheduling+regalloc; behaviour clean.
+// FIXME: 99.73 %, scheduling+regalloc; behaviour clean.
 // Register allocation only: the two random-offset sequences use r4/r5
 // swapped for the global pointer and the LCG multiplier, and in the second loop the
 // counters i and gone are in r31/r30 here, r30/r31 in the original.
@@ -62,35 +62,36 @@ void EnemySpawnArea_804A2CB0::update() {
     s32 i;
     switch (mState) {
     case 0:
-        if (mTimer0 == 0) {
-            for (i = 0; i < mCount; i++) {
-                if (mSerials[i] == -1) {
-                    u32 id = mEnemyId;
-                    u32 param = mEnemyParam;
-                    if (mEnemyId == 0) {
-                        s32 pick = (s32)(5.99f * gGameRoot_8053AAF8->mRandom.get_ufloat_1());
-                        id = lbl_804A2C80[pick];
-                        param = lbl_804A2C80[pick + 1];
-                    }
-                    JGeometry::TVec3f pos;
-                    pos.x = mPos.x;
-                    pos.y = mPos.y;
-                    pos.z = mPos.z;
-                    if (i & 1) {
-                        pos.x -= 16.0f * i;
-                    } else {
-                        pos.x += 16.0f * i;
-                    }
-                    pos.x += 8.0f - 16.0f * gGameRoot_8053AAF8->mRandom.get_ufloat_1();
-                    pos.y += 8.0f - 16.0f * gGameRoot_8053AAF8->mRandom.get_ufloat_1();
-                    mSerials[i] = getActorManager_801F856C()->spawnActor_801F9484(id, mLayer_0x4, &pos, param, -1, -1);
-                    if (mSerials[i] != 0) {
-                        getActorManager_801F856C()->spawnActor_801F9484(ACTOR_HBMB, mLayer_0x4, &pos, 0xB, -1, -1);
-                    }
+        if (mTimer0 != 0) {
+            break;
+        }
+        for (i = 0; i < mCount; i++) {
+            if (mSerials[i] == -1) {
+                u32 id = mEnemyId;
+                u32 param = mEnemyParam;
+                if (mEnemyId == 0) {
+                    s32 pick = (s32)(5.99f * gGameRoot_8053AAF8->mRandom.get_ufloat_1());
+                    id = lbl_804A2C80[pick];
+                    param = lbl_804A2C80[pick + 1];
+                }
+                JGeometry::TVec3f pos;
+                pos.x = mPos.x;
+                pos.y = mPos.y;
+                pos.z = mPos.z;
+                if (i & 1) {
+                    pos.x -= 16.0f * i;
+                } else {
+                    pos.x += 16.0f * i;
+                }
+                pos.x += 8.0f - 16.0f * gGameRoot_8053AAF8->mRandom.get_ufloat_1();
+                pos.y += 8.0f - 16.0f * gGameRoot_8053AAF8->mRandom.get_ufloat_1();
+                mSerials[i] = getActorManager_801F856C()->spawnActor_801F9484(id, mLayer_0x4, &pos, param, -1, -1);
+                if (mSerials[i] != 0) {
+                    getActorManager_801F856C()->spawnActor_801F9484(ACTOR_HBMB, mLayer_0x4, &pos, 0xB, -1, -1);
                 }
             }
-            mState = 1;
         }
+        mState = 1;
         // fall through
     case 1:
         if (mTimer0 == 0) {
