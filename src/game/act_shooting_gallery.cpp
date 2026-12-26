@@ -16,7 +16,7 @@ s32 lbl_804A2B08[4] = {0, 1, 2, 1};
 
 s32 lbl_804C6330[4];
 
-static inline bool talk(s32 player, u32 msg, s32 serial, s32 layer, const JGeometry::TVec3f& pos, u32 flags) {
+static inline bool talk(const s32& player, u32 msg, s32 serial, s32 layer, const JGeometry::TVec3f& pos, u32 flags) {
     return openMessage_8038AD24(player, msg, serial, layer, pos, flags);
 }
 
@@ -137,7 +137,7 @@ ShootingGallery_804A2B18::~ShootingGallery_804A2B18() {
     }
 }
 
-// FIXME: 98.08 %, missing/extra + reloc-name; behaviour drift.
+// FIXME: 98.65 %, missing/extra + reloc-name; behaviour drift.
 // The original reloads mPos.z for savedPos.z at the top (ours reuses the load made for pos), and in
 // case 3 it copies the zeroed loop counter into the flag/count register (mr) where ours loads 0 twice;
 // stack slots of the by-value position temporaries and the loop registers differ.
