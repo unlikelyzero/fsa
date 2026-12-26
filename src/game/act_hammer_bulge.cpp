@@ -35,7 +35,7 @@ void HammerBulge_804A88E8::init() {
     }
 }
 
-// FIXME: scheduling+regalloc + reloc-name (94.76%). Our frame saves r29-r31 where the original saves r28-r31 (the original keeps one more local live across the loop, so every register from this/loop counter on is shifted by one); the startHeightGridEffect_802F601C argument loads and the TBox2f scale stores are also scheduled differently.
+// FIXME: scheduling+regalloc + reloc-name (95.76%). Our frame saves r29-r31 where the original saves r28-r31 (the original keeps one more local live across the loop, so every register from this/loop counter on is shifted by one); the startHeightGridEffect_802F601C argument loading is also scheduled differently.
 void HammerBulge_804A88E8::update() {
     switch (field_0x230) {
     case 0: {
@@ -77,10 +77,7 @@ void HammerBulge_804A88E8::update() {
             for (j = 0; j < 4; j++) {
                 f32 scale = fn_8023725C(j);
                 JGeometry::TBox2f box;
-                box.f.y = mBox.f.y * scale;
-                box.i.y = mBox.i.y * scale;
-                box.i.x = mBox.i.x * scale;
-                box.f.x = mBox.f.x * scale;
+                box.set(mBox.i.x * scale, mBox.i.y * scale, mBox.f.x * scale, mBox.f.y * scale);
                 box.addPos(mPos.x, mPos.y);
 
                 JGeometry::TVec2f out;
