@@ -271,9 +271,10 @@ u8 ShadowLink2_804A43E8::checkHitByPlayer_0x5C() {
 }
 
 // Whether something hurts the actor through its hit box: the hit box of player attacks.
-// FIXME: 97.69 %, scheduling+regalloc; behaviour clean.
+// FIXME: 98.16 %, scheduling+regalloc; behaviour clean.
 // FIXME(shotgun): register allocation and stack slots differ; early returns are laid out differently.
 u8 ShadowLink2_804A43E8::attackPlayers_0x68() {
+    u32 bit;
     u8 ret = 0;
     if (field_0x564 != 3) {
         u8 mask = 0xF;
@@ -286,7 +287,7 @@ u8 ShadowLink2_804A43E8::attackPlayers_0x68() {
             if (hits != 0) {
                 bool done = false;
                 for (s32 i = 0; i < 4; i++) {
-                    u32 bit = 1 << i;
+                    bit = 1 << i;
                     if (hits & bit) {
                         fn_802379E4(i, &mPos);
                         if (!done) {
@@ -322,7 +323,7 @@ u8 ShadowLink2_804A43E8::attackPlayers_0x68() {
                     JGeometry::TVec2f out;
                     getBoxCenter_801F3128(&out);
                     for (s32 j = 0; j < 4; j++) {
-                        u32 bit = 1 << j;
+                        bit = 1 << j;
                         if (result & bit) {
                             if (remaining & bit) {
                                 if (isPlayerOnLowerLayer_801F329C(j)) {
