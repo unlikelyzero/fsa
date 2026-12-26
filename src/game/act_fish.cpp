@@ -12,7 +12,7 @@
 #include "game/SpriteParams.h"
 #include "game/act/act_fish.h"
 
-// FIXME: 97.56 %, scheduling+regalloc + reloc-name; behaviour clean.
+// FIXME: 97.59 %, scheduling+regalloc + reloc-name; behaviour clean.
 // FIXME(shotgun): different + reloc-name (register order and literal placement in the spawn loop)
 void Fish_804AC658::init() {
     u32 param = mSpawnParam_0x90;
@@ -21,7 +21,7 @@ void Fish_804AC658::init() {
     mSpawnParam_0x90 = param & 0xFFF;
     mLife = 10000;
     s32 base = (param >> 12) & 0xFF;
-    s32 spread = (param >> 20) & 0xFF;
+    u8 spread = (param >> 20) & 0xFF;
     mBox.i.x = -4.0f;
     mBox.i.y = -4.0f;
     mBox.f.x = 4.0f;
