@@ -103,7 +103,28 @@ void Boulder_8049C4C0::init() {
     }
 }
 
-// FIXME(shotgun): 99.48 %, operands + reloc-name; behaviour clean.
+inline void Boulder_8049C4C0::breakFloor() {
+    for (s32 k = 0; k < 4; k++) {
+        JGeometry::TVec3f p = mPos;
+        p.x += lbl_80463678[k * 2];
+        p.y += lbl_80463678[k * 2 + 1];
+        s32 code = getTileCollisionCode_8022461C(&p, mLayer_0x4);
+        if ((code == 3 || code == 0xE || code == 2) && !isScreenFlagSet_0x34()) {
+            getGameView_802D6A9C()->fn_802D79E8(mLayer_0x4, 4.0f, 0.0f, false);
+            spawnEmitter_8013CC50(mLayer_0x4, &mPos, 0x76, 0, 0, NULL, NULL, true, 0.8f);
+            field_0x240 = 1;
+            setScreenFlag_0x30(0xFF, true);
+            startSound_801F0E34(0x4002C, 0);
+            s32 btin = getActorManager_801F856C()->fn_801F778C(ACTOR_BTIN, &mPos, NULL);
+            ActorBase_804A5770* actor = getActorManager_801F856C()->findActorBySerial_801F666C(btin);
+            mPos = actor->mPos;
+            mPos.z = 0.0f;
+            mPos.y += 8.0f;
+        }
+    }
+}
+
+// FIXME(shotgun): 99.63 %, operands + reloc-name; behaviour clean.
 // still differs: two vector stack slots are swapped and 8.0f is pooled before -0.5f; both go away when the k loop
 // is a plain function defined below this one (single call site, so not written that way).
 void Boulder_8049C4C0::fn_800F5E08() {
@@ -174,24 +195,7 @@ void Boulder_8049C4C0::fn_800F5E08() {
             emitter->mDirSpeed = 0.0f;
         }
         if (field_0x230 == 4) {
-            for (s32 k = 0; k < 4; k++) {
-                JGeometry::TVec3f p = mPos;
-                p.x += lbl_80463678[k * 2];
-                p.y += lbl_80463678[k * 2 + 1];
-                s32 code = getTileCollisionCode_8022461C(&p, mLayer_0x4);
-                if ((code == 3 || code == 0xE || code == 2) && !isScreenFlagSet_0x34()) {
-                    getGameView_802D6A9C()->fn_802D79E8(mLayer_0x4, 4.0f, 0.0f, false);
-                    spawnEmitter_8013CC50(mLayer_0x4, &mPos, 0x76, 0, 0, NULL, NULL, true, 0.8f);
-                    field_0x240 = 1;
-                    setScreenFlag_0x30(0xFF, true);
-                    startSound_801F0E34(0x4002C, 0);
-                    s32 btin = getActorManager_801F856C()->fn_801F778C(ACTOR_BTIN, &mPos, NULL);
-                    ActorBase_804A5770* actor = getActorManager_801F856C()->findActorBySerial_801F666C(btin);
-                    mPos = actor->mPos;
-                    mPos.z = 0.0f;
-                    mPos.y += 8.0f;
-                }
-            }
+            breakFloor();
         }
     }
     s32 layer = mLayer_0x4;
@@ -202,7 +206,37 @@ void Boulder_8049C4C0::fn_800F5E08() {
     }
 }
 
-// FIXME(shotgun): 99.74 %, missing/extra; behaviour clean.
+inline s32 Boulder_8049C4C0::push(s32 pushers) {
+    s32 dir;
+    if (pushers >= 2) {
+        dir = fn_80238BC4(mSerial);
+        if (dir >= 0 && dir < 4) {
+            field_0x244++;
+            switch (dir) {
+            case 0:
+                field_0x254.x = 3.0f;
+                break;
+            case 1:
+                field_0x254.x = -3.0f;
+                break;
+            case 2:
+                field_0x254.y = 3.0f;
+                break;
+            case 3:
+                field_0x254.y = -3.0f;
+                break;
+            }
+        }
+    } else {
+        if (field_0x244 < 0x3C) {
+            field_0x244 = 0;
+        }
+        field_0x254.set(0.0f, 0.0f, 0.0f);
+    }
+    return dir;
+}
+
+// FIXME(shotgun): 99.86 %, missing/extra; behaviour clean.
 void Boulder_8049C4C0::fn_800F555C() {
     JGeometry::TBox2f box(mPos.x - 16.0f, mPos.y - 16.0f, mPos.x + 16.0f, mPos.y + 16.0f);
     s32 anyPlayer = 0;
@@ -214,32 +248,7 @@ void Boulder_8049C4C0::fn_800F555C() {
     if (field_0x240 == 0) {
         fn_80239914(&box, mLayer_0x4, mSerial);
         s32 pushers = fn_80239108(mSerial);
-        s32 dir;
-        if (pushers >= 2) {
-            dir = fn_80238BC4(mSerial);
-            if (dir >= 0 && dir < 4) {
-                field_0x244++;
-                switch (dir) {
-                case 0:
-                    field_0x254.x = 3.0f;
-                    break;
-                case 1:
-                    field_0x254.x = -3.0f;
-                    break;
-                case 2:
-                    field_0x254.y = 3.0f;
-                    break;
-                case 3:
-                    field_0x254.y = -3.0f;
-                    break;
-                }
-            }
-        } else {
-            if (field_0x244 < 0x3C) {
-                field_0x244 = 0;
-            }
-            field_0x254.set(0.0f, 0.0f, 0.0f);
-        }
+        s32 dir = push(pushers);
         if (field_0x244 >= 0x3C) {
             field_0x240 = 1;
             field_0x254.set(0.0f, 0.0f, 0.0f);
