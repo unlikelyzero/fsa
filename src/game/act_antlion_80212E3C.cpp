@@ -59,8 +59,9 @@ void Antlion_804A6340::init() {
     mAnim.startAnim_801D22DC(1, 2, false);
 }
 
-// FIXME(shotgun): 98.54 %, regalloc-only; behaviour clean.
+// FIXME(shotgun): 98.76 %, regalloc-only; behaviour clean.
 void Antlion_804A6340::fn_80213774(int mode) {
+    f32 vy;
     switch (mode) {
     case 0:
     case 1:
@@ -95,7 +96,7 @@ void Antlion_804A6340::fn_80213774(int mode) {
     case 4:
         {
             f32 vx = field_0x54.x;
-            f32 vy = field_0x54.y;
+            vy = field_0x54.y;
             mBox.i.x = -8.0f * vx;
             mBox.i.y = -8.0f * vy;
             mBox.f.x = 8.0f * vx;
@@ -108,7 +109,7 @@ void Antlion_804A6340::fn_80213774(int mode) {
     case 5:
         {
             f32 vx = field_0x54.x;
-            f32 vy = field_0x54.y;
+            vy = field_0x54.y;
             mBox.i.x = -8.0f * vx;
             mBox.i.y = -8.0f * vy;
             mBox.f.x = 8.0f * vx;
@@ -119,7 +120,7 @@ void Antlion_804A6340::fn_80213774(int mode) {
     case 6:
         {
             f32 vx = field_0x54.x;
-            f32 vy = field_0x54.y;
+            vy = field_0x54.y;
             mBox.i.x = -8.0f * vx;
             mBox.i.y = -8.0f * vy;
             mBox.f.x = 8.0f * vx;
