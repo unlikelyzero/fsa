@@ -211,7 +211,7 @@ void BigPoe_804A0440::update() {
             f32 half = 10.0f * (f32)field_0x25c;
             mBox.set(-half, -half, half, half);
             if (checkPlayerAttacks_801F2FAC()) {
-                mVel_0x3c.set(0.0f, 0.0f, 0.0f);
+                mVel_0x3c.zero();
                 field_0x25c--;
                 getGameView_802D6A9C()->fn_802D7E34((mSpawnParam_0x90 >> 7) & 0x1F);
                 field_0x258 = 6;
