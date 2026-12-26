@@ -65,7 +65,7 @@ PlayerSwordLevelCheckNPC_804AA590::~PlayerSwordLevelCheckNPC_804AA590() {
     }
 }
 
-// FIXME(shotgun): 98.65 %, missing/extra; behaviour near.
+// FIXME(shotgun): 99.39 %, missing/extra; behaviour near.
 // PlayerSwordLevelCheckNPC_804AA590
 // Still differs: case 13 loads the 5C table's stage index only after the third
 // getGameView call; registers of the loop counters.
@@ -380,9 +380,9 @@ void PlayerSwordLevelCheckNPC_804AA590::update() {
     case 13: {
         gGameRoot2_8053AB10->field_0x20->field_0x216 = 1;
         gGameRoot_8053AAF8->fn_80134D14(0);
-        s32 b = lbl_8046F628_DC[getGameView_802D6A9C()->mStage_0x4][getGameView_802D6A9C()->mLevel_0x8];
+        s32 b = lbl_8046F628_DC[getGameView_802D6A9C()->getStage()][getGameView_802D6A9C()->getLevel()];
         getGameView_802D6A9C()->fn_802D9FF4(
-            lbl_8046F628_5C[getGameView_802D6A9C()->mStage_0x4][getGameView_802D6A9C()->mLevel_0x8], b);
+            lbl_8046F628_5C[getGameView_802D6A9C()->getStage()][getGameView_802D6A9C()->getLevel()], b);
         gGameRoot_8053AAF8->fn_80136798(0xD, 0);
         getGameView_802D6A9C()->fn_802D6AAC(3);
         gAudioMgr_8053AF80->fn_8045873C(0);
