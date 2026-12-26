@@ -422,11 +422,7 @@ void CrystalBall_804AB308::fn_803226EC() {
     }
 }
 
-// FIXME(shotgun): 99.04 %, scheduling+regalloc; behaviour clean.
-// layer and pos sit in each other's saved register (r30/r28)
-bool CrystalBall_804AB308::isBlocked_0x4C(s32 layer, const JGeometry::TVec3f* pos) {
-    u16 effectA;
-    u16 effectB;
+bool CrystalBall_804AB308::isBlocked_0x4C(const s32 layer, const JGeometry::TVec3f* pos) {
     s32 code = getTileCollisionCode_8022461C(pos, layer);
     getRawTile_80226850(pos, layer);
     if (code == 0x10 || code == 0x11 || code == 0x12 || code == 0x13 || code == 0x14 || code == 0x15 ||
@@ -446,6 +442,8 @@ bool CrystalBall_804AB308::isBlocked_0x4C(s32 layer, const JGeometry::TVec3f* po
     }
     if (code == 0xE && !field_0x2ac) {
         if (mPos.z < 0.1f) {
+            u16 effectA;
+            u16 effectB;
             if (fn_802DEB58()) {
                 effectA = 0x45E;
                 effectB = 0x45F;
