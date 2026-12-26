@@ -171,7 +171,7 @@ inline bool CrystalCutscene_8049D83C::isSkipPressed() {
 }
 
 // 0x80114C98.
-// FIXME(shotgun): 99.53 %, regalloc-only; behaviour drift.
+// FIXME(shotgun): 99.88 %, regalloc-only; behaviour drift.
 void CrystalCutscene_8049D83C::update() {
     s32 i;
     DemoActorBase_8049D140::update();
@@ -201,9 +201,8 @@ void CrystalCutscene_8049D83C::update() {
         moveToward_801CD950(&field_0x25c, 0.02f, 0.0004f);
         moveToward_801CD950(&field_0x254, 0.15f, 0.01f);
         mPos.y -= field_0x254;
-        f32 limit = mSpawnPos.y - 48.0f;
-        if (mPos.y <= limit) {
-            mPos.y = limit;
+        if (mPos.y <= mSpawnPos.y - 48.0f) {
+            mPos.y = mSpawnPos.y - 48.0f;
         }
         field_0x248 += 2;
         if (field_0x248 >= 0xE1) {
@@ -348,7 +347,7 @@ void CrystalCutscene_8049D83C::vfunc_0x54() {
 // 0x80113EC4.
 // Still differs: `this` and the .rodata base take each other's register (r31 / r29), the loop
 // counters rotate with them, and case 6 zeroes field_0x233 from the loop counter's register.
-// FIXME(shotgun): 98.07 %, scheduling+regalloc; behaviour drift.
+// FIXME(shotgun): 99.91 %, scheduling+regalloc; behaviour drift.
 void CrystalCutscene_8049D83C::vfunc_0x60(s32 arg) {
     switch (arg) {
     case 2:
@@ -523,9 +522,8 @@ void CrystalCutscene_8049D83C::vfunc_0x60(s32 arg) {
         s32 bit = field_0x244;
         if (bit > 0) {
             getGameView_802D6A9C()->setSwitchBit_802D8050(bit, true, 0xFF);
-            s32 crystal = field_0x238;
-            if (crystal < 6) {
-                pool_8053C678(crystal);
+            if (field_0x238 < 6) {
+                pool_8053C678(field_0x238);
             }
         }
         break;
