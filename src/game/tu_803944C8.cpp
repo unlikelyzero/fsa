@@ -2375,7 +2375,7 @@ bool cls_804AF72C::do_tag(u32 tag, const void* data, u32) {
     return false;
 }
 
-// FIXME(shotgun): 98.56 %, missing/extra; behaviour near.
+// FIXME(shotgun): 98.93 %, missing/extra; behaviour near.
 // (the original zero-extends the u8 line count once more before the subtraction)
 void cls_804AF72C::fn_8039D30C(u8 value) {
     s32 index = field_0x2cc;
@@ -2390,7 +2390,7 @@ void cls_804AF72C::fn_8039D30C(u8 value) {
         field_0x2c0[field_0x2d0++] = -2;
         cls_804AF5A0* window = field_0x2d8;
         if (window->field_0x1a1 != 0) {
-            u8 lines = field_0x38.field_0x1ee[field_0x2d4];
+            s8 lines = field_0x38.field_0x1ee[field_0x2d4];
             s8 first = field_0x38.field_0x202[window->field_0x15c];
             if (lines - first - 1 == 0) {
                 field_0x2c0[field_0x2d0++] = lines + 0x20 - first;
@@ -2406,7 +2406,7 @@ void cls_804AF72C::fn_8039D30C(u8 value) {
         field_0x2c0[field_0x2d0++] = -2;
         cls_804AF5A0* window = field_0x2d8;
         if (window->field_0x1a1 != 0) {
-            u8 lines = field_0x38.field_0x1ee[field_0x2d4];
+            s8 lines = field_0x38.field_0x1ee[field_0x2d4];
             s8 first = field_0x38.field_0x202[window->field_0x15c];
             if (lines - first - 1 == 0) {
                 field_0x2c0[field_0x2d0++] = lines + 0x60 - first;
@@ -2422,7 +2422,7 @@ void cls_804AF72C::fn_8039D30C(u8 value) {
         field_0x2c0[field_0x2d0++] = -2;
         cls_804AF5A0* window = field_0x2d8;
         if (window->field_0x1a1 != 0) {
-            u8 lines = field_0x38.field_0x1ee[field_0x2d4];
+            s8 lines = field_0x38.field_0x1ee[field_0x2d4];
             s8 first = field_0x38.field_0x202[window->field_0x15c];
             if (lines - first - 1 == 0) {
                 field_0x2c0[field_0x2d0++] = lines + 0xa0 - first;
