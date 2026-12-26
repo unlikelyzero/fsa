@@ -35,7 +35,7 @@ void HammerBulge_804A88E8::init() {
     }
 }
 
-// FIXME: scheduling+regalloc + reloc-name (95.76%). Our frame saves r29-r31 where the original saves r28-r31 (the original keeps one more local live across the loop, so every register from this/loop counter on is shifted by one); the startHeightGridEffect_802F601C argument loading is also scheduled differently.
+// FIXME: scheduling+regalloc + reloc-name (95.83 %). Our frame saves r29-r31 where the original saves r28-r31 (the original keeps one more local live across the loop, so every register from this/loop counter on is shifted by one); the startHeightGridEffect_802F601C argument loading is also scheduled differently.
 void HammerBulge_804A88E8::update() {
     switch (field_0x230) {
     case 0: {
@@ -89,13 +89,13 @@ void HammerBulge_804A88E8::update() {
 
                     if ((dist < 38.0f && (field_0x244 > 0.0f || field_0x248 > 0.0f)) ||
                         (fn_8023A5B8(j) == 1 && dist < 50.0f * scale)) {
-                        if (field_0x234 > 0 && field_0x234 <= 8) {
+                        if (getField_0x234() > 0 && getField_0x234() <= 8) {
                             JGeometry::TVec3f pos = mPos;
                             if (getGameView_802D6A9C()->mStage_0x4 == 2 && getGameView_802D6A9C()->mLevel_0x8 == 1) {
                                 pos.x -= 8.0f;
                             }
 
-                            s32 kind = field_0x234;
+                            s32 kind = getField_0x234();
                             s32 serial;
                             if (kind < 5 || kind == 8) {
                                 u32 arg = 3;
@@ -142,16 +142,16 @@ void HammerBulge_804A88E8::update() {
                             if (getGameView_802D6A9C()->mStage_0x4 == 2 && getGameView_802D6A9C()->mLevel_0x8 == 1) {
                                 pos.x += 16.0f;
                                 s32 msg = 0x388;
-                                if (field_0x234 != 5) {
+                                if (getField_0x234() != 5) {
                                     msg = 0x389;
                                 }
                                 getActorManager_801F856C()->spawnActor_801F9484('JIJI', mLayer_0x4, &pos, ((msg - 0x12b) | 0x02110000), -1, -1);
                             }
                         } else {
                             s32 tkta;
-                            if (field_0x234 == 0) {
+                            if (getField_0x234() == 0) {
                                 tkta = 4;
-                            } else if (field_0x234 == 9) {
+                            } else if (getField_0x234() == 9) {
                                 tkta = 5;
                             }
                             getActorManager_801F856C()->spawnActor_801F9484('TKTA', mLayer_0x4, &mPos, tkta, -1, -1);
