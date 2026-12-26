@@ -915,7 +915,7 @@ void FileSelect_804AFF60::fn_803CE9EC() {
         } else {
             field_0xde = frames;
             field_0x58->moveFromCentre_80402E08(0.0f, 0.0f);
-            field_0x58->mPane->setAlpha(field_0x58->field_0x28);
+            field_0x58->mPane->setAlpha(field_0x58->getAlpha());
             field_0x1a4 = 0;
         }
         break;
@@ -1080,7 +1080,7 @@ void FileSelect_804AFF60::fn_803CE11C() {
     u32 cardState = lbl_8051C1A0.fn_803B9940(0);
     if (field_0x20->getPaneX() - field_0x20->getX() < 600.0f) {
         field_0x20->slideX_80402B10(lbl_8050DB0C.field_0x4c[0xC3], 0, 0.0f, 600.0f);
-        field_0x20->animateAlpha_80402628(lbl_8050DB0C.field_0x4c[0xC3], field_0x20->field_0x28, 0);
+        field_0x20->animateAlpha_80402628(lbl_8050DB0C.field_0x4c[0xC3], field_0x20->getAlpha(), 0);
         restoreAlphas_80476938(this);
         field_0x117 = 0;
         return;
@@ -1313,7 +1313,7 @@ void FileSelect_804AFF60::fn_803CD2DC() {
     }
 }
 
-// FIXME: 99.18 %, regalloc-only; behaviour clean.
+// FIXME: 99.50 %, regalloc-only; behaviour clean.
 // (try.py: different, same length). The &others register, as
 // fn_803C2E24 / fn_803C9F80. Every field, call and branch is the original's.
 //
@@ -1352,18 +1352,18 @@ void FileSelect_804AFF60::fn_803CC760() {
     field_0xd8++;
     if (field_0xd8 > boardDelay) {
         field_0x14->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-        field_0x14->animateAlpha_80402628(boardFrames, field_0x14->field_0x28, 0);
+        field_0x14->animateAlpha_80402628(boardFrames, field_0x14->getAlpha(), 0);
         field_0x18->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-        field_0x18->animateAlpha_80402628(boardFrames, field_0x18->field_0x28, 0);
+        field_0x18->animateAlpha_80402628(boardFrames, field_0x18->getAlpha(), 0);
         field_0x1c->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-        field_0x1c->animateAlpha_80402628(boardFrames, field_0x1c->field_0x28, 0);
+        field_0x1c->animateAlpha_80402628(boardFrames, field_0x1c->getAlpha(), 0);
         restoreAlphas_80476618(this);
         restoreAlphas_804768A0(this);
     }
     for (s32 i = 0; i < 4; i++) {
         if (field_0xd8 > buttonDelay + i * buttonStep) {
             field_0x24[i]->animateMoveY_80402940(buttonFrames, 0, 0.0f, 100.0f);
-            field_0x24[i]->animateAlpha_80402628(buttonFrames, field_0x24[i]->field_0x28, 0);
+            field_0x24[i]->animateAlpha_80402628(buttonFrames, field_0x24[i]->getAlpha(), 0);
             restoreButtonAlphas(this, i);
         }
     }
@@ -1379,9 +1379,9 @@ void FileSelect_804AFF60::fn_803CC760() {
     }
     // The chosen row moves back down from the first row's place.
     if (field_0xa4 != 0 && field_0xd8 > rowDelay) {
-        field_0x38[field_0xa4]->animateMoveY_80402940(frames, 0, field_0x38[0]->field_0xc - field_0x38[field_0xa4]->field_0xc,
+        field_0x38[field_0xa4]->animateMoveY_80402940(frames, 0, field_0x38[0]->getY() - field_0x38[field_0xa4]->getY(),
                                             0.0f);
-        field_0x44[field_0xa4]->animateMoveY_80402940(frames, 0, field_0x44[0]->field_0xc - field_0x44[field_0xa4]->field_0xc,
+        field_0x44[field_0xa4]->animateMoveY_80402940(frames, 0, field_0x44[0]->getY() - field_0x44[field_0xa4]->getY(),
                                             0.0f);
     }
     if (field_0xd8 > end) {
@@ -1627,10 +1627,10 @@ void FileSelect_804AFF60::fn_803CB3DC() {
     for (int i = 0; i < 2; i++, other++) {
         if (field_0xd8 > rowDelay + i * rowStep) {
             field_0x38[*other]->slideX_80402B10(frames, 0, 0.0f, 600.0f);
-            field_0x38[*other]->animateAlpha_80402628(frames, field_0x38[*other]->field_0x28, 0);
+            field_0x38[*other]->animateAlpha_80402628(frames, field_0x38[*other]->getAlpha(), 0);
             setRowAlphas(this, *other);
             field_0x44[*other]->slideX_80402B10(frames, 0, 0.0f, 600.0f);
-            field_0x44[*other]->animateAlpha_80402628(frames, field_0x44[*other]->field_0x28, 0);
+            field_0x44[*other]->animateAlpha_80402628(frames, field_0x44[*other]->getAlpha(), 0);
             setTabAlphas(this, *other);
         }
     }
@@ -1805,7 +1805,7 @@ void FileSelect_804AFF60::fn_803CABAC() {
     }
 }
 
-// FIXME: 99.17 %, scheduling+regalloc; behaviour clean.
+// FIXME: 99.46 %, scheduling+regalloc; behaviour clean.
 // (try.py: different, same length; registers shift from it).
 // As fn_803C2E24: the original keeps &others in r27 from the fill loop on
 // (`mr r3, r27`, a separate fill pointer) and walks it in the row loop.
@@ -1846,11 +1846,11 @@ void FileSelect_804AFF60::fn_803C9F80() {
     field_0xd8++;
     if (field_0xd8 > boardDelay) {
         field_0x14->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-        field_0x14->animateAlpha_80402628(boardFrames, field_0x14->field_0x28, 0);
+        field_0x14->animateAlpha_80402628(boardFrames, field_0x14->getAlpha(), 0);
         field_0x18->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-        field_0x18->animateAlpha_80402628(boardFrames, field_0x18->field_0x28, 0);
+        field_0x18->animateAlpha_80402628(boardFrames, field_0x18->getAlpha(), 0);
         field_0x1c->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-        field_0x1c->animateAlpha_80402628(boardFrames, field_0x1c->field_0x28, 0);
+        field_0x1c->animateAlpha_80402628(boardFrames, field_0x1c->getAlpha(), 0);
         restoreAlphas_80476618(this);
         restoreAlphas_804768A0(this);
         if (field_0xd8 <= boardDelay + boardFrames) {
@@ -1860,41 +1860,41 @@ void FileSelect_804AFF60::fn_803C9F80() {
     for (s32 i = 0; i < 4; i++) {
         if (field_0xd8 > buttonDelay + i * buttonStep) {
             field_0x24[i]->animateMoveY_80402940(buttonFrames, 0, 0.0f, 100.0f);
-            field_0x24[i]->animateAlpha_80402628(buttonFrames, field_0x24[i]->field_0x28, 0);
+            field_0x24[i]->animateAlpha_80402628(buttonFrames, field_0x24[i]->getAlpha(), 0);
             restoreButtonAlphas(this, i);
         }
     }
     // The middle of the second and third rows' places.
-    f32 midRow = (field_0x38[1]->field_0xc + field_0x38[2]->field_0xc) / 2.0f;
-    f32 midTab = (field_0x44[1]->field_0xc + field_0x44[2]->field_0xc) / 2.0f;
+    f32 midRow = (field_0x38[1]->getY() + field_0x38[2]->getY()) / 2.0f;
+    f32 midTab = (field_0x44[1]->getY() + field_0x44[2]->getY()) / 2.0f;
     for (s32 i = 0; i < 2; i++, other++) {
         if (field_0xd8 > rowDelay + i * rowStep) {
             if (*other == 0) {
-                field_0x70[0] = midRow - field_0x38[0]->field_0xc;
-                field_0x64[0] = midTab - field_0x44[0]->field_0xc;
+                field_0x70[0] = midRow - field_0x38[0]->getY();
+                field_0x64[0] = midTab - field_0x44[0]->getY();
                 field_0x38[*other]->moveFromCentre_80402E08(0.0f, field_0x70[0]);
                 field_0x44[*other]->moveFromCentre_80402E08(0.0f, field_0x64[0]);
             } else if (*other == 1) {
-                field_0x70[1] = (midRow - field_0x38[1]->field_0xc) + i * (field_0x38[2]->field_0xc - field_0x38[1]->field_0xc);
-                field_0x64[1] = (midTab - field_0x44[1]->field_0xc) + i * (field_0x44[2]->field_0xc - field_0x44[1]->field_0xc);
+                field_0x70[1] = (midRow - field_0x38[1]->getY()) + i * (field_0x38[2]->getY() - field_0x38[1]->getY());
+                field_0x64[1] = (midTab - field_0x44[1]->getY()) + i * (field_0x44[2]->getY() - field_0x44[1]->getY());
                 field_0x38[*other]->moveFromCentre_80402E08(0.0f, field_0x70[1]);
                 field_0x44[*other]->moveFromCentre_80402E08(0.0f, field_0x64[1]);
             } else {
-                field_0x70[2] = midRow - field_0x38[1]->field_0xc;
-                field_0x64[2] = midTab - field_0x44[1]->field_0xc;
+                field_0x70[2] = midRow - field_0x38[1]->getY();
+                field_0x64[2] = midTab - field_0x44[1]->getY();
                 field_0x38[*other]->moveFromCentre_80402E08(0.0f, field_0x70[2]);
                 field_0x44[*other]->moveFromCentre_80402E08(0.0f, field_0x64[2]);
             }
             field_0x38[*other]->slideX_80402B10(rowFrames, 0, 600.0f, 0.0f);
-            field_0x38[*other]->animateAlpha_80402628(rowFrames, 0, field_0x38[*other]->field_0x28);
+            field_0x38[*other]->animateAlpha_80402628(rowFrames, 0, field_0x38[*other]->getAlpha());
             setRowAlphas(this, *other);
             field_0x44[*other]->slideX_80402B10(rowFrames, 0, 600.0f, 0.0f);
-            field_0x44[*other]->animateAlpha_80402628(rowFrames, 0, field_0x44[*other]->field_0x28);
+            field_0x44[*other]->animateAlpha_80402628(rowFrames, 0, field_0x44[*other]->getAlpha());
             setTabAlphas(this, *other);
         }
     }
-    field_0x70[field_0xa4] = field_0x38[0]->field_0xc - field_0x38[field_0xa4]->field_0xc;
-    field_0x64[field_0xa4] = field_0x44[0]->field_0xc - field_0x44[field_0xa4]->field_0xc;
+    field_0x70[field_0xa4] = field_0x38[0]->getY() - field_0x38[field_0xa4]->getY();
+    field_0x64[field_0xa4] = field_0x44[0]->getY() - field_0x44[field_0xa4]->getY();
     if (field_0xd8 > end) {
         setState(25);
     }
@@ -1911,7 +1911,7 @@ void FileSelect_804AFF60::fn_803C9F14() {
     }
 }
 
-// FIXME: 99.58 %, regalloc-only; behaviour clean.
+// FIXME: 99.93 %, regalloc-only; behaviour clean.
 // Scheduling and registers only, the timing sums as in
 // fn_803C5190.
 // State 22 (copy, after the copy prompt's yes): as fn_803C5190, the board (or
@@ -1942,7 +1942,7 @@ void FileSelect_804AFF60::fn_803C9898() {
     if (field_0xd8 > boardDelay && field_0xd8 <= boardEnd) {
         if (hasBadChecksum(field_0xa0)) {
             field_0x20->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-            field_0x20->animateAlpha_80402628(boardFrames, field_0x20->field_0x28, 0);
+            field_0x20->animateAlpha_80402628(boardFrames, field_0x20->getAlpha(), 0);
             restoreAlphas_80476938(this);
             if (field_0xd8 == boardEnd) {
                 field_0x20->moveFromCentre_80402E08(600.0f, field_0x38[1]->field_0xc - field_0x38[0]->field_0xc);
@@ -1953,11 +1953,11 @@ void FileSelect_804AFF60::fn_803C9898() {
             }
         } else {
             field_0x14->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-            field_0x14->animateAlpha_80402628(boardFrames, field_0x14->field_0x28, 0);
+            field_0x14->animateAlpha_80402628(boardFrames, field_0x14->getAlpha(), 0);
             field_0x18->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-            field_0x18->animateAlpha_80402628(boardFrames, field_0x18->field_0x28, 0);
+            field_0x18->animateAlpha_80402628(boardFrames, field_0x18->getAlpha(), 0);
             field_0x1c->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-            field_0x1c->animateAlpha_80402628(boardFrames, field_0x1c->field_0x28, 0);
+            field_0x1c->animateAlpha_80402628(boardFrames, field_0x1c->getAlpha(), 0);
             restoreAlphas_80476618(this);
             restoreAlphas_804768A0(this);
         }
@@ -1970,7 +1970,7 @@ void FileSelect_804AFF60::fn_803C9898() {
     for (int i = 0; i < 2; i++) {
         if (field_0xd8 > buttonDelay + i * buttonStep) {
             field_0x24[i]->animateMoveY_80402940(buttonFrames, 0, 0.0f, 100.0f);
-            field_0x24[i]->animateAlpha_80402628(buttonFrames, field_0x24[i]->field_0x28, 0);
+            field_0x24[i]->animateAlpha_80402628(buttonFrames, field_0x24[i]->getAlpha(), 0);
             switch (i) {
             case 0:
                 for (int j = 0; j < 4; j++) {
@@ -2034,7 +2034,7 @@ void FileSelect_804AFF60::fn_803C9338() {
     }
     if (field_0xd8 > boardDelay) {
         field_0x20->slideX_80402B10(boardFrames, 0, 0.0f, -600.0f);
-        field_0x20->animateAlpha_80402628(boardFrames, field_0x20->field_0x28, 0);
+        field_0x20->animateAlpha_80402628(boardFrames, field_0x20->getAlpha(), 0);
         restoreAlphas_80476938(this);
     }
     if (field_0xd8 > end) {
@@ -2222,10 +2222,10 @@ void FileSelect_804AFF60::fn_803C7F7C() {
                     field_0x38[i]->moveFromCentre_80402E08(0.0f, field_0x70[i]);
                     field_0x44[i]->moveFromCentre_80402E08(0.0f, field_0x64[i]);
                     field_0x38[i]->slideX_80402B10(rowFrames, 0, 0.0f, 600.0f);
-                    field_0x38[i]->animateAlpha_80402628(rowFrames, field_0x38[i]->field_0x28, 0);
+                    field_0x38[i]->animateAlpha_80402628(rowFrames, field_0x38[i]->getAlpha(), 0);
                     setRowAlphas(this, i);
                     field_0x44[i]->slideX_80402B10(rowFrames, 0, 0.0f, 600.0f);
-                    field_0x44[i]->animateAlpha_80402628(rowFrames, field_0x44[i]->field_0x28, 0);
+                    field_0x44[i]->animateAlpha_80402628(rowFrames, field_0x44[i]->getAlpha(), 0);
                     setTabAlphas(this, i);
                 }
             } else if (field_0xd8 > rowDelay) {
@@ -2317,18 +2317,18 @@ void FileSelect_804AFF60::fn_803C70B8() {
         if (hasBadChecksum(field_0xa0)) {
             field_0x20->moveFromCentre_80402E08(0.0f, field_0x38[1]->field_0xc - field_0x38[0]->field_0xc);
             field_0x20->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-            field_0x20->animateAlpha_80402628(boardFrames, field_0x20->field_0x28, 0);
+            field_0x20->animateAlpha_80402628(boardFrames, field_0x20->getAlpha(), 0);
             restoreAlphas_80476938(this);
         } else {
             field_0x14->moveFromCentre_80402E08(0.0f, field_0x38[1]->field_0xc - field_0x38[0]->field_0xc);
             field_0x14->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-            field_0x14->animateAlpha_80402628(boardFrames, field_0x14->field_0x28, 0);
+            field_0x14->animateAlpha_80402628(boardFrames, field_0x14->getAlpha(), 0);
             field_0x18->moveFromCentre_80402E08(0.0f, field_0x38[1]->field_0xc - field_0x38[0]->field_0xc);
             field_0x18->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-            field_0x18->animateAlpha_80402628(boardFrames, field_0x18->field_0x28, 0);
+            field_0x18->animateAlpha_80402628(boardFrames, field_0x18->getAlpha(), 0);
             field_0x1c->moveFromCentre_80402E08(0.0f, field_0x38[1]->field_0xc - field_0x38[0]->field_0xc);
             field_0x1c->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-            field_0x1c->animateAlpha_80402628(boardFrames, field_0x1c->field_0x28, 0);
+            field_0x1c->animateAlpha_80402628(boardFrames, field_0x1c->getAlpha(), 0);
             restoreAlphas_80476618(this);
             restoreAlphas_804768A0(this);
         }
@@ -2336,7 +2336,7 @@ void FileSelect_804AFF60::fn_803C70B8() {
     for (s32 i = 0; i < 2; i++) {
         if (field_0xd8 > buttonDelay + i * buttonStep) {
             field_0x24[i]->animateMoveY_80402940(buttonFrames, 0, 0.0f, 100.0f);
-            field_0x24[i]->animateAlpha_80402628(buttonFrames, field_0x24[i]->field_0x28, 0);
+            field_0x24[i]->animateAlpha_80402628(buttonFrames, field_0x24[i]->getAlpha(), 0);
             restoreButtonAlphas(this, i);
         }
     }
@@ -2383,13 +2383,13 @@ void FileSelect_804AFF60::fn_803C6798() {
     if (field_0xd8 > boardDelay) {
         field_0x14->moveFromCentre_80402E08(0.0f, field_0x38[1]->field_0xc - field_0x38[0]->field_0xc);
         field_0x14->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-        field_0x14->animateAlpha_80402628(boardFrames, field_0x14->field_0x28, 0);
+        field_0x14->animateAlpha_80402628(boardFrames, field_0x14->getAlpha(), 0);
         field_0x18->moveFromCentre_80402E08(0.0f, field_0x38[1]->field_0xc - field_0x38[0]->field_0xc);
         field_0x18->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-        field_0x18->animateAlpha_80402628(boardFrames, field_0x18->field_0x28, 0);
+        field_0x18->animateAlpha_80402628(boardFrames, field_0x18->getAlpha(), 0);
         field_0x1c->moveFromCentre_80402E08(0.0f, field_0x38[1]->field_0xc - field_0x38[0]->field_0xc);
         field_0x1c->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-        field_0x1c->animateAlpha_80402628(boardFrames, field_0x1c->field_0x28, 0);
+        field_0x1c->animateAlpha_80402628(boardFrames, field_0x1c->getAlpha(), 0);
         restoreAlphas_80476618(this);
         restoreAlphas_804768A0(this);
     }
@@ -2432,7 +2432,7 @@ void FileSelect_804AFF60::fn_803C6690() {
     }
 }
 
-// FIXME: 98.50 %, regalloc-only; behaviour clean.
+// FIXME: 99.69 %, regalloc-only; behaviour clean.
 // Registers only: `end` sits in r19 in the original (r28 in ours), which
 // shifts the other saved registers by one.
 // State 31: unless it came from state 5, the four buttons slide down and fade
@@ -2457,7 +2457,7 @@ void FileSelect_804AFF60::fn_803C61C4() {
                 s32 done = outFrames + (outDelay + i * outStep);
                 if (field_0xd8 <= done) {
                     field_0x24[i]->animateMoveY_80402940(outFrames, 0, 0.0f, 100.0f);
-                    field_0x24[i]->animateAlpha_80402628(outFrames, field_0x24[i]->field_0x28, 0);
+                    field_0x24[i]->animateAlpha_80402628(outFrames, field_0x24[i]->getAlpha(), 0);
                     restoreButtonAlphas(this, i);
                     if (field_0xd8 == done) {
                         if (i == 0) {
@@ -2526,10 +2526,10 @@ void FileSelect_804AFF60::fn_803C5808() {
     for (int i = 0; i < 2; i++, other++) {
         if (field_0xd8 > rowDelay + i * rowStep) {
             field_0x38[*other]->slideX_80402B10(frames, 0, 0.0f, 600.0f);
-            field_0x38[*other]->animateAlpha_80402628(frames, field_0x38[*other]->field_0x28, 0);
+            field_0x38[*other]->animateAlpha_80402628(frames, field_0x38[*other]->getAlpha(), 0);
             setRowAlphas(this, *other);
             field_0x44[*other]->slideX_80402B10(frames, 0, 0.0f, 600.0f);
-            field_0x44[*other]->animateAlpha_80402628(frames, field_0x44[*other]->field_0x28, 0);
+            field_0x44[*other]->animateAlpha_80402628(frames, field_0x44[*other]->getAlpha(), 0);
             setTabAlphas(this, *other);
         }
     }
@@ -2569,7 +2569,7 @@ void FileSelect_804AFF60::fn_803C579C() {
     }
 }
 
-// FIXME: 98.94 %, scheduling+regalloc; behaviour clean.
+// FIXME: 99.28 %, scheduling+regalloc; behaviour clean.
 // Scheduling and registers only: the original adds
 // buttonFrames + buttonStep before it loads buttonDelay (ours adds
 // buttonStep + buttonDelay first), and the timings take other registers.
@@ -2601,7 +2601,7 @@ void FileSelect_804AFF60::fn_803C5190() {
     if (field_0xd8 > boardDelay && field_0xd8 <= boardEnd) {
         if (hasBadChecksum(field_0xa4)) {
             field_0x20->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-            field_0x20->animateAlpha_80402628(boardFrames, field_0x20->field_0x28, 0);
+            field_0x20->animateAlpha_80402628(boardFrames, field_0x20->getAlpha(), 0);
             restoreAlphas_80476938(this);
             if (field_0xd8 == boardEnd) {
                 field_0x20->moveFromCentre_80402E08(600.0f, 0.0f);
@@ -2612,11 +2612,11 @@ void FileSelect_804AFF60::fn_803C5190() {
             }
         } else {
             field_0x14->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-            field_0x14->animateAlpha_80402628(boardFrames, field_0x14->field_0x28, 0);
+            field_0x14->animateAlpha_80402628(boardFrames, field_0x14->getAlpha(), 0);
             field_0x18->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-            field_0x18->animateAlpha_80402628(boardFrames, field_0x18->field_0x28, 0);
+            field_0x18->animateAlpha_80402628(boardFrames, field_0x18->getAlpha(), 0);
             field_0x1c->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-            field_0x1c->animateAlpha_80402628(boardFrames, field_0x1c->field_0x28, 0);
+            field_0x1c->animateAlpha_80402628(boardFrames, field_0x1c->getAlpha(), 0);
             restoreAlphas_80476618(this);
             restoreAlphas_804768A0(this);
         }
@@ -2628,7 +2628,7 @@ void FileSelect_804AFF60::fn_803C5190() {
     for (int i = 0; i < 2; i++) {
         if (field_0xd8 > buttonDelay + i * buttonStep) {
             field_0x24[i]->animateMoveY_80402940(buttonFrames, 0, 0.0f, 100.0f);
-            field_0x24[i]->animateAlpha_80402628(buttonFrames, field_0x24[i]->field_0x28, 0);
+            field_0x24[i]->animateAlpha_80402628(buttonFrames, field_0x24[i]->getAlpha(), 0);
             switch (i) {
             case 0:
                 for (int j = 0; j < 4; j++) {
@@ -2692,7 +2692,7 @@ void FileSelect_804AFF60::fn_803C4628() {
     if (field_0xd8 > outDelay && field_0xd8 <= outEnd) {
         field_0x38[field_0xa4]->animateMoveY_80402940(outFrames, 0, field_0x38[0]->field_0xc - field_0x38[field_0xa4]->field_0xc,
                                             field_0x38[2]->field_0xc - field_0x38[field_0xa4]->field_0xc);
-        field_0x38[field_0xa4]->animateAlpha_80402628(outFrames, field_0x38[field_0xa4]->field_0x28, 0);
+        field_0x38[field_0xa4]->animateAlpha_80402628(outFrames, field_0x38[field_0xa4]->getAlpha(), 0);
         setRowAlphas(this, field_0xa4);
         if (field_0xd8 == outEnd) {
             field_0x38[field_0xa4]->moveFromCentre_80402E08(600.0f, field_0x38[0]->getY() - field_0x38[field_0xa4]->getY());
@@ -2710,7 +2710,7 @@ void FileSelect_804AFF60::fn_803C4628() {
     }
     if (field_0xd8 > boardDelay) {
         field_0x20->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-        field_0x20->animateAlpha_80402628(boardFrames, field_0x20->field_0x28, 0);
+        field_0x20->animateAlpha_80402628(boardFrames, field_0x20->getAlpha(), 0);
         restoreAlphas_80476938(this);
     }
     if (field_0xd8 > inDelay) {
@@ -2813,7 +2813,7 @@ void FileSelect_804AFF60::fn_803C4054() {
     }
 }
 
-// FIXME: 99.17 %, regalloc-only; behaviour clean.
+// FIXME: 99.25 %, regalloc-only; behaviour clean.
 // Registers only: the original has frames in r26 and the row's index
 // temporaries in r28/r27 (ours r28 and r27/r26).
 // State 38 (after a delete, from fn_803C4330): the two rows that weren't
@@ -2848,9 +2848,9 @@ void FileSelect_804AFF60::fn_803C3904() {
     }
     // The chosen row moves back down from the first row's place.
     if (field_0xa4 != 0 && field_0xd8 > rowDelay) {
-        field_0x38[field_0xa4]->animateMoveY_80402940(frames, 0, field_0x38[0]->field_0xc - field_0x38[field_0xa4]->field_0xc,
+        field_0x38[field_0xa4]->animateMoveY_80402940(frames, 0, field_0x38[0]->getY() - field_0x38[field_0xa4]->getY(),
                                             0.0f);
-        field_0x44[field_0xa4]->animateMoveY_80402940(frames, 0, field_0x44[0]->field_0xc - field_0x44[field_0xa4]->field_0xc,
+        field_0x44[field_0xa4]->animateMoveY_80402940(frames, 0, field_0x44[0]->getY() - field_0x44[field_0xa4]->getY(),
                                             0.0f);
     }
     if (field_0xd8 > end) {
@@ -2858,7 +2858,7 @@ void FileSelect_804AFF60::fn_803C3904() {
     }
 }
 
-// FIXME: 99.17 %, regalloc-only; behaviour clean.
+// FIXME: 99.45 %, regalloc-only; behaviour clean.
 // (try.py: different, same length). One instruction moves:
 // the original keeps &others in r29 from the fill loop on (`mr r3, r29` for
 // the fill pointer) and walks it in the row loop; ours computes &others
@@ -2900,15 +2900,15 @@ void FileSelect_804AFF60::fn_803C2E24() {
     if (field_0xd8 > boardDelay) {
         if (hasBadChecksum(field_0xa4)) {
             field_0x20->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-            field_0x20->animateAlpha_80402628(boardFrames, field_0x20->field_0x28, 0);
+            field_0x20->animateAlpha_80402628(boardFrames, field_0x20->getAlpha(), 0);
             restoreAlphas_80476938(this);
         } else {
             field_0x14->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-            field_0x14->animateAlpha_80402628(boardFrames, field_0x14->field_0x28, 0);
+            field_0x14->animateAlpha_80402628(boardFrames, field_0x14->getAlpha(), 0);
             field_0x18->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-            field_0x18->animateAlpha_80402628(boardFrames, field_0x18->field_0x28, 0);
+            field_0x18->animateAlpha_80402628(boardFrames, field_0x18->getAlpha(), 0);
             field_0x1c->slideX_80402B10(boardFrames, 0, 0.0f, 600.0f);
-            field_0x1c->animateAlpha_80402628(boardFrames, field_0x1c->field_0x28, 0);
+            field_0x1c->animateAlpha_80402628(boardFrames, field_0x1c->getAlpha(), 0);
             restoreAlphas_80476618(this);
             restoreAlphas_804768A0(this);
         }
@@ -2917,7 +2917,7 @@ void FileSelect_804AFF60::fn_803C2E24() {
     for (s32 i = 0; i < 2; i++) {
         if (field_0xd8 > buttonDelay + i * buttonStep) {
             field_0x24[i]->animateMoveY_80402940(buttonFrames, 0, 0.0f, 100.0f);
-            field_0x24[i]->animateAlpha_80402628(buttonFrames, field_0x24[i]->field_0x28, 0);
+            field_0x24[i]->animateAlpha_80402628(buttonFrames, field_0x24[i]->getAlpha(), 0);
             restoreButtonAlphas(this, i);
         }
     }
@@ -2933,9 +2933,9 @@ void FileSelect_804AFF60::fn_803C2E24() {
     }
     // The chosen row moves back down from the first row's place.
     if (field_0xa4 != 0 && field_0xd8 > rowDelay) {
-        field_0x38[field_0xa4]->animateMoveY_80402940(frames, 0, field_0x38[0]->field_0xc - field_0x38[field_0xa4]->field_0xc,
+        field_0x38[field_0xa4]->animateMoveY_80402940(frames, 0, field_0x38[0]->getY() - field_0x38[field_0xa4]->getY(),
                                             0.0f);
-        field_0x44[field_0xa4]->animateMoveY_80402940(frames, 0, field_0x44[0]->field_0xc - field_0x44[field_0xa4]->field_0xc,
+        field_0x44[field_0xa4]->animateMoveY_80402940(frames, 0, field_0x44[0]->getY() - field_0x44[field_0xa4]->getY(),
                                             0.0f);
     }
     if (field_0xd8 > end) {
@@ -3245,7 +3245,7 @@ void FileSelect_804AFF60::fn_803C0A34() {
     field_0x38[field_0xa0]->moveFromCentre_80402E08(0.0f, field_0x38[0]->getY() - field_0x38[field_0xa0]->getY());
     field_0x38[field_0xa0]->field_0x22 = 0;
     field_0x38[field_0xa0]->field_0x26 = 0;
-    field_0x38[field_0xa0]->mPane->setAlpha(field_0x38[field_0xa0]->field_0x28);
+    field_0x38[field_0xa0]->mPane->setAlpha(field_0x38[field_0xa0]->getAlpha());
     setRowAlphas(this, field_0xa0);
     field_0xd8 = 0;
     field_0xda = 0;
@@ -3418,7 +3418,7 @@ void FileSelect_804AFF60::fn_803BF9C4() {
 
     field_0x20->moveFromCentre_80402E08(600.0f, 0.0f);
     field_0x20->field_0x20 = 0;
-    field_0x20->mPane->setAlpha(field_0x20->field_0x28);
+    field_0x20->mPane->setAlpha(field_0x20->getAlpha());
     restoreAlphas_80476938(this);
     field_0x20->field_0x26 = 0;
 
@@ -3529,21 +3529,16 @@ void FileSelect_804AFF60::fn_803BF3BC() {
 // Not auto-inlined: fn_803C579C calls fn_803BF004 out of line in the original
 // (docs/INLINING.md, pragma rule 1).
 #pragma auto_inline off
-// FIXME: 97.00 %, scheduling+regalloc; behaviour clean.
-// Registers and scheduling only: the original keeps `this` in
-// r31 and the table base in r30 (ours r28 / r31) and loads the two rows' y
-// into f0 / f2 (ours f2 / f0); a hand-inlined row-alpha block with a `file`
-// local is the same.
 // fn_803C579C (state 33), once the card manager is done: the board stops,
 // row field_0xa4 moves up to the first row's place and gets its panes'
 // alphas back; state 35, sound 0x62.
 void FileSelect_804AFF60::fn_803BF004() {
     field_0x20->field_0x20 = 0;
     field_0x20->field_0x26 = 0;
-    field_0x38[field_0xa4]->moveFromCentre_80402E08(0.0f, field_0x38[0]->field_0xc - field_0x38[field_0xa4]->field_0xc);
+    field_0x38[field_0xa4]->moveFromCentre_80402E08(0.0f, field_0x38[0]->getY() - field_0x38[field_0xa4]->getY());
     field_0x38[field_0xa4]->field_0x22 = 0;
     field_0x38[field_0xa4]->field_0x26 = 0;
-    field_0x38[field_0xa4]->mPane->setAlpha(field_0x38[field_0xa4]->field_0x28);
+    field_0x38[field_0xa4]->mPane->setAlpha(field_0x38[field_0xa4]->getAlpha());
     setRowAlphas(this, field_0xa4);
     field_0xd8 = 0;
     field_0xda = 0;
@@ -3735,5 +3730,5 @@ void FileSelect_804AFF60::fadeFileRow_803BC6F0(s32 file, f32 alpha) {
 static void pool_80543458(FileSelect_804AFF60* self, s16 frames) {
     f32 t = (f32)(self->field_0xde * self->field_0xde) / (f32)(frames * frames);
     self->field_0x58->moveFromCentre_80402E08(0.0f, 200.0f * t + -200.0f);
-    self->field_0x58->mPane->setAlpha(t * self->field_0x58->field_0x28);
+    self->field_0x58->mPane->setAlpha(t * self->field_0x58->getAlpha());
 }
