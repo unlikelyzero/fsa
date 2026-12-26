@@ -65,7 +65,7 @@ PlayerSwordLevelCheckNPC_804AA590::~PlayerSwordLevelCheckNPC_804AA590() {
     }
 }
 
-// FIXME(shotgun): 99.39 %, missing/extra; behaviour near.
+// FIXME(shotgun): 99.40 %, missing/extra; behaviour near.
 // PlayerSwordLevelCheckNPC_804AA590
 // Still differs: case 13 loads the 5C table's stage index only after the third
 // getGameView call; registers of the loop counters.
@@ -80,8 +80,8 @@ void PlayerSwordLevelCheckNPC_804AA590::update() {
     }
     switch (field_0x244) {
     case 0: {
-        s32 total = 0;
-        for (i = 0; i < 4; i++) {
+        s32 total;
+        for (i = 0, total = 0; i < 4; i++) {
             if (isPlayerBitSet(gGameRoot_8053AAF8, i) == true) {
                 total += fn_80236228(i);
             }
