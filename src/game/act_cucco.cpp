@@ -11,12 +11,12 @@
 #include "game/SpriteParams.h"
 #include "JSystem/JMath/JMath.h"
 #include "std/math.h"
-#include "game/GameMath.h"
 #include "game/ViewLayer.h"
 #include "game/act/act_cucco.h"
 #include "game/act/act_magic_circle.h"
 #include "game/act/act_warp.h"
 #include "game/act/act_wizzrobe.h"
+#include "game/GameMath.h"
 
 // Cucco's Vec members are plain (see act_cucco.h).
 static inline void setVec(Vec& dst, const JGeometry::TVec3f& src) {
@@ -412,7 +412,7 @@ u8 Cucco_804AB8C0::fn_80332378() {
 }
 #pragma auto_inline reset
 
-// FIXME(shotgun): 99.42 %, scheduling+regalloc; behaviour clean.
+// FIXME(shotgun): 99.91 %, scheduling+regalloc; behaviour clean.
 void Cucco_804AB8C0::fn_80331E6C() {
     s32 hi;
     if (field_0x2a4[0] == 1) {
@@ -429,9 +429,7 @@ void Cucco_804AB8C0::fn_80331E6C() {
         if (other != NULL && (other->mActorId == ACTOR_WARP || other->mActorId == ACTOR_CIRC) &&
             getField_0x4() == other->getField_0x4())
         {
-            f32 dx = other->mPos.x - mPos.x;
-            f32 dy = other->mPos.y - mPos.y;
-            if (JGeometry::TUtil<f32>::sqrt(square(dx) + square(dy)) < 12.0f) {
+            if (JGeometry::TUtil<f32>::sqrt(planarDistSq(other->mPos, mPos)) < 12.0f) {
                 if (other->mActorId == ACTOR_WARP) {
                     if (other->getScreenFlagBit_0x3C() == 0 || other->isScreenFlagSet_0x34() == true) {
                         warpSerial = other->mSerial;
@@ -447,7 +445,8 @@ void Cucco_804AB8C0::fn_80331E6C() {
     if (warpSerial < 0 && circleSerial < 0) {
         return;
     }
-    JGeometry::TVec3f target(0.0f, 0.0f, 0.0f);
+    JGeometry::TVec3f target;
+    target.zero();
     s32 newLayer = 0;
     s32 code = 0;
     if (warpSerial >= 0) {
@@ -456,8 +455,7 @@ void Cucco_804AB8C0::fn_80331E6C() {
             return;
         }
         target = warp->field_0x238;
-        s32 layer = getField_0x4();
-        if (!getGameView_802D6A9C()->field_0x131df[layer]) {
+        if (!viewLayerFlag(getField_0x4())) {
             target.z = mPos.z;
         }
         u32 arg = warp->mSpawnParam_0x90;
@@ -470,8 +468,7 @@ void Cucco_804AB8C0::fn_80331E6C() {
             return;
         }
         target = circle->field_0x268;
-        s32 layer = getField_0x4();
-        if (!getGameView_802D6A9C()->field_0x131df[layer]) {
+        if (!viewLayerFlag(getField_0x4())) {
             target.z = mPos.z;
         }
         hi = (circle->mSpawnParam_0x90 >> 24) & 7;
@@ -482,18 +479,20 @@ void Cucco_804AB8C0::fn_80331E6C() {
         if (mPos.z >= 8.0f) {
             return;
         }
-    } else if (code == 0 || code == 3 || code == 0x15 || code == 0x23) {
-        if (mVel_0x3c.y >= 0.0f) {
+    } else {
+        if (code == 0 || code == 3 || code == 0x15 || code == 0x23) {
+            if (mVel_0x3c.y >= 0.0f) {
+                return;
+            }
+        }
+        if (code == 1 || code == 2) {
+            if (mVel_0x3c.y <= 0.0f) {
+                return;
+            }
+        }
+        if ((code == 0x17 && mVel_0x3c.x <= 0.0f) || (code == 0x18 && mVel_0x3c.x >= 0.0f)) {
             return;
         }
-    }
-    if (code == 1 || code == 2) {
-        if (mVel_0x3c.y <= 0.0f) {
-            return;
-        }
-    }
-    if ((code == 0x17 && mVel_0x3c.x <= 0.0f) || (code == 0x18 && mVel_0x3c.x >= 0.0f)) {
-        return;
     }
     mPos = target;
     mLayer_0x4 = newLayer;
@@ -541,9 +540,7 @@ void Cucco_804AB8C0::fn_80331E6C() {
     } else {
         field_0x284--;
         if (field_0x284 <= 0) {
-            f32 dx = field_0x2e8.x - mPos.x;
-            f32 dy = field_0x2e8.y - mPos.y;
-            if (JGeometry::TUtil<f32>::sqrt(square(dx) + square(dy)) > 12.0f) {
+            if (JGeometry::TUtil<f32>::sqrt(planarDistSq(field_0x2e8, mPos)) > 12.0f) {
                 field_0x2a4[0] = 1;
             }
         }
