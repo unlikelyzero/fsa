@@ -2956,7 +2956,7 @@ void ResultScreen_804AF9A0::fn_803AA1F8() {
     }
     for (s32 i = 0; i < 30; i++) {
         if (mEffects_0x1c8[i] != NULL && mEffects_0x1c8[i]->isEnableDeleteEmitter()) {
-            JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+            JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
             manager->forceDeleteEmitter(mEffects_0x1c8[i]);
             mEffects_0x1c8[i] = NULL;
         }
@@ -3046,7 +3046,7 @@ void ResultScreen_804AF9A0::fn_803A9AB8() {
     } else {
         for (s32 i = 0; i < 30; i++) {
             if (mEffects_0x1c8[i] != NULL && mEffects_0x1c8[i]->isEnableDeleteEmitter()) {
-                JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+                JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
                 manager->forceDeleteEmitter(mEffects_0x1c8[i]);
                 mEffects_0x1c8[i] = NULL;
             }

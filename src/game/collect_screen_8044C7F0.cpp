@@ -957,12 +957,12 @@ s32 CollectScreen_804B1D58::fn_8044F680() {
 
     for (s32 i = 0; i < 3; i++) {
         if (field_0xa4[i] != NULL && fn_80453848(field_0xa4[i])) {
-            JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+            JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
             manager->forceDeleteEmitter(field_0xa4[i]);
             field_0xa4[i] = NULL;
         }
         if (field_0xc0[i] != NULL && fn_80453848(field_0xc0[i])) {
-            JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+            JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
             manager->forceDeleteEmitter(field_0xc0[i]);
             field_0xc0[i] = NULL;
         }

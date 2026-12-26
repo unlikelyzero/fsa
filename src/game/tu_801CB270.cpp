@@ -899,7 +899,7 @@ void fn_801CB7A0(JPABaseEmitter* emitter) {
 void fn_801CB71C(JPABaseEmitter** emitter, const JGeometry::TVec3f* pos, s32 height, s32 depth) {
     if (*emitter != NULL) {
         if ((*emitter)->isEnableDeleteEmitter()) {
-            JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+            JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
             manager->forceDeleteEmitter(*emitter);
             *emitter = NULL;
         } else {

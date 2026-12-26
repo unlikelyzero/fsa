@@ -151,38 +151,38 @@ GameRootSub24_8016A3AC::~GameRootSub24_8016A3AC() {
     for (int i = 0; i < 4; i++) {
         JPABaseEmitter* emitter = field_0x140.mEntries[i].field_0x0;
         if (emitter != NULL) {
-            getEffectSystem_8013C824()->mEmitterManager->forceDeleteEmitter(emitter);
+            getEffectSystem_8013C824()->getEmitterManager()->forceDeleteEmitter(emitter);
         }
         if (field_0x140.mEntries[i].field_0x18 != NULL) {
             delete field_0x140.mEntries[i].field_0x18;
         }
     }
     if (field_0x138 != NULL) {
-        JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+        JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
         manager->forceDeleteEmitter(field_0x138);
     }
     if (field_0x13c != NULL) {
-        JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+        JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
         manager->forceDeleteEmitter(field_0x13c);
     }
     if (field_0x130 != NULL) {
-        JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+        JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
         manager->forceDeleteEmitter(field_0x130);
     }
     if (field_0x134 != NULL) {
-        JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+        JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
         manager->forceDeleteEmitter(field_0x134);
     }
     if (field_0x124 != NULL) {
-        JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+        JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
         manager->forceDeleteEmitter(field_0x124);
     }
     if (field_0x128 != NULL) {
-        JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+        JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
         manager->forceDeleteEmitter(field_0x128);
     }
     if (field_0x12c != NULL) {
-        JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+        JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
         manager->forceDeleteEmitter(field_0x12c);
     }
     if (mBgPiramidTexture_0x120 != NULL) {
@@ -255,12 +255,12 @@ void GameRootSub24_8016A3AC::fn_8016DE30() {
             }
         } else {
             if (field_0x128 != NULL) {
-                JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+                JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
                 manager->forceDeleteEmitter(field_0x128);
                 field_0x128 = NULL;
             }
             if (field_0x12c != NULL) {
-                JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+                JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
                 manager->forceDeleteEmitter(field_0x12c);
                 field_0x12c = NULL;
             }
@@ -569,7 +569,7 @@ void fn_8016D398(Mtx view, s32 frame, bool arg2, bool arg3, cls_8016ED88* entrie
         }
         if (entry->field_0x0 != NULL) {
             if (entry->field_0x0->isEnableDeleteEmitter()) {
-                JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+                JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
                 manager->forceDeleteEmitter(entry->field_0x0);
                 entry->field_0x0 = NULL;
             } else {
@@ -1369,15 +1369,15 @@ void GameRootSub24_8016A3AC::fn_8016A330() {
 
 void GameRootSub24_8016A3AC::fn_8016A2B4() {
     if (field_0x124 != NULL) {
-        JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+        JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
         manager->forceDeleteEmitter(field_0x124);
     }
     if (field_0x128 != NULL) {
-        JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+        JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
         manager->forceDeleteEmitter(field_0x128);
     }
     if (field_0x12c != NULL) {
-        JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+        JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
         manager->forceDeleteEmitter(field_0x12c);
     }
 }

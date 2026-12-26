@@ -496,7 +496,7 @@ void TotalScreen_804B03D8::fn_803D75B0() {
     }
     for (s32 i = 1; i < 3; i++) {
         if (field_0x4c[i] != NULL && field_0x4c[i]->isEnableDeleteEmitter()) {
-            JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+            JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
             manager->forceDeleteEmitter(field_0x4c[i]);
             field_0x4c[i] = NULL;
         }

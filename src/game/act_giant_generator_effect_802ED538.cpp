@@ -277,9 +277,9 @@ void GiantGeneratorEffect_804AA350::update() {
         mEmitter238->mGlobalPrmClr.a = field_0x275;
         field_0x250--;
         if (field_0x250 <= 0) {
-            getEffectSystem_8013C824()->mEmitterManager->forceDeleteEmitter(mEmitter234);
+            getEffectSystem_8013C824()->getEmitterManager()->forceDeleteEmitter(mEmitter234);
             mEmitter234 = NULL;
-            getEffectSystem_8013C824()->mEmitterManager->forceDeleteEmitter(mEmitter238);
+            getEffectSystem_8013C824()->getEmitterManager()->forceDeleteEmitter(mEmitter238);
             mEmitter238 = NULL;
             field_0x275 = 0xFF;
             field_0x24c++;
@@ -318,7 +318,7 @@ void GiantGeneratorEffect_804AA350::update() {
         mEmitter230->mGlobalPrmClr.a = field_0x275;
         if (field_0x268.z >= 40.0f) {
             field_0x268.z = 40.0f;
-            getEffectSystem_8013C824()->mEmitterManager->forceDeleteEmitter(mEmitter230);
+            getEffectSystem_8013C824()->getEmitterManager()->forceDeleteEmitter(mEmitter230);
             mEmitter230 = NULL;
             field_0x24c = 12;
         }
@@ -360,9 +360,9 @@ void GiantGeneratorEffect_804AA350::update() {
             setEmitterPos_8013CB44(mEmitter240, &field_0x268, 0, -1, false);
             setEmitterPos_8013CB44(mEmitter244, &field_0x268, 0, -1, false);
         } else {
-            getEffectSystem_8013C824()->mEmitterManager->forceDeleteEmitter(mEmitter240);
+            getEffectSystem_8013C824()->getEmitterManager()->forceDeleteEmitter(mEmitter240);
             mEmitter240 = NULL;
-            getEffectSystem_8013C824()->mEmitterManager->forceDeleteEmitter(mEmitter244);
+            getEffectSystem_8013C824()->getEmitterManager()->forceDeleteEmitter(mEmitter244);
             mEmitter244 = NULL;
             field_0x24c = 16;
         }

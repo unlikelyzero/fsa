@@ -63,7 +63,7 @@ static inline void createEmitter(JPABaseEmitter** emitter, u16 id) {
 // Deletes the emitter once it may be deleted and has no particles left.
 static inline void deleteFinishedEmitter(JPABaseEmitter** emitter) {
     if (*emitter != NULL && (*emitter)->isEnableDeleteEmitter()) {
-        JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+        JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
         manager->forceDeleteEmitter(*emitter);
         *emitter = NULL;
     }
@@ -226,7 +226,7 @@ Title_804AF820::~Title_804AF820() {
         deleteEmitter(&field_0x34[i]);
     }
     deleteEmitter(&field_0x44);
-    getEffectSystem_8013C824()->mEmitterManager->forceDeleteAllEmitter();
+    getEffectSystem_8013C824()->getEmitterManager()->forceDeleteAllEmitter();
     mHeap->destroy();
     delete mScreen;
     mScreen = NULL;

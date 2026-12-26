@@ -930,7 +930,7 @@ void GameRoot_8049EF20::fn_80137300() {
                 field_0x60 = 0;
                 field_0x64 = 0;
                 field_0x58 = 2;
-                getEffectSystem_8013C824()->mEmitterManager->forceDeleteAllEmitter();
+                getEffectSystem_8013C824()->getEmitterManager()->forceDeleteAllEmitter();
                 lbl_8053ACA8->fn_802B1DE8();
                 JUTGamePad::C3ButtonReset::sResetOccurred = false;
                 JUTGamePad::C3ButtonReset::sCallback = fn_80139994;
@@ -1379,7 +1379,7 @@ void GameRoot_8049EF20::fn_80135A04(s32 mode) {
         }
         break;
     case 12:
-        getEffectSystem_8013C824()->mEmitterManager->forceDeleteAllEmitter();
+        getEffectSystem_8013C824()->getEmitterManager()->forceDeleteAllEmitter();
         deleteModeScreen_801352F4(1);
         deleteModeScreen_801352F4(2);
         deleteModeScreen_801352F4(3);

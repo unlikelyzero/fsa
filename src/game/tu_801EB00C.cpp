@@ -78,7 +78,7 @@ static inline void updateEmitter(JPABaseEmitter** emitter, const JGeometry::TVec
                                  const cls_801EBA14& param, bool remove, u8 alpha) {
     if (*emitter != NULL) {
         if (remove) {
-            JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+            JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
             manager->forceDeleteEmitter(*emitter);
             *emitter = NULL;
         } else {

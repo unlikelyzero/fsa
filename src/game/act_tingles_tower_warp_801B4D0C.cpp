@@ -86,14 +86,14 @@ void TinglesTowerWarp_804A38D4::init() {
 TinglesTowerWarp_804A38D4::~TinglesTowerWarp_804A38D4() {
     for (s32 i = 0; i < 3; i++) {
         if (mEmitters294[i] != NULL) {
-            JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+            JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
             manager->forceDeleteEmitter(mEmitters294[i]);
             mEmitters294[i] = NULL;
         }
     }
     for (s32 i = 0; i < 20; i++) {
         if (mEmitters2A0[i] != NULL) {
-            JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+            JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
             manager->forceDeleteEmitter(mEmitters2A0[i]);
             mEmitters2A0[i] = NULL;
         }

@@ -2967,7 +2967,7 @@ bool Player_804A6F38::fn_8024B108(s32 frames) {
         }
         setGroupMode_80248004(4, false);
         if (mGroupSpotEmitter_0x1388 != NULL) {
-            JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+            JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
             manager->forceDeleteEmitter(mGroupSpotEmitter_0x1388);
             mGroupSpotEmitter_0x1388 = NULL;
         }

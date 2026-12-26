@@ -2341,7 +2341,7 @@ void releaseEmitter_801EE434(JPABaseEmitter* emitter) {
             emitter->clearStatus(JPAEMIT_Immortal);
             emitter->becomeInvalidEmitter();
         } else {
-            getEffectSystem_8013C824()->mEmitterManager->forceDeleteEmitter(emitter);
+            getEffectSystem_8013C824()->getEmitterManager()->forceDeleteEmitter(emitter);
         }
     }
 }

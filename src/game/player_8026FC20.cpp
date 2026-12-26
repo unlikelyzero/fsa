@@ -2816,7 +2816,7 @@ void Player_804A6F38::fn_80274CB8() {
     if (mChargeEmitter_0x1274 != NULL) {
         setEmitterPos_8013CB44(mChargeEmitter_0x1274, &mChargeEffectPos_0x12a4, 0, -1, true);
         if (mChargeEmitter_0x1274->isEnableDeleteEmitter()) {
-            JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+            JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
             manager->forceDeleteEmitter(mChargeEmitter_0x1274);
             mChargeEmitter_0x1274 = NULL;
         }
@@ -2824,7 +2824,7 @@ void Player_804A6F38::fn_80274CB8() {
     if (mChargeEmitter_0x128c != NULL) {
         setEmitterPos_8013CB44(mChargeEmitter_0x128c, &mChargeEffectPos_0x12a4, 0, -1, true);
         if (mChargeEmitter_0x128c->isEnableDeleteEmitter()) {
-            JPAEmitterManager* manager = getEffectSystem_8013C824()->mEmitterManager;
+            JPAEmitterManager* manager = getEffectSystem_8013C824()->getEmitterManager();
             manager->forceDeleteEmitter(mChargeEmitter_0x128c);
             mChargeEmitter_0x128c = NULL;
         }
