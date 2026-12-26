@@ -1653,6 +1653,7 @@ public:
     // (fn_803CC17C, before it waits in state 0xD).
     void fn_803B9DDC();
 
+    u8 getField_0x1ff4() const { return field_0x1ff4; }
     /* 0x0004 */ u8 field_0x4[0x20 - 0x4];
     /* 0x0020 */ u8 mHeader[0x260];
     /* 0x0280 */ u8 mSave[0x1FCC - 0x280];

@@ -52,7 +52,7 @@ SaveFileBody_803B950C lbl_80526020[3] ATTRIBUTE_ALIGN(32);
 
 static inline bool isCardStatusValid(CARDFileInfo* file) {
     CARDStat stat;
-    CARDGetStatus(lbl_8051C1A0.field_0x1ff4, file->fileNo, &stat);
+    CARDGetStatus(lbl_8051C1A0.getField_0x1ff4(), file->fileNo, &stat);
     if (stat.iconAddr != 0 || stat.commentAddr != 0x1C00 ||
     CARDGetBannerFormat(&stat) != CARD_STAT_BANNER_C8 ||
         CARDGetIconAnim(&stat) != CARD_STAT_ANIM_LOOP ||
@@ -77,7 +77,7 @@ static inline bool isCardStatusValid(CARDFileInfo* file) {
     return true;
 }
 
-// FIXME: 92.96 %, missing/extra; behaviour near.
+// FIXME: 93.30 %, missing/extra; behaviour near.
 s32 fn_803BBF08(CARDFileInfo* file, void* src, void* bodySrc, u32 size, u32 bodySize) {
     snprintf((char*)(lbl_805222C0 + 0x1C00), 0x20, "Four Swords Adventures");
     OSCalendarTime cal;
@@ -182,7 +182,7 @@ s32 fn_803BBF08(CARDFileInfo* file, void* src, void* bodySrc, u32 size, u32 body
 // Reads both save images, repairs each file of the first from the second (or
 // clears it) when its checksum fails, writes the images back when it took a copy,
 // clamps every file's counters, and hands the save data and bodies out.
-// FIXME: 93.77 %, missing/extra; behaviour near.
+// FIXME: 94.15 %, missing/extra; behaviour near.
 s32 fn_803BAEF4(CARDFileInfo* file, void* dst, void* bodyDst, u32 size, u32 bodySize) {
     SaveSector_803BACF8* img1 = &lbl_8051E2C0;
     SaveSector_803BACF8* img2 = &lbl_805202C0;
@@ -398,7 +398,7 @@ s32 fn_803BAEF4(CARDFileInfo* file, void* dst, void* bodyDst, u32 size, u32 body
     lbl_8051C1A0.field_0x2000 = img1->mHeader;
 
     u64 serial;
-    CARDGetSerialNo(lbl_8051C1A0.field_0x1ff4, &serial);
+    CARDGetSerialNo(lbl_8051C1A0.getField_0x1ff4(), &serial);
     if (serial != lbl_8051C1A0.field_0x1ff8) {
         memcpy(lbl_805242C0, img1->mBodies, 0x1D4C);
         memcpy(lbl_80526020, img2->mBodies, 0x1D4C);
