@@ -101,7 +101,7 @@ TinglesTowerWarp_804A38D4::~TinglesTowerWarp_804A38D4() {
 }
 
 // 0x801B56A0.
-// FIXME(shotgun): 90.57 %, missing/extra; behaviour drift.
+// FIXME(shotgun): 90.58 %, missing/extra; behaviour drift.
 void TinglesTowerWarp_804A38D4::fn_801B56A0() {
     JGeometry::TVec3f target;
     JGeometry::TBox2f box = mBox;
@@ -207,7 +207,7 @@ void TinglesTowerWarp_804A38D4::fn_801B56A0() {
                     done++;
                     fn_80230498(i, &field_0x264[i], 0x3F, 0xFF, -0x80, -0x80, true);
                 } else {
-                    setPlayerFacing_80230BF4(i, angleToDir_801F681C((s32)(10430.378f * JMath::atanTable_.atan2_(-dx, -dy))));
+                    setPlayerFacing_80230BF4(i, angleToDir_801F681C((s32)(JMath::atanTable_.atan2_(-dx, -dy) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180()))));
                     fn_802303FC(i, &field_0x264[i], 0xFF);
                 }
             } else {
