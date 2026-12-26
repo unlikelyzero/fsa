@@ -135,7 +135,7 @@ void UnknownBOME_804A0738::update() {
     }
     if (field_0x268 < 5) {
         JGeometry::TVec3f p;
-        p.set(0.0f, 0.0f, 0.0f);
+        p.zero();
         const JGeometry::TVec2f& p1 = field_0x2ec[field_0x268].p1;
         p.x = p1.x;
         p.y = p1.y;
