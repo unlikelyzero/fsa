@@ -62,10 +62,8 @@ void ShadowLinkFight_801C0D70::fn_801C1440(s32 serial) {
 }
 
 // 0x801C1374
-// FIXME: 99.41 %, regalloc-only; behaviour clean.
-// Only r3/r5 are swapped between hasGen and the field_0x8 reload.
 void ShadowLinkFight_801C0D70::fn_801C1374(bool flag) {
-    bool hasGen = (s32)field_0x50 >= 0;
+    bool hasGen = !((s32)field_0x50 < 0);
     field_0x8++;
     s32 count = field_0x8;
     if (field_0x8 == field_0x4 && (!hasGen || flag)) {
