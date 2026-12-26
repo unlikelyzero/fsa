@@ -85,7 +85,7 @@ static inline s32 kind(u32 f) {
     return f & 0xF;
 }
 
-// FIXME(shotgun): 99.06 %, missing/extra; behaviour drift.
+// FIXME(shotgun): 99.09 %, missing/extra; behaviour drift.
 // Still differs: the original loads 16.0f once for both scrollTo coordinates (kinds 4-7) and keeps
 // mSpawnParam_0x90 & 0x80 for all three field4 tests; r30 / r31 swapped in scrollTo.
 // The four-player gate sequence: 0 waits until every player stands in mBox (on this layer),
@@ -334,7 +334,7 @@ void SpiralStaircase_804A7A68::update() {
                                        16.0f * offsetY(getField_0x90()) + field_0x238[0].y));
             break;
         }
-        u32 param = getField_0x90();
+        const u32 param = getField_0x90();
         if (field4(param) == -8) {
             lbl_8053AED0->fn_8043A608();
         } else if (field4(param) != 0) {
