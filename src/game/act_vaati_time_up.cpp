@@ -54,7 +54,7 @@ void VaatiTimeUp_804ACCC0::init() {
     field_0x2b8 = 0;
 }
 
-// FIXME: 99.81 %, regalloc-only; behaviour clean.
+// FIXME: 99.84 %, regalloc-only; behaviour clean.
 void VaatiTimeUp_804ACCC0::update() {
     if (field_0x2b8 != 0) {
         cls_804A03A8* sub = gGameRoot2_8053AB10->field_0x30;
@@ -172,7 +172,7 @@ void VaatiTimeUp_804ACCC0::draw() {
 void VaatiTimeUp_804ACCC0::steer() {
     if (field_0x2c4 <= 0 || (field_0x2c0 <= 0 && mPos.x >= field_0x290 && mPos.y >= field_0x294)) {
         pickTarget();
-        field_0x2d0 = (u16)(s32)(10430.378f * JMath::atanTable_.atan2_(field_0x290 - mPos.x, field_0x294 - mPos.y));
+        field_0x2d0 = (u16)(s32)(JMath::atanTable_.atan2_(field_0x290 - mPos.x, field_0x294 - mPos.y) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180()));
         field_0x2c4 = 6;
     }
     addCalcAngle2_801F714C(&field_0x2cc, field_0x2d0, 20, 0x1000);
