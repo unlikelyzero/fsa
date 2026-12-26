@@ -101,9 +101,10 @@ TinglesTowerWarp_804A38D4::~TinglesTowerWarp_804A38D4() {
 }
 
 // 0x801B56A0.
-// FIXME(shotgun): 90.58 %, missing/extra; behaviour drift.
+// FIXME(shotgun): 90.63 %, missing/extra; behaviour drift.
 void TinglesTowerWarp_804A38D4::fn_801B56A0() {
     JGeometry::TVec3f target;
+    s32 i;
     JGeometry::TBox2f box = mBox;
     JGeometry::TVec3f pos = mPos;
     box.i.x += mPos.x;
@@ -156,7 +157,7 @@ void TinglesTowerWarp_804A38D4::fn_801B56A0() {
         break;
     case 3: {
         s32 far = 0;
-        for (s32 i = 0; i < gGameRoot_8053AAF8->getPlayerCount_80138A30(); i++) {
+        for (i = 0; i < gGameRoot_8053AAF8->getPlayerCount_80138A30(); i++) {
             f32 dx = getPlayerPos_8023E724(i)->x - mPos.x;
             f32 dy = getPlayerPos_8023E724(i)->y - mPos.y;
             if (std::sqrtf(dx * dx + dy * dy) > 33.0f) {
