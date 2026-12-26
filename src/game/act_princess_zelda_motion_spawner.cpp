@@ -65,7 +65,7 @@ static inline void setViewBit(s32 bit) {
 // Message ids by the spawner's bits 8-11 (field_0x258).
 static u32 lbl_804A3740[] = {0x2D6, 0x2F0, 0x2F1, 0x2F3, 0x2F7, 0x2F8, 0x2F9};
 
-// FIXME(shotgun): 96.34 %, scheduling+regalloc + reloc-name; behaviour drift.
+// FIXME(shotgun): 96.72 %, scheduling+regalloc + reloc-name; behaviour drift.
 // Registers and instruction order still differ.
 void PrincessZeldaMotionObjectSpawner_804A375C::update() {
     s32 dir = -1;
@@ -79,10 +79,10 @@ void PrincessZeldaMotionObjectSpawner_804A375C::update() {
                 field_0x94 = 1;
             } else {
                 field_0x94 = 0;
-                JGeometry::TBox2f box = mBox2;
+                JGeometry::TBox2f box(mBox2);
                 box.i.x += mHomePos.x;
-                box.f.x += mHomePos.x;
                 box.i.y += mHomePos.y;
+                box.f.x += mHomePos.x;
                 box.f.y += mHomePos.y;
                 fn_8022FEB8(&box, mLayer_0x4, mSerial, false, false);
                 field_0x248 = fn_8022FD8C(mSerial);
