@@ -54,7 +54,7 @@ void EnemySpawnArea_804A2CB0::init() {
     mState = 0;
 }
 
-// FIXME: 99.56 %, scheduling+regalloc; behaviour clean.
+// FIXME: 99.71 %, scheduling+regalloc; behaviour clean.
 // Register allocation only: the two random-offset sequences use r4/r5
 // swapped for the global pointer and the LCG multiplier, and in the second loop the
 // counters i and gone are in r31/r30 here, r30/r31 in the original.
@@ -94,8 +94,8 @@ void EnemySpawnArea_804A2CB0::update() {
         // fall through
     case 1:
         if (mTimer0 == 0) {
-            s32 gone = 0;
-            for (i = 0; i < mCount; i++) {
+            s32 gone;
+            for (i = 0, gone = 0; i < mCount; i++) {
                 if (getActorManager_801F856C()->findActorBySerial_801F666C(mSerials[i]) == NULL) {
                     mSerials[i] = -1;
                     if (mMode == 0) {
