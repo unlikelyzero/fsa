@@ -32,7 +32,7 @@ Cucco_804AB8C0::~Cucco_804AB8C0() {
     releaseEmitter_801EE434(mEmitter300);
 }
 
-// FIXME(shotgun): 94.60 %, scheduling+regalloc; behaviour clean.
+// FIXME(shotgun): 94.63 %, scheduling+regalloc; behaviour clean.
 void Cucco_804AB8C0::init() {
     u16 angle = 0;
     mBox.i.x = -7.0f;
@@ -110,9 +110,7 @@ void Cucco_804AB8C0::init() {
     field_0x2b8.y = 0.0f;
     field_0x2b8.z = 0.0f;
     mVel_0x3c.set(0.0f, 0.0f, 0.0f);
-    field_0x2c4.x = 0.0f;
-    field_0x2c4.y = 0.0f;
-    field_0x2c4.z = 0.0f;
+    field_0x2c4.x = field_0x2c4.y = field_0x2c4.z = 0.0f;
     field_0x184 = 20.0f;
     field_0x284 = 0;
     field_0x2e8 = mPos;
@@ -414,8 +412,9 @@ u8 Cucco_804AB8C0::fn_80332378() {
 }
 #pragma auto_inline reset
 
-// FIXME(shotgun): 99.33 %, scheduling+regalloc; behaviour clean.
+// FIXME(shotgun): 99.42 %, scheduling+regalloc; behaviour clean.
 void Cucco_804AB8C0::fn_80331E6C() {
+    s32 hi;
     if (field_0x2a4[0] == 1) {
     s32 count;
     ActorBase_804A5770* other;
@@ -462,7 +461,7 @@ void Cucco_804AB8C0::fn_80331E6C() {
             target.z = mPos.z;
         }
         u32 arg = warp->mSpawnParam_0x90;
-        s32 hi = (arg >> 24) & 7;
+        hi = (arg >> 24) & 7;
         newLayer = hi == 0 ? hi : hi + 7;
         code = arg & 0x7F;
     } else if (circleSerial > 0) {
@@ -475,7 +474,7 @@ void Cucco_804AB8C0::fn_80331E6C() {
         if (!getGameView_802D6A9C()->field_0x131df[layer]) {
             target.z = mPos.z;
         }
-        s32 hi = (circle->mSpawnParam_0x90 >> 24) & 7;
+        hi = (circle->mSpawnParam_0x90 >> 24) & 7;
         newLayer = hi == 0 ? hi : hi + 7;
         code = 6;
     }
@@ -1016,8 +1015,9 @@ void Cucco_804AB8C0::update() {
                     field_0x230 = 5;
                 } else {
                     field_0x94 = 0xFFFF;
-                    s32 shift = 0;
-                    for (s32 i = 0; i < 4; i++, shift += 0x10) {
+                    s32 shift;
+                    s32 i;
+                    for (i = 0, shift = 0; i < 4; i++, shift += 0x10) {
                         if (i != field_0x25c && isPlayerActive_8023F264(i)) {
                             if (field_0x94 == 0xFFFF) {
                                 field_0x94 = i;
