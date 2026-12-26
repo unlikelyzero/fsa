@@ -370,7 +370,18 @@ void VaatiCutscene_8049D940::fn_80115D8C(const JGeometry::TVec3f* pos, JGeometry
 // Not auto-inlined: fn_80115A7C calls fn_80115BC4 out of line in the original (docs/INLINING.md, pragma
 // rule 1).
 #pragma auto_inline off
-// FIXME: 97.37 %, missing/extra; behaviour near.
+// Where value lies between from and to, clamped to 0..1.
+static inline f32 ratio(f32 value, f32 from, f32 to) {
+    f32 t = (value - from) * (1.0f / (to - from));
+    if (t > 1.0f) {
+        t = 1.0f;
+    } else if (t < 0.0f) {
+        t = 0.0f;
+    }
+    return t;
+}
+
+// FIXME: 98.29 %, missing/extra; behaviour near.
 // one extra frsp after the __fsel
 // (the intrinsic returns a double; the original scales by the fsel result directly),
 // plus .sdata2 literal symbol names.
@@ -381,12 +392,7 @@ void VaatiCutscene_8049D940::fn_80115BC4(const JGeometry::TVec3f* pos, JGeometry
         f32 dy = pos->y - mPos.y;
         f32 dist = JMAFastSqrt(square(dx) + square(dy));
         if (dist <= 90.0f) {
-            f32 t = (dist - 90.0f) * -0.014285714f;
-            if (t > 1.0f) {
-                t = 1.0f;
-            } else if (t < 0.0f) {
-                t = 0.0f;
-            }
+            f32 t = ratio(dist, 90.0f, 20.0f);
             f32 speed = 0.2f + t / 2.0f;
             pull.sub(mPos, *pos);
             pull.z = 0.0f;
