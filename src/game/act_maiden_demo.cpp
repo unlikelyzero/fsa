@@ -160,9 +160,8 @@ void MaidenCutscene_8049D740::draw() {
     }
 }
 
-// FIXME: 98.43 %, regalloc-only; behaviour clean.
 void MaidenCutscene_8049D740::vfunc_0x54() {
-    s32 id = fn_8011921C()->field_0x8;
+    s32 id = fn_8011921C()->getField_0x8();
     switch (field_0x23c) {
     case 0:
         if (id == lbl_8046471C[2]) {
