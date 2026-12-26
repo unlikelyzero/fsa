@@ -459,7 +459,7 @@ void TowerAppearanceDemo_8049E770::fn_8012B02C() {
     }
 }
 
-// FIXME(shotgun): 99.81 %, operands; behaviour clean.
+// FIXME(shotgun): 99.89 %, operands; behaviour clean.
 void TowerAppearanceDemo_8049E770::fn_8012AA84() {
     if (field_0x250 >= 1300) {
         if (field_0x250 == 1300) {
@@ -553,7 +553,7 @@ void TowerAppearanceDemo_8049E770::fn_8012AA84() {
         field_0x230++;
     }
     f32 posY = field_0x238.y;
-    f32 halfH = field_0x248;
+    f32 halfH = getField_0x248();
     f32 posX = field_0x238.x;
     f32 y1 = posY + halfH;
     f32 y0 = posY - halfH;
