@@ -86,7 +86,7 @@ bool Grass_804A92D0::fn_802CF598() {
     // FIXME: 98.73 %. The original copies the search result into the
     // previous-serial register (`mr r29, r30`) before the sign test; ours
     // coalesces the two into one register, so that copy is missing.
-    s32 found;
+    int found;
     s32 prev = -1;
     JGeometry::TBox2f box(mBox);
     box.addPos(mPos.x, mPos.y);
