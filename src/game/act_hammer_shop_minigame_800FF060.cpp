@@ -100,9 +100,10 @@ inline void HammerShopMinigame_8049C858::facePlayer_inline() {
     }
 }
 
-// FIXME(shotgun): 99.81 %, regalloc-only; behaviour near.
+// FIXME(shotgun): 99.85 %, regalloc-only; behaviour near.
 void HammerShopMinigame_8049C858::update() {
     JGeometry::TVec3f msgPos = mPos;
+    s32 i;
     msgPos.y -= 50.0f;
     JGeometry::TVec3f focus = mPos;
     JGeometry::TBox2f box = mBox;
@@ -354,7 +355,7 @@ void HammerShopMinigame_8049C858::update() {
             field_0x230 = 8;
             field_0x248 = 0;
             getActorManager_801F856C()->fn_801F6884();
-            for (s32 i = 0; i < 4; i++) {
+            for (i = 0; i < 4; i++) {
                 if (!hasPlayerLeader_8022F514(i)) {
                     fn_802372F8(i, field_0x28c[i], field_0x29c[i]);
                 }
