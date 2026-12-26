@@ -116,7 +116,7 @@ void ActorManager_804A5800::fn_801F8E4C() {
     field_0x3041 = 0;
 }
 
-// FIXME(shotgun): 99.11 %, scheduling+regalloc; behaviour clean.
+// FIXME(shotgun): 99.28 %, scheduling+regalloc; behaviour clean.
 // The per-frame update pass. Clears the per-frame serial list (mPushSerials_0x201c), steps the
 // collision box lists, then updates each live actor: with GameView's isInTransition_802DCD0C only those
 // flagged for it (0x11E / 0xC4 / 0xCC); otherwise all of them unless paused (0x11F keeps them
@@ -233,8 +233,8 @@ void ActorManager_804A5800::fn_801F871C() {
                        actor->mMapBox_0x80.f.x - actor->mMapBox_0x80.i.x > 0.0f &&
                        actor->mMapBox_0x80.f.y - actor->mMapBox_0x80.i.y > 0.0f && actor->mLife > 0)
             {
-                s32 serial = actor->mSerial;
-                s32 layer = actor->mLayer_0x4;
+                s32 serial = actor->getSerial();
+                s32 layer = actor->getField_0x4();
                 CollisionBoxes_8020D58C* boxes = fn_8020D58C();
                 if (boxes->mLists[boxes->field_0x1].containsPointOfOther_8020D6AC(layer, &actor->mPos, serial, NULL)) {
                     mActors[i]->die_0x24();
@@ -716,14 +716,14 @@ s32 ActorManager_804A5800::fn_801F732C(s32 layer, const JGeometry::TVec3f* cente
     s32 serial = -1;
     for (s32 i = 0; i < mActorEnd; i++) {
         if (mActors[i] != NULL && mActors[i]->mAlive && layer == mActors[i]->mLayer_0x4 &&
-            excludeSerial != mActors[i]->mSerial && mActors[i]->getPos()->z <= 16.0f &&
+            excludeSerial != mActors[i]->mSerial && mActors[i]->getPos().z <= 16.0f &&
             fn_801CC9B0(mActors[i]))
         {
-            if (square(mActors[i]->getPos()->x - center->x) + square(mActors[i]->getPos()->y - center->y) <=
+            if (square(mActors[i]->getPos().x - center->x) + square(mActors[i]->getPos().y - center->y) <=
                 radiusSq)
             {
                 f32 dist =
-                    square(mActors[i]->getPos()->x - from->x) + square(mActors[i]->getPos()->y - from->y);
+                    square(mActors[i]->getPos().x - from->x) + square(mActors[i]->getPos().y - from->y);
                 if (dist < best) {
                     best = dist;
                     serial = mActors[i]->mSerial;

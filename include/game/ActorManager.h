@@ -82,7 +82,7 @@ public:
     // 0x80457840 (game/actor_sound_obj_80455CA4.cpp): r3 is this, r4 the position (NULL
     // clears the pointer at 0x14). Stores r4 at 0x34, copies it to field_0x38
     // and points mSoundPos (JAUSoundObject 0x14) at the copy.
-    void fn_80457840(JGeometry::TVec3f* pos);
+    void fn_80457840(const JGeometry::TVec3f* pos);
 
     // Inline, called out of line by the spawner (0x801FF738, game/tu_801F9484.cpp):
     // field_0x31 = 1, as the constructor does.
@@ -91,7 +91,7 @@ public:
     /* 0x30 */ u8 field_0x30; // cleared by the constructor; not read by any caller yet
     /* 0x31 */ u8 field_0x31; // 1 in the constructor; cleared by fn_80456120
     /* 0x32 */ u8 field_0x32[2]; // not read by any caller yet
-    /* 0x34 */ JGeometry::TVec3f* field_0x34; // the position passed to fn_80457840
+    /* 0x34 */ const JGeometry::TVec3f* field_0x34; // the position passed to fn_80457840
     /* 0x38 */ JGeometry::TVec3f field_0x38; // copy of *field_0x34, read through mSoundPos
     /* 0x44 */ u8 field_0x44; // stored by fn_804561D8 (its 4th argument)
     /* 0x45 */ u8 field_0x45; // cleared by the constructor

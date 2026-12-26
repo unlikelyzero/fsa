@@ -586,7 +586,7 @@ void CrystalCutscene5464_804AE088::fn_8036AC58(s32 arg) {
         params.field_0x10.set(0xFF, 0xFF, 0xFF, 0xFF - field_0x24c);
     }
     if (field_0x240 == 0x1C || field_0x240 == 0x1D || field_0x240 == 0x1E || field_0x240 == 0x21 || field_0x240 == 0x22 || field_0x240 == 0x23) {
-        JGeometry::TVec3f* pos = getPos();
+        const JGeometry::TVec3f* pos = &getPos();
         s32 frame = field_0x264 + 0x1B3;
         if (mLayer_0x4 < 8) {
             void* res = gGameRoot_8053AAF8->field_0xa4->getResource('SOB ', "enemy_gc_sob.bin");
@@ -594,7 +594,7 @@ void CrystalCutscene5464_804AE088::fn_8036AC58(s32 arg) {
         }
         showGbaSprite_803075AC(mSerial, getField_0x4(), &mPos, field_0x264 + 0x1B3, 0, 1, -1, false, 0, 0);
     } else {
-        JGeometry::TVec3f* pos = getPos();
+        const JGeometry::TVec3f* pos = &getPos();
         s32 frame = arg + field_0x318.mCel;
         if (mLayer_0x4 < 8) {
             void* res = gGameRoot_8053AAF8->field_0xa4->getResource('SOB ', "enemy_gc_sob.bin");
@@ -914,7 +914,7 @@ void CrystalCutscene5464_804AE088::fn_80369DDC() {
 
 void pool_80542C58(CrystalCutscene5464_804AE088* self);
 
-// FIXME: 98.17 %, different + reloc-name; behaviour near.
+// FIXME: 98.23 %, different + reloc-name; behaviour near.
 void CrystalCutscene5464_804AE088::fn_80368CD8() {
     if (field_0x258 != 0) {
         field_0x258--;
@@ -969,8 +969,8 @@ void CrystalCutscene5464_804AE088::fn_80368CD8() {
                 }
             }
         }
-        pos.set(mPos);
-        pos.y += 16.0f + ((mSpawnPos.y - mPos.y) - 32.0f);
+        pos.set(getPos());
+        pos.y += 16.0f + ((mSpawnPos.y - getPos().y) - 32.0f);
         if (field_0x240 >= 0x1C) {
             if (field_0x240 <= 0x20) {
                 pos.y += 16.0f;
@@ -1010,7 +1010,7 @@ void CrystalCutscene5464_804AE088::fn_80368CD8() {
             moveToward_801CD950(&field_0x284, 0.02f, 0.0004f);
             moveToward_801CD950(&field_0x27c, 0.15f, 0.01f);
             mPos.y -= field_0x27c;
-            if (mPos.y <= mSpawnPos.y - 48.0f) {
+            if (getPos().y <= mSpawnPos.y - 48.0f) {
                 mPos.y = mSpawnPos.y - 48.0f;
             }
             field_0x24c += 2;
@@ -1316,7 +1316,7 @@ void CrystalCutscene5464_804AE088::fn_80368660() {
                         }
                     }
                     params.field_0x10.set(255, 255, 255, 255 - field_0x24c);
-                    JGeometry::TVec3f* pos = getPos();
+                    const JGeometry::TVec3f* pos = &getPos();
                     s32 frame = field_0x264 + lbl_80474DC4[i];
                     if (mLayer_0x4 < 8) {
                         void* res = gGameRoot_8053AAF8->field_0xa4->getResource('SOB ', "enemy_gc_sob.bin");

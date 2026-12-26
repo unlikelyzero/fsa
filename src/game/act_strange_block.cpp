@@ -87,7 +87,7 @@ void StrangeBlock_804AC2D8::init() {
 
 inline void StrangeBlock_804AC2D8::checkTalk() {
     JGeometry::TBox2f talkBox(mBox);
-    const JGeometry::TVec3f* pos = getPos();
+    const JGeometry::TVec3f* pos = &getPos();
     talkBox.i.x += pos->x;
     talkBox.i.y += pos->y;
     talkBox.f.x += pos->x;
