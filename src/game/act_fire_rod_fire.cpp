@@ -709,8 +709,8 @@ s32 FireRodFire_804A89F0::fn_802BA9F0() {
     return field_0x260;
 }
 
-// FIXME(shotgun): 96.44 %, scheduling+regalloc + reloc-name; behaviour clean.
-bool FireRodFire_804A89F0::isBlocked_0x4C(s32 layer, const JGeometry::TVec3f* pos) {
+// FIXME(shotgun): 99.16 %, scheduling+regalloc + reloc-name; behaviour clean.
+bool FireRodFire_804A89F0::isBlocked_0x4C(const s32 layer, const JGeometry::TVec3f* pos) {
     u32 ignoreIds[5] = {'TOMI', 'IPOT', 'WDRY', 'ICEB', 'NULL'};
     if (field_0x264 != 1) {
         ignoreIds[3] = 'NULL';
