@@ -37,7 +37,6 @@ static const s16* lbl_804A5D38[10] = {
     lbl_8046A338, lbl_8046A348,
 };
 
-// FIXME(shotgun): 98.51 %, scheduling+regalloc; behaviour clean.
 void SlimeFormation_804A5D60::init() {
     EnemyBase_804A4808::init();
     mBox.i.set(1.0f, 1.0f);
@@ -77,7 +76,11 @@ void SlimeFormation_804A5D60::init() {
         } else {
             angle = randInt_801CD664(0x10000);
         }
-        mVel.set(JMASSin(angle) * 1.5f, JMASCos(angle) * 1.5f, 0.5f * (50.0f * (0.3f * -lbl_8053EFB8)));
+        JGeometry::TVec2f dir(JMASSin(angle), JMASCos(angle));
+        dir.scale(1.5f);
+        mVel.x = dir.x;
+        mVel.y = dir.y;
+        mVel.z = 0.5f * (50.0f * (0.3f * -lbl_8053EFB8));
         mVel_0x3c.set(mVel);
         break;
     }
@@ -93,7 +96,6 @@ void SlimeFormation_804A5D60::onFirstUpdate_0x54() {
     field_0x2c0 = offset;
 }
 
-// FIXME(shotgun): 99.83 %, regalloc-only; behaviour drift.
 // 0x8020AA78: enters `state`, starting its animation and
 // velocity. While bit 0x2000 is set only 8, 11 and 12 are taken.
 void SlimeFormation_804A5D60::setState_8020AA78(s32 state) {
@@ -168,7 +170,11 @@ void SlimeFormation_804A5D60::setState_8020AA78(s32 state) {
         } else {
             angle = randInt_801CD664(0x10000);
         }
-        mVel.set(JMASSin(angle) * 4.0f, JMASCos(angle) * 4.0f, 0.5f * (12.0f * -lbl_8053EFB8));
+        JGeometry::TVec2f dir(JMASSin(angle), JMASCos(angle));
+        dir.scale(4.0f);
+        mVel.x = dir.x;
+        mVel.y = dir.y;
+        mVel.z = 0.5f * (12.0f * -lbl_8053EFB8);
         field_0x2b1 = 3;
         break;
     }

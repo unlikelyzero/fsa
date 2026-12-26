@@ -1275,7 +1275,7 @@ config.libs = [
         Object(NonMatching, "game/tu_80207548.cpp"),
         Object(NonMatching, "game/act_slime_manager.cpp"),
         Object(NonMatching, "game/act_bird_manager.cpp"),
-        Object(NonMatching, "game/act_slime_formation_80209C14.cpp"),
+        Object(Matching, "game/act_slime_formation_80209C14.cpp"),
         Object(NonMatching, "game/act_bird_formation_8020B354.cpp"),
         Object(NonMatching, "game/act_zol_small_slime_8020C0A8.cpp"),
         Object(NonMatching, "game/tu_8020CCA8.cpp"),
