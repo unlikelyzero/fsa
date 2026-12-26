@@ -95,9 +95,9 @@ static inline void slotPos(StoneArrghus_8049C718* parent, u32 idx, JGeometry::TV
     f32 r = lbl_8049C634[ring];
     f32 s = JMASinShort(ang);
     f32 c = JMACosShort(ang);
-    out.x = parent->mRadius * (r * s) + parent->mPos.x;
-    out.y = parent->mRadius * (r * c) + parent->mPos.y;
-    out.z = (f32)(ring * 13) + (10.0f + parent->mPos.z);
+    out.x = parent->mRadius * (r * s) + parent->getPos().x;
+    out.y = parent->mRadius * (r * c) + parent->getPos().y;
+    out.z = (f32)(ring * 13) + (10.0f + parent->getPos().z);
     parent->mSlot++;
 }
 
@@ -1176,7 +1176,7 @@ void StoneArrghusChildPuff_8049C678::init() {
     }
 }
 
-// FIXME(shotgun): 98.97 %, regalloc-only; behaviour clean.
+// FIXME(shotgun): 99.55 %, regalloc-only; behaviour clean.
 void StoneArrghusChildPuff_8049C678::fn_800F953C() {
     field_0xb0 = 0x80004;
     mParamDstr_0x1a8 = true;
@@ -1212,7 +1212,7 @@ void StoneArrghusChildPuff_8049C678::fn_800F953C() {
     }
 }
 
-// FIXME(shotgun): 95.14 %, scheduling+regalloc; behaviour clean.
+// FIXME(shotgun): 99.71 %, scheduling+regalloc; behaviour clean.
 void StoneArrghusChildPuff_8049C678::fn_800F9170() {
     mFlag249 = 1;
     StoneArrghus_8049C718* parent = mParent;
