@@ -114,7 +114,7 @@ void Fairy_804A03B8::init() {
 }
 
 // 0x8016088C.
-// FIXME(shotgun): 99.33 %, missing/extra; behaviour clean.
+// FIXME(shotgun): 99.34 %, missing/extra; behaviour clean.
 void Fairy_804A03B8::update() {
     if (field_0x268 == 0 && (mSpawnParam_0x90 >> 27) != 0) {
         if (!isScreenFlagSet_0x34()) {
@@ -268,7 +268,7 @@ void Fairy_804A03B8::update() {
         }
         field_0x26c = 5.0f;
         if (mCounters[2] == 0) {
-            field_0x274 = (s16)(10430.378f * JMath::atanTable_.atan2_(targetX - getPos().x, targetY - getPos().y));
+            field_0x274 = (s16)(JMath::atanTable_.atan2_(targetX - getPos().x, targetY - getPos().y) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180()));
             mCounters[2] = 4;
         }
         field_0x278 = field_0x26c * JMath::sincosTable_.sinShort(field_0x274);
