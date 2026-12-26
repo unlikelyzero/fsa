@@ -76,14 +76,14 @@ u32 cls_800FE3EC::fn_800FE21C(u8 index) {
 // 0x800FE090
 // auto_inline off: the original's stepAlongRail_800FDEA0 (bl at 0x800FDEFC) calls it out of line.
 #pragma auto_inline off
-// FIXME: 94.29 %, missing/extra; behaviour near.
+// FIXME: 94.65 %, missing/extra; behaviour near.
 s32 cls_800FE3EC::fn_800FE090(const JGeometry::TVec3f* pos, JGeometry::TVec3f* out) {
     s32 result = 0;
     f32 dx = field_0x4[field_0x3]->mPos.x - pos->x;
     f32 dy = field_0x4[field_0x3]->mPos.y - pos->y;
     if (JGeometry::TUtil<f32>::sqrt(dx * dx + dy * dy) < 10.0f) {
         u8 cur = field_0x3;
-        u32 mode = field_0x4[cur]->mSpawnParam_0x90 & 3;
+        u8 mode = field_0x4[cur]->mSpawnParam_0x90 & 3;
         result = 2;
         bool advance = true;
         if (cur == 0) {
