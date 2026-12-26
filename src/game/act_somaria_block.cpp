@@ -1,3 +1,4 @@
+#include "game/BoxCenter.h"
 #include "game/GameAudio.h"
 #include "game/GameGlobals.h"
 #include "game/Player.h"
@@ -51,7 +52,7 @@ void CaneOfSomariaBlock_804AA9F0::init() {
     mMapBox_0x80.set(-8.0f, -8.0f, 8.0f, 8.0f);
 }
 
-// FIXME(shotgun): 99.04 %, missing/extra; behaviour drift.
+// FIXME(shotgun): 99.50 %, missing/extra; behaviour drift.
 // Lands on an OBJLift in state 0xB (taking over its 'SMRI' passenger), then: 0 spawns (two
 // emitters), 1 waits 20 frames, 2 idles (tracks which players are clear of it, gets pushed by
 // fn_80238BC4's direction or picked up through fn_8022F9E4), 3 slides one push, 4 is carried,
@@ -362,7 +363,7 @@ void CaneOfSomariaBlock_804AA9F0::pool_80541740(JGeometry::TBox2f* here) {
 // R2 pool helper (inlined at 3 call sites); was checkGround.
 bool CaneOfSomariaBlock_804AA9F0::pool_80541738() {
     JGeometry::TBox2f box = mMapBox_0x80;
-    box.addPos(mPos.x, mPos.y);
+    offsetBox(&box, mPos.x, mPos.y);
     // The original's centre is an 8-byte stack slot (x, y only).
     JGeometry::TVec2f centre;
     centre.x = box.f.x + 0.5f * (box.i.x - box.f.x);
