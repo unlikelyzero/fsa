@@ -36,7 +36,7 @@ void HardhatBeetle_804A06C0::init() {
     mState = 0;
 }
 
-// FIXME(shotgun): 99.56 %, missing/extra; behaviour clean.
+// FIXME(shotgun): 99.59 %, missing/extra; behaviour clean.
 void HardhatBeetle_804A06C0::update() {
     u16 angle = 0;
     s32 outDir = 0;
@@ -57,8 +57,12 @@ void HardhatBeetle_804A06C0::update() {
                 }
                 mHitTimer_0xd8 = 0;
                 mHitTimerStart_0xdc = 0;
-                mVel_0x3c.set(0.0f, 0.0f, 0.0f);
-                field_0x26c.set(0.0f, 0.0f, 0.0f);
+                mVel_0x3c.z = 0.0f;
+                mVel_0x3c.y = 0.0f;
+                mVel_0x3c.x = 0.0f;
+                field_0x26c.z = 0.0f;
+                field_0x26c.y = 0.0f;
+                field_0x26c.x = 0.0f;
                 mAngle = 0.0f;
                 field_0x234[0] = 0;
                 field_0x234[1] = 30;
@@ -94,7 +98,9 @@ void HardhatBeetle_804A06C0::update() {
             field_0x26c.x = 0.5f * JMath::sincosTable_.sinShort(angle);
             field_0x26c.y = 0.5f * JMath::sincosTable_.cosShort(angle);
             if (outDir < 0) {
-                field_0x26c.set(0.0f, 0.0f, 0.0f);
+                field_0x26c.z = 0.0f;
+                field_0x26c.y = 0.0f;
+                field_0x26c.x = 0.0f;
             }
             field_0x234[1] = 30;
         }
@@ -107,7 +113,9 @@ void HardhatBeetle_804A06C0::update() {
             angle = (s32)(JMath::atanTable_.atan2_(other->mPos.x - mPos.x, other->mPos.y - mPos.y) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180()));
             mVel_0x3c.x = -2.0f * JMath::sincosTable_.sinShort(angle);
             mVel_0x3c.y = -2.0f * JMath::sincosTable_.cosShort(angle);
-            field_0x26c.set(0.0f, 0.0f, 0.0f);
+            field_0x26c.z = 0.0f;
+            field_0x26c.y = 0.0f;
+            field_0x26c.x = 0.0f;
             field_0x248 = 0;
             if (field_0x234[3] == 0) {
                 startSound_801F0E34(0x400D4, 0);
