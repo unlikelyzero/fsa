@@ -35,11 +35,11 @@ void HammerBulge_804A88E8::init() {
     }
 }
 
-// FIXME: scheduling+regalloc + reloc-name (95.95 %). Our frame saves r29-r31 where the original saves r28-r31 (the original keeps one more local live across the loop, so every register from this/loop counter on is shifted by one); the startHeightGridEffect_802F601C argument loading is also scheduled differently.
+// FIXME: scheduling+regalloc + reloc-name (96.70 %). Our frame saves r29-r31 where the original saves r28-r31 (the original keeps one more local live across the loop, so every register from this/loop counter on is shifted by one); the startHeightGridEffect_802F601C argument loading is also scheduled differently.
 void HammerBulge_804A88E8::update() {
     switch (field_0x230) {
     case 0: {
-        int j;
+        s32 j;
         if (field_0x244 > 0.0f || field_0x248 > 0.0f) {
             if (mLayer_0x4 < 8) {
                 gGameRoot2_8053AB10->field_0x20->startHeightGridEffect_802F601C(&mPos, 5, NULL, field_0x244, field_0x248);
@@ -95,7 +95,7 @@ void HammerBulge_804A88E8::update() {
                                 pos.x -= 8.0f;
                             }
 
-                            s32 kind = getField_0x234();
+                            int kind = getField_0x234();
                             s32 serial;
                             if (kind < 5 || kind == 8) {
                                 u32 arg = 3;
