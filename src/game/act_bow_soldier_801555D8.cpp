@@ -249,7 +249,7 @@ BOOL BowSoldier_804A00C8::vfunc_0x54() {
     return FALSE;
 }
 
-// FIXME(shotgun): 98.01 %, missing/extra; behaviour near.
+// FIXME(shotgun): 99.76 %, missing/extra; behaviour near.
 void BowSoldier_804A00C8::update() {
     JGeometry::TVec3f pos = mPos;
     u8 moved = 0;
@@ -451,9 +451,9 @@ void BowSoldier_804A00C8::update() {
         if (field_0x238 == 0) {
             field_0x25c++;
             field_0x25c &= 3;
-            field_0x238 = lbl_8049FEF8[field_0x25c];
+            field_0x238 = lbl_8049FEF8[getField_0x25c()];
         }
-        field_0x274 = lbl_8049FEB8[mDir_0x98 * 4 + field_0x25c];
+        field_0x274 = lbl_8049FEB8[mDir_0x98 * 4 + getField_0x25c()];
         if (field_0x280 >= 0 && field_0x288 == 1) {
             mState = 3;
         }
@@ -525,14 +525,14 @@ void BowSoldier_804A00C8::update() {
                 field_0x25c = 0;
                 field_0x238 = 8;
                 mState = 0;
-            } else if (field_0x25c == 0) {
+            } else if (getField_0x25c() == 0) {
                 field_0x260--;
             }
         }
-        if (dir == lbl_8049FF58[mDir_0x98 * 4 + field_0x25c] && dist <= 100.0f) {
+        if (dir == lbl_8049FF58[mDir_0x98 * 4 + getField_0x25c()] && dist <= 100.0f) {
             mState = 3;
         }
-        field_0x274 = lbl_8049FF18[mDir_0x98 * 4 + field_0x25c];
+        field_0x274 = lbl_8049FF18[mDir_0x98 * 4 + getField_0x25c()];
         break;
 
     case 3:
@@ -650,9 +650,9 @@ void BowSoldier_804A00C8::update() {
             field_0x234 = angle + 0x8000;
             field_0x26c = 0;
         }
-        mDir_0x98 = angleToDir_801F681C(field_0x234);
-        field_0x2ac.x = 1.5f * JMath::sincosTable_.sinShort(field_0x234);
-        field_0x2ac.y = 1.5f * JMath::sincosTable_.cosShort(field_0x234);
+        mDir_0x98 = angleToDir_801F681C(getField_0x234());
+        field_0x2ac.x = 1.5f * JMath::sincosTable_.sinShort(getField_0x234());
+        field_0x2ac.y = 1.5f * JMath::sincosTable_.cosShort(getField_0x234());
         if (field_0x240 == 0) {
             field_0x238 = 20;
             field_0x23c = (s32)(50.0f * randFloat_80154744()) + 50;
@@ -682,13 +682,13 @@ void BowSoldier_804A00C8::update() {
 
     case 6:
         if (field_0x238 != 0) {
-            field_0x274 = lbl_8049FF98[mDir_0x98 * 4 + field_0x25c];
+            field_0x274 = lbl_8049FF98[mDir_0x98 * 4 + getField_0x25c()];
             break;
         }
         field_0x25c++;
         field_0x25c &= 3;
         field_0x238 = 8;
-        switch (field_0x25c) {
+        switch (getField_0x25c()) {
         case 0:
             field_0x238 = 15;
             if (field_0x23c == 0) {
@@ -791,7 +791,7 @@ void BowSoldier_804A00C8::update() {
             }
             break;
         }
-        field_0x274 = lbl_8049FF98[mDir_0x98 * 4 + field_0x25c];
+        field_0x274 = lbl_8049FF98[mDir_0x98 * 4 + getField_0x25c()];
         break;
 
     case 7:
@@ -896,8 +896,8 @@ void BowSoldier_804A00C8::update() {
         } else if (field_0x238 == 0 && mSpawnParam_0x90 != 2) {
             field_0x25c++;
             field_0x25c &= 3;
-            field_0x238 = (s32)(0.5f * (f32)lbl_8049FEF8[field_0x25c]);
-            field_0x274 = lbl_8049FEB8[mDir_0x98 * 4 + field_0x25c];
+            field_0x238 = (s32)(0.5f * (f32)lbl_8049FEF8[getField_0x25c()]);
+            field_0x274 = lbl_8049FEB8[mDir_0x98 * 4 + getField_0x25c()];
         }
         break;
     }
@@ -935,7 +935,7 @@ void BowSoldier_804A00C8::update() {
 
     case 15:
         if (field_0x260 == 0) {
-            if (field_0x23c == 0 && dir == lbl_8049FE78[mDir_0x98 * 4 + field_0x25c] && dist <= 100.0f) {
+            if (field_0x23c == 0 && dir == lbl_8049FE78[mDir_0x98 * 4 + getField_0x25c()] && dist <= 100.0f) {
                 mDir_0x98 = dir;
                 field_0x238 = 15;
                 field_0x23c = 0;
@@ -945,10 +945,10 @@ void BowSoldier_804A00C8::update() {
             }
             if (field_0x238 == 0) {
                 field_0x238 = 15;
-                field_0x274 = lbl_8049FE38[mDir_0x98 * 4 + field_0x25c];
+                field_0x274 = lbl_8049FE38[mDir_0x98 * 4 + getField_0x25c()];
                 field_0x25c++;
                 field_0x25c &= 3;
-                if (field_0x25c == 0) {
+                if (getField_0x25c() == 0) {
                     mDir_0x98 ^= 2;
                     if (randFloat_80154744() < 0.5f) {
                         mDir_0x98 ^= 1;
@@ -956,9 +956,9 @@ void BowSoldier_804A00C8::update() {
                 }
             }
         } else if (field_0x238 == 0) {
-            field_0x238 = lbl_8049FE28[field_0x25c];
-            field_0x274 = lbl_8049FDE8[mDir_0x98 * 4 + field_0x25c];
-            if (field_0x25c == 1) {
+            field_0x238 = lbl_8049FE28[getField_0x25c()];
+            field_0x274 = lbl_8049FDE8[mDir_0x98 * 4 + getField_0x25c()];
+            if (getField_0x25c() == 1) {
                 fn_801583E4(&pos, &mPos);
                 pos.x += lbl_8049FDA8[mDir_0x98][0];
                 pos.z += lbl_8049FDA8[mDir_0x98][1];
@@ -974,7 +974,7 @@ void BowSoldier_804A00C8::update() {
                 }
                 field_0x238 += 10;
             }
-            if (field_0x25c == 2) {
+            if (getField_0x25c() == 2) {
                 s32 serial = field_0x284;
                 if (serial >= 0) {
                     ActorBase_804A5770* bomb = getActorManager_801F856C()->findActorBySerial_801F666C(serial);
@@ -1028,7 +1028,7 @@ void BowSoldier_804A00C8::update() {
                 }
             }
             field_0x25c++;
-            if (field_0x25c > 2) {
+            if (getField_0x25c() > 2) {
                 field_0x25c = 0;
                 field_0x260 = 0;
                 field_0x23c = 90;
@@ -1070,9 +1070,9 @@ void BowSoldier_804A00C8::update() {
             if (field_0x238 == 0) {
                 field_0x25c++;
                 field_0x25c &= 3;
-                field_0x238 = (s32)(0.5f * (f32)lbl_8049FEF8[field_0x25c]);
+                field_0x238 = (s32)(0.5f * (f32)lbl_8049FEF8[getField_0x25c()]);
             }
-            field_0x274 = lbl_8049FEB8[mDir_0x98 * 4 + field_0x25c];
+            field_0x274 = lbl_8049FEB8[mDir_0x98 * 4 + getField_0x25c()];
         }
         s32 leaderSerial = field_0x280;
         if (leaderSerial >= 0) {
