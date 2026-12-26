@@ -53,7 +53,7 @@ void ChainChomp_804A18E0::init() {
 }
 
 // 0x80184FC0.
-// FIXME(shotgun): 99.16 %, scheduling+regalloc; behaviour near.
+// FIXME(shotgun): 99.31 %, scheduling+regalloc; behaviour near.
 void ChainChomp_804A18E0::update() {
     f32 box80_ix = mMapBox_0x80.i.x;
     f32 box80_iy = mMapBox_0x80.i.y;
@@ -81,10 +81,10 @@ void ChainChomp_804A18E0::update() {
     for (int i = 0; i < 4; i++) {
         s32 hitPlayer = findOverlappingPlayer_801F285C(NULL, NULL, false, i);
         if (hitPlayer >= 0 && field_0x260 != hitPlayer) {
-            f32 y0 = mBox.i.y + mPos.y;
-            f32 y1 = mBox.f.y + mPos.y;
-            f32 x0 = mBox.i.x + mPos.x;
-            f32 x1 = mBox.f.x + mPos.x;
+            f32 y0 = getBox().i.y + mPos.y;
+            f32 y1 = getBox().f.y + mPos.y;
+            f32 x0 = getBox().i.x + mPos.x;
+            f32 x1 = getBox().f.x + mPos.x;
             JGeometry::TVec2f center(0.5f * (x0 - x1) + x1, 0.5f * (y0 - y1) + y1);
             if (fn_80237948(hitPlayer, &center)) {
                 spawnEmitter_8013CC50(mLayer_0x4, &mPos, 0x117, 0, 1, NULL, NULL, true, 1.0f);
@@ -321,7 +321,7 @@ void ChainChomp_804A18E0::update() {
             field_0x254 = getActorManager_801F856C()->fn_801F7664(&mPos, NULL);
             s32 serial = field_0x254;
             if (serial >= 0 &&
-                mLayer_0x4 == getActorManager_801F856C()->findActorBySerial_801F666C(serial)->mLayer_0x4) {
+                mLayer_0x4 == getActorManager_801F856C()->findActorBySerial_801F666C(serial)->getField_0x4()) {
                 field_0x258 = 1;
                 field_0x25c = 0;
                 field_0x238 = 0;
