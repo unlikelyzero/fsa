@@ -914,8 +914,9 @@ void CrystalCutscene5464_804AE088::fn_80369DDC() {
 
 void pool_80542C58(CrystalCutscene5464_804AE088* self);
 
-// FIXME: 98.23 %, different + reloc-name; behaviour near.
+// FIXME: 98.29 %, different + reloc-name; behaviour near.
 void CrystalCutscene5464_804AE088::fn_80368CD8() {
+    s32 i;
     if (field_0x258 != 0) {
         field_0x258--;
     }
@@ -936,7 +937,7 @@ void CrystalCutscene5464_804AE088::fn_80368CD8() {
             if (field_0x288 >= 255.0f) {
                 field_0x288 = 255.0f;
             }
-            for (s32 i = 0; i < 6; i++) {
+            for (i = 0; i < 6; i++) {
                 if (field_0x39c[i] != NULL) {
                     field_0x39c[i]->setGlobalAlpha(field_0x288);
                 }
@@ -998,7 +999,7 @@ void CrystalCutscene5464_804AE088::fn_80368CD8() {
             vfunc_0x60(0x14);
             break;
         case 0x16:
-            for (s32 i = 0; i < 4; i++) {
+            for (i = 0; i < 4; i++) {
                 JGeometry::TVec3f playerPos = *getPlayerPos_8023E724(i);
                 fn_80230498(i, &playerPos, fn_8023CBC0(i), 0, -128, -128, true);
             }
@@ -1033,7 +1034,7 @@ void CrystalCutscene5464_804AE088::fn_80368CD8() {
             }
             break;
         case 0x19:
-            for (s32 i = 0; i < 5; i++) {
+            for (i = 0; i < 5; i++) {
                 if (field_0x294[i] != 0) {
                     field_0x294[i]--;
                     if (field_0x294[i] == 0) {
@@ -1151,7 +1152,7 @@ void CrystalCutscene5464_804AE088::fn_80368CD8() {
             }
             break;
         case 0x24:
-            for (s32 i = 0; i < 6; i++) {
+            for (i = 0; i < 6; i++) {
                 if (field_0x258 == lbl_80474D94[i]) {
                     field_0x2f8[i] = 1;
                     JGeometry::TVec3f p = field_0x2a8[i];
@@ -1177,7 +1178,7 @@ void CrystalCutscene5464_804AE088::fn_80368CD8() {
             break;
         case 0x25: {
             s32 count = 0;
-            for (s32 i = 0; i < 6; i++) {
+            for (i = 0; i < 6; i++) {
                 if (field_0x258 == lbl_80474DAC[i]) {
                     field_0x2f8[i] = 3;
                 }
