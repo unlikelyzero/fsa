@@ -430,6 +430,10 @@ public:
     // call, in address order; tables in docs/PLAYER.md. Not written yet.
     void fn_802586D0(); void fn_80258890(); void fn_80258BE8(); void fn_80259830();
     void fn_8025A15C(); void fn_8025AB00(); void fn_8025AED0(); void fn_8025B22C();
+    // Inlined in fn_8025F698: throws the held actor the way the player faces.
+    void throwHeldActor();
+    // Inlined in fn_8025BEB0: spawns slingshot seed i, and the two at its sides with spread.
+    void shootSlingshotSeed(int i, bool spread);
     void fn_8025B3F0(); void fn_8025BEB0(); void fn_8025C894(); void fn_8025D6AC();
     void fn_8025D7E4(); void fn_8025D9FC(); void fn_8025DACC(); void fn_8025E79C();
     void fn_8025D0B0(); // player_80256C74; the step of state 0x39's update fn_8025DACC (pad-driven slide)

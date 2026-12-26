@@ -906,7 +906,59 @@ void Player_804A6F38::fn_8025C79C() {
     field_0x40c = 0;
 }
 
-// FIXME: 99.82 %, missing/extra; behaviour clean.
+inline void Player_804A6F38::shootSlingshotSeed(int i, bool spread) {
+    JGeometry::TVec3f pos = mPos;
+    s32 index;
+    switch (mFacing_0x3dc) {
+    case 0:
+        pos.y -= 4.0f;
+        break;
+    case 1:
+        pos.y -= 4.0f;
+        break;
+    case 2:
+        break;
+    case 3:
+        pos.x -= 2.0f;
+        break;
+    }
+    if (mStateTimer_0x3fc >= 48) {
+        index = mPlayerNo_0x4;
+        mSlingshotSerials_0xb0c[i] = getActorManager_801F856C()->spawnActor_801F9484(
+            ACTOR_PCDM, mLayer_0x3b4, &pos, ((mFacing_0x3dc & 3) << 4) | (index & 3), -1, index);
+    } else {
+        index = mPlayerNo_0x4;
+        mSlingshotSerials_0xb0c[i] = getActorManager_801F856C()->spawnActor_801F9484(
+            ACTOR_PCDM, mLayer_0x3b4, &pos, ((mFacing_0x3dc & 3) << 4) | 0x100 | (index & 3), -1, index);
+    }
+    if (mSlingshotSerials_0xb0c[i] >= 0) {
+        field_0xb4c[i] = mLayer_0x3b4;
+        playSound_8024F0E8(0x20004);
+    }
+    if (spread == true) {
+        if (mSlingshotSerials_0xb0c[1] < 0) {
+            index = mPlayerNo_0x4;
+            u32 arg = ((lbl_8046B070[mFacing_0x3dc][0] & 7) << 4) | (index & 3);
+            mSlingshotSerials_0xb0c[1] = getActorManager_801F856C()->spawnActor_801F9484(
+                ACTOR_PCDM, mLayer_0x3b4, &pos, arg, -1, index);
+            if (mSlingshotSerials_0xb0c[1] >= 0) {
+                field_0xb4c[1] = mLayer_0x3b4;
+            }
+        }
+        if (mSlingshotSerials_0xb0c[2] < 0) {
+            index = mPlayerNo_0x4;
+            mSlingshotSerials_0xb0c[2] = getActorManager_801F856C()->spawnActor_801F9484(
+                ACTOR_PCDM, mLayer_0x3b4, &pos, ((lbl_8046B070[mFacing_0x3dc][1] & 7) << 4) | (index & 3),
+                -1, index);
+            if (mSlingshotSerials_0xb0c[2] >= 0) {
+                field_0xb4c[2] = mLayer_0x3b4;
+            }
+        }
+    }
+    mStateTimer_0x3fc = 0;
+}
+
+// FIXME: 99.97 %, missing/extra; behaviour clean.
 // Structurally close (1 extra instruction): the side shot's argument is
 // built in r0 and moved to r30 (the original builds it in r30).
 // State 0x3B (item 10, the slingshot; enter fn_8025C79C, exit fn_8025BDD8): after six
@@ -1032,54 +1084,7 @@ void Player_804A6F38::fn_8025BEB0() {
             }
             for (int i = 0; i < 3; i++) {
                 if (mSlingshotSerials_0xb0c[i] < 0) {
-                    JGeometry::TVec3f pos = mPos;
-                    switch (mFacing_0x3dc) {
-                    case 0:
-                        pos.y -= 4.0f;
-                        break;
-                    case 1:
-                        pos.y -= 4.0f;
-                        break;
-                    case 2:
-                        break;
-                    case 3:
-                        pos.x -= 2.0f;
-                        break;
-                    }
-                    if (mStateTimer_0x3fc >= 48) {
-                        s32 index = mPlayerNo_0x4;
-                        mSlingshotSerials_0xb0c[i] = getActorManager_801F856C()->spawnActor_801F9484(
-                            ACTOR_PCDM, mLayer_0x3b4, &pos, ((mFacing_0x3dc & 3) << 4) | (index & 3), -1, index);
-                    } else {
-                        s32 index = mPlayerNo_0x4;
-                        mSlingshotSerials_0xb0c[i] = getActorManager_801F856C()->spawnActor_801F9484(
-                            ACTOR_PCDM, mLayer_0x3b4, &pos, ((mFacing_0x3dc & 3) << 4) | 0x100 | (index & 3), -1, index);
-                    }
-                    if (mSlingshotSerials_0xb0c[i] >= 0) {
-                        field_0xb4c[i] = mLayer_0x3b4;
-                        playSound_8024F0E8(0x20004);
-                    }
-                    if (spread == true) {
-                        if (mSlingshotSerials_0xb0c[1] < 0) {
-                            s32 index = mPlayerNo_0x4;
-                            u32 arg = ((lbl_8046B070[mFacing_0x3dc][0] & 7) << 4) | (index & 3);
-                            mSlingshotSerials_0xb0c[1] = getActorManager_801F856C()->spawnActor_801F9484(
-                                ACTOR_PCDM, mLayer_0x3b4, &pos, arg, -1, index);
-                            if (mSlingshotSerials_0xb0c[1] >= 0) {
-                                field_0xb4c[1] = mLayer_0x3b4;
-                            }
-                        }
-                        if (mSlingshotSerials_0xb0c[2] < 0) {
-                            s32 index = mPlayerNo_0x4;
-                            mSlingshotSerials_0xb0c[2] = getActorManager_801F856C()->spawnActor_801F9484(
-                                ACTOR_PCDM, mLayer_0x3b4, &pos, ((lbl_8046B070[mFacing_0x3dc][1] & 7) << 4) | (index & 3),
-                                -1, index);
-                            if (mSlingshotSerials_0xb0c[2] >= 0) {
-                                field_0xb4c[2] = mLayer_0x3b4;
-                            }
-                        }
-                    }
-                    mStateTimer_0x3fc = 0;
+                    shootSlingshotSeed(i, spread);
                     break;
                 }
             }
