@@ -487,7 +487,7 @@ void ChiefSoldier_804A0B90::vfunc_0x44() {
     }
 }
 
-// FIXME(shotgun): 96.01 %, missing/extra; behaviour near.
+// FIXME(shotgun): 99.41 %, missing/extra; behaviour near.
 // The original reads mPos.x twice (once for the +=, once for the save) and loads all four box floats before storing them.
 void ChiefSoldier_804A0B90::fn_80174220() {
     s32 dir = mDir_0x98;
@@ -499,9 +499,9 @@ void ChiefSoldier_804A0B90::fn_80174220() {
     f32 y;
     f32 z;
     if (index < 4) {
-        x = mPos.x;
-        y = mPos.y;
-        z = mPos.z;
+        x = getPos().x;
+        y = getPos().y;
+        z = getPos().z;
         mPos.x += lbl_804A0AD8[dir][0];
         mPos.y += lbl_804A0AD8[mDir_0x98][1];
     }
@@ -528,10 +528,10 @@ void ChiefSoldier_804A0B90::fn_80174220() {
             if (fn_80235448(player)) {
                 continue;
             }
-            f32 x0 = mBox.i.x + mPos.x;
-            f32 y0 = mBox.i.y + mPos.y;
-            f32 x1 = mBox.f.x + mPos.x;
-            f32 y1 = mBox.f.y + mPos.y;
+            f32 x0 = mBox.i.x + getPos().x;
+            f32 y0 = mBox.i.y + getPos().y;
+            f32 x1 = mBox.f.x + getPos().x;
+            f32 y1 = mBox.f.y + getPos().y;
             JGeometry::TVec2f center(0.5f * (x0 - x1) + x1, 0.5f * (y0 - y1) + y1);
             if (fn_80237948(player, &center)) {
                 fn_80230FD0(player, 0x20002);
@@ -552,7 +552,7 @@ void ChiefSoldier_804A0B90::fn_80174220() {
     mPos.z = z;
 }
 
-// FIXME: 99.59 %, missing/extra + reloc-name; behaviour near.
+// FIXME: 99.65 %, missing/extra + reloc-name; behaviour near.
 void ChiefSoldier_804A0B90::update() {
     s32 i;
     u16 angle = 0;
@@ -598,10 +598,10 @@ void ChiefSoldier_804A0B90::update() {
                 s16 heading = (s16)(JMath::atanTable_.atan2_(-dx, -dy) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180()));
                 if (mDir_0x98 == angleToDir_801F681C((u16)heading)) {
                     field_0x254 = 1;
-                    f32 y0 = mBox.i.y + mPos.y;
-                    f32 y1 = mBox.f.y + mPos.y;
-                    f32 x0 = mBox.i.x + mPos.x;
-                    f32 x1 = mBox.f.x + mPos.x;
+                    f32 y0 = getBox().i.y + mPos.y;
+                    f32 y1 = getBox().f.y + mPos.y;
+                    f32 x0 = getBox().i.x + mPos.x;
+                    f32 x1 = getBox().f.x + mPos.x;
                     JGeometry::TVec2f center(0.5f * (x0 - x1) + x1, 0.5f * (y0 - y1) + y1);
                     if (field_0x94 != 0 || (field_0x94 == 0 && fn_80237948(player, &center))) {
                         startSound_801F0E34(0x400D1, 0);
