@@ -1318,11 +1318,12 @@ void AdvEntryScreen_804B0B00::fn_803EAEC8() {
     field_0x8->search('Ppllbk32')->move(field_0xc0[3], field_0xd0[3] + field_0xe0[3]);
 }
 
-// FIXME: 98.69 %, missing/extra; behaviour drift.
+// FIXME: 99.12 %, registers and one copy; behaviour clean.
 // The inner loops swap their counter and pointer registers.
 void AdvEntryScreen_804B0B00::fn_803EA3F8() {
     field_0x254[0]++;
-    if (field_0x254[0] > 0) {
+    int frame = field_0x254[0];
+    if (frame > 0) {
         if (field_0x254[0] < 8) {
             field_0xa0 = -300.0f * ((f32)(field_0x254[0] * field_0x254[0]) / 64.0f);
             field_0xac = -100.0f * ((f32)(field_0x254[0] * field_0x254[0]) / 64.0f);
@@ -1355,7 +1356,8 @@ void AdvEntryScreen_804B0B00::fn_803EA3F8() {
             }
         }
     }
-    if (field_0x254[0] > 0) {
+    frame = field_0x254[0];
+    if (frame > 0) {
         if (field_0x254[0] < 8) {
             field_0xb8 = -200.0f * ((f32)(field_0x254[0] * field_0x254[0]) / 64.0f);
             field_0xbc = -200.0f * ((f32)(field_0x254[0] * field_0x254[0]) / 64.0f);
