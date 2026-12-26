@@ -1146,7 +1146,7 @@ config.libs = [
         Object(NonMatching, "game/tu_801344C0.cpp"),
         Object(NonMatching, "game/game_root_80134C04.cpp"),
         Object(NonMatching, "game/game_root_sub_04_80139BE8.cpp"),
-        Object(NonMatching, "game/tu_8013AAD4.cpp"),
+        Object(Matching, "game/tu_8013AAD4.cpp"),
         Object(NonMatching, "game/effect_system_8013C5C8.cpp"),
         Object(NonMatching, "game/act_octorok.cpp"),
         Object(Matching, "game/act_armos.cpp"),
