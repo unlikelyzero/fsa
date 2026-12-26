@@ -168,7 +168,7 @@ static inline void notifySlr4(s32 slot, u8 arg) {
     }
 }
 
-// FIXME(shotgun): 99.95 %, scheduling+regalloc; behaviour near.
+// FIXME(shotgun): 99.96 %, scheduling+regalloc; behaviour near.
 void GiantGeneratorEffect_804AA350::update() {
     switch (field_0x24c) {
     case 0:
@@ -265,10 +265,10 @@ void GiantGeneratorEffect_804AA350::update() {
             stopEmitter(mEmitter23c);
             if (gGameRoot_8053AAF8->field_0x7e == 1) {
                 gAudioMgr_8053AF80->setMusicSlow_8045815C(true);
-                field_0x279 = 1;
-            } else {
-                startSound_801F0E34(0x5005B, 0);
             }
+            field_0x279 = 1;
+        } else {
+            startSound_801F0E34(0x5005B, 0);
         }
         break;
     case 8:
