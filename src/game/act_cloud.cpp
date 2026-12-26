@@ -75,7 +75,7 @@ static bool pool_8053C228(s32 player);
 // Remaining diffs: box offset scheduling/regalloc, case 0 ble target (field_0x360/field_0x370
 // assignment is inside `if (field_0x354 > 0)` in the original), and stack slot of `at`
 // (stepAlongRail_800FDEA0 took pos by value in the original; RailBase.h declares it as a pointer).
-// FIXME: 95.18 %, scheduling+regalloc; behaviour clean.
+// FIXME: 95.20 %, scheduling+regalloc; behaviour clean.
 void Cloud_8049CBE0::update() {
     ActorBase_804A5770::update();
     if (viewLayerFlag(mLayer_0x4) != 0) {
@@ -101,9 +101,9 @@ void Cloud_8049CBE0::update() {
                     mRail.setIndex(field_0x364);
                 }
             }
+            field_0x360 = 0;
+            field_0x370 = 1;
         }
-        field_0x360 = 0;
-        field_0x370 = 1;
         break;
     case 1:
         if (field_0x354 > 0) {
