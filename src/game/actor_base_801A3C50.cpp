@@ -92,7 +92,7 @@ s32 fn_801A6108(s32 serial, const JGeometry::TBox2f* box, JGeometry::TVec2f* pos
 
 // 0x801A5400.
 // Case 6 is the Octorok rock (the only actor with field_0xb0 == 6, act_octorok_rock.cpp).
-// FIXME: 98.49 %, missing/extra; behaviour drift.
+// FIXME: 98.86 %, missing/extra; behaviour drift.
 s32 ActorBase_804A5770::fn_801A5400(const JGeometry::TBox2f* box, JGeometry::TVec2f* pos) {
     if ((field_0xb0 & 0xFF) == 0) {
         return 0;
@@ -252,7 +252,7 @@ s32 ActorBase_804A5770::fn_801A5400(const JGeometry::TBox2f* box, JGeometry::TVe
                         f32 dx = 0.8f * (mPos.x - rock->mPos.x);
                         f32 dy = 0.8f * (mPos.y - rock->mPos.y);
                         rock->field_0x254 = std::sqrtf(dx * dx + dy * dy);
-                        u16 angle = 10430.378f * JMath::atanTable_.atan2_(-dx, -dy);
+                        u16 angle = JMath::atanTable_.atan2_(-dx, -dy) * (32768.0f / JMath::TAngleConstant_<f32>::RADIAN_DEG180());
                         u16 target = dirToAngle_801F6874(arrow->mDir_0x98) + 0x8000;
                         while (angleToDir_801F681C(angle) != angleToDir_801F681C(target)) {
                             addCalcAngle2_801F714C(&angle, target, 1, 0x1000);
