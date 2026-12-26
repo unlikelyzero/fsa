@@ -465,7 +465,6 @@ bool cls_804A51E4::fn_801E1CF8() const {
     return result;
 }
 
-// FIXME(shotgun): 98.24 %, regalloc-only; behaviour clean.
 void cls_804A51E4::fn_801E1AB4(bool arg) {
     bool found = false;
     u32 kind;
@@ -478,7 +477,7 @@ void cls_804A51E4::fn_801E1AB4(bool arg) {
         pos.z = mPos.z;
     } else {
         ActorBase_804A5770* target = NULL;
-        s32 serial = field_0x2ac;
+        s32 serial = getField_0x2ac();
         if (serial >= 0) {
             target = actorBySerial(serial);
         }
@@ -498,7 +497,7 @@ void cls_804A51E4::fn_801E1AB4(bool arg) {
         pos.x = gem->mPos.x;
         pos.y = gem->mPos.y;
         pos.z = gem->mPos.z;
-        s32 state = gem->field_0x230;
+        s32 state = gem->getField_0x230();
         kind = gem->mSpawnParam_0x90;
         if (state == 0 || (u32)(state - 0xF) <= 1 || (u32)(state - 1) <= 1 || state == 9 || state == 0xD) {
             gem->markDead_801F3668();

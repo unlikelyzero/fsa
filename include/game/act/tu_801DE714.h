@@ -89,6 +89,7 @@ public:
     // our direction mDir_0x98 (x).
     void fn_8021FDB8() const;
 
+    s32 getField_0x2ac() const { return field_0x2ac; }
     /* 0x2A8 */ s32 field_0x2a8;
     /* 0x2AC */ s32 field_0x2ac;
     /* 0x2B0 */ s32 field_0x2b0;
