@@ -18,7 +18,7 @@ FireBarManager_804A3F90::FireBarManager_804A3F90() {
 }
 
 // Same instructions; saved registers are numbered differently.
-// FIXME: 99.34 %, regalloc-only; behaviour clean.
+// FIXME: 99.45 %, regalloc-only; behaviour clean.
 void FireBarManager_804A3F90::init() {
     EnemyBase_804A4808::init();
     if (!((mSpawnParam_0x90 >> 17) & 1)) {
@@ -67,7 +67,7 @@ void FireBarManager_804A3F90::init() {
     mMapBox_0x80.set(1.0f, 1.0f, -1.0f, -1.0f);
     field_0xb0 = 0;
     mDir_0x98 = 2;
-    if (getSpeed() < 0) {
+    if (getSignedSpeed() < 0) {
         mTangent = mAngle - 0x4000;
     } else {
         mTangent = mAngle + 0x4000;
@@ -85,13 +85,11 @@ void FireBarManager_804A3F90::init() {
     }
 }
 
-// FIXME: 97.82 %, scheduling+regalloc; behaviour clean.
-// Same instructions; `mr r31, r3` is scheduled before the first
-// loads of mFlagBit/mSpeed instead of after, and the second getSpeed() inline gets
-// r30/r29 for bit/speed (target r29/r30).
+// FIXME: 99.68 %, scheduling+regalloc; behaviour clean.
+// The second getSignedSpeed() gets r30/r29 for bit/speed (target r29/r30).
 void FireBarManager_804A3F90::update() {
-    mAngle += getSpeed();
-    if (getSpeed() < 0) {
+    mAngle += getSignedSpeed();
+    if (getSignedSpeed() < 0) {
         mTangent = mAngle - 0x4000;
     } else {
         mTangent = mAngle + 0x4000;
