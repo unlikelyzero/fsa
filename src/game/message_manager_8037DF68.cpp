@@ -772,8 +772,6 @@ static inline bool releasePlayers(s32 player) {
     return true;
 }
 
-// FIXME(shotgun): 100.00 %, scheduling+regalloc; behaviour clean.
-// (a bit test as rlwinm. not extrwi.)
 // Ends the player's message at once, whatever state the window is in: true when it is idle
 // or closed now (options 8 / 0x80), else the box is sent to its last page (state 5 / 8, with
 // field_0x42 set) and false.
@@ -810,26 +808,27 @@ bool fn_80387494(s32 player) {
                 } else {
                     mappedWindow(window)->field_0x24 = 5;
                 }
+                return false;
+            }
+        } else {
+            if ((opt & 8) || (opt & 0x80)) {
+                if (mappedWindow(window)->field_0x24 == 8) {
+                    removeFromOrder(windowIndex(window));
+                    if (!(lbl_8053AD78->mWindows[window]->field_0x28 & 0x40)) {
+                        gAudioMgr_8053AF80->playSystemSound_80458880(0x29, -1);
+                    }
+                }
+                lbl_8053AD78->mWindows[window]->reset_80391678();
+                return true;
+            }
+            w->field_0x42 = 1;
+            if (mappedWindow(window)->field_0x24 == 6 || mappedWindow(window)->field_0x24 == 7) {
+                mappedWindow(window)->field_0x24 = 8;
+            } else {
+                mappedWindow(window)->field_0x24 = 5;
             }
             return false;
         }
-        if ((opt & 8) || (opt & 0x80)) {
-            if (mappedWindow(window)->field_0x24 == 8) {
-                removeFromOrder(windowIndex(window));
-                if (!(lbl_8053AD78->mWindows[window]->field_0x28 & 0x40)) {
-                    gAudioMgr_8053AF80->playSystemSound_80458880(0x29, -1);
-                }
-            }
-            lbl_8053AD78->mWindows[window]->reset_80391678();
-            return true;
-        }
-        w->field_0x42 = 1;
-        if (mappedWindow(window)->field_0x24 == 6 || mappedWindow(window)->field_0x24 == 7) {
-            mappedWindow(window)->field_0x24 = 8;
-        } else {
-            mappedWindow(window)->field_0x24 = 5;
-        }
-        return false;
     }
     return false;
 }
