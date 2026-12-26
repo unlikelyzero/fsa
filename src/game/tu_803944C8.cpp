@@ -4113,7 +4113,7 @@ void cls_804AF5A0::fn_8039499C(bool flag) {
     }
 }
 
-// FIXME: 98.59 %, missing/extra; behaviour clean.
+// FIXME: 99.18 %, missing/extra; behaviour clean.
 // Missing 2 instructions around the clamp: the original copies
 // the processor's frame count (mr r4,r6) and clamps the copy to 0; ours clamps
 // in place (separate-variable, ternary and if/else forms tried: same or worse).
@@ -4129,7 +4129,7 @@ void cls_804AF5A0::fn_80394690() {
         strcpy(line1, field_0x1ab);
         strcpy(line2, field_0x2ab);
         if (strlen(field_0x3ab) != 0) {
-            s32 frame = field_0x10->field_0x4c;
+            s32 frame = field_0x10->getField_0x4c();
             s16 frames = lbl_8050DB0C.field_0x4c[0];
             line1[field_0x170] = 0;
             line2[field_0x170] = 0;

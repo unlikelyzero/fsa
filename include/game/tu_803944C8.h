@@ -47,6 +47,7 @@ public:
     void addNumberLength_803A2E48(s32 value);
     void addCountedNounLength_803A2CB0(u8 noun, s32 count);
 
+    s32 getField_0x4c() const { return field_0x4c; }
     /* 0x4C */ s32 field_0x4c;
     /* 0x50 */ s32 field_0x50;
     /* 0x54 */ s32 field_0x54;
