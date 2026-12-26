@@ -17,6 +17,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import check_python  # noqa: F401  (stops on a wrong Python)
+
 SYMBOLS = "config/G4SE01/symbols.txt"
 OBJECT = re.compile(r'Object\((Matching|NonMatching|Equivalent)(, "[^"]+")')
 LINE = re.compile(r"^(\S+) = (\S+):(0x[0-9A-Fa-f]+);")

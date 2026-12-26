@@ -34,6 +34,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import check_python  # noqa: F401  (stops on a wrong Python)
+
 REPO = Path(__file__).resolve().parent.parent
 CLAIMS = REPO / "progress" / "claims.json"
 DONORS = REPO.parent / "donors"
