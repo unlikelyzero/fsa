@@ -122,8 +122,9 @@ void GamblingShop_804AAA70::vfunc_0x10() {
     }
 }
 
-// FIXME: 99.51 %, scheduling+regalloc; behaviour drift.
+// FIXME: 99.57 %, scheduling+regalloc; behaviour drift.
 void GamblingShop_804AAA70::update() {
+    s32 actorSlot;
     // FIXME: 98.67 %. The layer is read through getField_0x4() (before the
     // getPlayerLayer_8023DE58 calls, as the original). The player/layer and
     // chest-slot loops take their registers in a different order (regalloc),
@@ -274,7 +275,7 @@ void GamblingShop_804AAA70::update() {
         }
         const s32* row = lbl_804713C0[bucket | (field_0x264 << 2)];
         for (s32 k = 0; k < field_0x24c; k++) {
-            s32 actorSlot = field_0x250[k];
+            actorSlot = field_0x250[k];
             ActorBase_804A5770* actor = getActorManager_801F856C()->mActors[actorSlot];
             if (actor != NULL && actor->mActorId == 'GMTB') {
                 static_cast<GamblingShopChest_804AAAE8*>(actor)->fn_80310F50(getField_0x248(), row[k],
@@ -289,7 +290,7 @@ void GamblingShop_804AAA70::update() {
         s32 player = getRepresentativePlayer_8022EA0C(getField_0x248());
         if (getPlayerLayer_8023DE58(player) != getField_0x4()) {
             for (s32 k = 0; k < field_0x24c; k++) {
-                s32 actorSlot = field_0x250[k];
+                actorSlot = field_0x250[k];
                 ActorBase_804A5770* actor = getActorManager_801F856C()->mActors[actorSlot];
                 if (actor != NULL && actor->mActorId == 'GMTB') {
                     static_cast<GamblingShopChest_804AAAE8*>(actor)->fn_80310E48();
@@ -365,7 +366,7 @@ void GamblingShop_804AAA70::update() {
         s32 player = getRepresentativePlayer_8022EA0C(getField_0x248());
         if (talkAtFlags21(player, msg, mLayer_0x4, mPos)) {
             for (s32 k = 0; k < field_0x24c; k++) {
-                s32 actorSlot = field_0x250[k];
+                actorSlot = field_0x250[k];
                 ActorBase_804A5770* actor = getActorManager_801F856C()->mActors[actorSlot];
                 if (actor != NULL && actor->mActorId == 'GMTB') {
                     static_cast<GamblingShopChest_804AAAE8*>(actor)->fn_80310E98();
@@ -387,7 +388,7 @@ void GamblingShop_804AAA70::update() {
             break;
         }
         for (s32 k = 0; k < field_0x24c; k++) {
-            s32 actorSlot = field_0x250[k];
+            actorSlot = field_0x250[k];
             ActorBase_804A5770* actor = getActorManager_801F856C()->mActors[actorSlot];
             if (actor != NULL && actor->mActorId == 'GMTB') {
                 static_cast<GamblingShopChest_804AAAE8*>(actor)->fn_80310E98();
