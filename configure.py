@@ -1505,7 +1505,7 @@ config.libs = [
         Object(Matching, "game/act_force_gem_shadow.cpp"),
         Object(NonMatching, "game/act_log_80354D64.cpp"),
         Object(NonMatching, "game/act_thwomp_launch_npc_2.cpp"),
-        Object(NonMatching, "game/act_npc_ride_switch.cpp"),
+        Object(Matching, "game/act_npc_ride_switch.cpp"),
         Object(NonMatching, "game/act_log_monitor_npc.cpp"),
         Object(NonMatching, "game/act_seesaw_lift.cpp"),
         Object(Matching, "game/act_enemy_for_ending_control.cpp"),
