@@ -519,9 +519,10 @@ static const u32 lbl_805431D0[2] = {0, 0x1000007};
 // Counts and acts on a message tag: the window's choices, flags, rupees and
 // item tests, and in the text-image windows (window fn_803A313C) the
 // characters the tag's glyphs take.
-// FIXME: 98.47 %, missing/extra; behaviour near.
+// FIXME: 98.48 %, missing/extra; behaviour near.
 bool MessageSequenceProcessor_804AF774::do_tag(u32 tag, const void* data, u32) {
     const u8* p = (const u8*)data;
+    s32 i;
     s32 work[4];
     if (field_0x60->fn_803A313C() == 0) {
         switch (tag) {
@@ -1246,7 +1247,7 @@ bool MessageSequenceProcessor_804AF774::do_tag(u32 tag, const void* data, u32) {
             u32 add = p[4];
             u32 keep = p[6];
             if (who == 5) {
-                for (s32 i = 0; i < 4; i++) {
+                for (i = 0; i < 4; i++) {
                     if (fn_8018A614(i)) {
                         if (add == 0) {
                             if (work[0] >= 100) {
@@ -3696,8 +3697,9 @@ void cls_804AF5A0::fn_80396884() {
 // pulses the pane alphas over lbl_8050DB0C's period, while the window waits (99999)
 // it pops the frame in; otherwise all frames are hidden. Bit 0x40 uses the op_zelda
 // screen (0x2C) and only players 1 and 5.
-// FIXME: 98.46 %, scheduling+regalloc; behaviour clean.
+// FIXME: 98.69 %, scheduling+regalloc; behaviour clean.
 void cls_804AF5A0::fn_80395BE8() {
+    s32 j;
     s32 player = field_0x160;
     if ((field_0x3c0->field_0x3b8->field_0x28 & 0x100) && gGameRoot_8053AAF8->field_0x7e) {
         player = 4;
@@ -3718,7 +3720,7 @@ void cls_804AF5A0::fn_80395BE8() {
                         field_0x196 = 0;
                     }
                     f32 ratio = (f32)(field_0x196 < half ? field_0x196 : period - field_0x196) / (f32)half;
-                    for (int j = 0; j < 4; j++) {
+                    for (j = 0; j < 4; j++) {
                         if (lbl_80475790[i][j] != 0) {
                             screen->search(lbl_80475790[i][j])->setAlpha(field_0x1a5[j] * ratio);
                         }
@@ -3755,7 +3757,7 @@ void cls_804AF5A0::fn_80395BE8() {
                         field_0x196 = 0;
                     }
                     f32 ratio = (f32)(field_0x196 < half ? field_0x196 : period - field_0x196) / (f32)half;
-                    for (int j = 0; j < 4; j++) {
+                    for (j = 0; j < 4; j++) {
                         if (lbl_80475790[i][j] != 0) {
                             screen->search(lbl_80475790[i][j])->setAlpha(field_0x1a5[j] * ratio);
                         }
@@ -3785,7 +3787,7 @@ void cls_804AF5A0::fn_80395BE8() {
                     if (!field_0x20[field_0x1a2]->search(lbl_80475790[i][0])->isVisible()) {
                         field_0x20[field_0x1a2]->search(lbl_80475790[i][0])->show();
                     }
-                    for (int j = 0; j < 4; j++) {
+                    for (j = 0; j < 4; j++) {
                         if (lbl_80475790[i][j] != 0) {
                             field_0x20[field_0x1a2]->search(lbl_80475790[i][j])->setAlpha(field_0x1a5[j]);
                         }
@@ -3815,7 +3817,7 @@ void cls_804AF5A0::fn_80395BE8() {
                     if (!field_0x20[3]->search(lbl_80475790[i][0])->isVisible()) {
                         field_0x20[3]->search(lbl_80475790[i][0])->show();
                     }
-                    for (int j = 0; j < 4; j++) {
+                    for (j = 0; j < 4; j++) {
                         if (lbl_80475790[i][j] != 0) {
                             field_0x20[3]->search(lbl_80475790[i][j])->setAlpha(field_0x1a5[j]);
                         }
