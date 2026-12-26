@@ -174,12 +174,12 @@ Manhandla_804A2FB0::~Manhandla_804A2FB0() {
     }
 }
 
-// FIXME(shotgun): 99.88 %, regalloc-only; behaviour drift.
+// FIXME(shotgun): 99.92 %, regalloc-only; behaviour drift.
 void Manhandla_804A2FB0::fn_801A9CF4() {
     mLife = 10000;
     updateHitReaction_801F3D94(0);
     if (field_0x250 > 0 && field_0x26c == 0) {
-        s32 parentSerial = field_0x268;
+        s32 parentSerial = getField_0x268();
         if (parentSerial >= 0) {
             Manhandla_804A2FB0* parent = static_cast<Manhandla_804A2FB0*>(getActorManager_801F856C()->findActorBySerial_801F666C(parentSerial));
             if (parent != 0 && parent->field_0x250 > 0) {
@@ -218,7 +218,7 @@ void Manhandla_804A2FB0::fn_801A9CF4() {
         field_0x230 = 6;
         // fallthrough
     case 6:
-        s32 parentSerial = field_0x268;
+        s32 parentSerial = getField_0x268();
         if (parentSerial >= 0) {
             Manhandla_804A2FB0* parent = static_cast<Manhandla_804A2FB0*>(getActorManager_801F856C()->findActorBySerial_801F666C(parentSerial));
             if (parent != 0 && parent->field_0x250 <= 0) {
@@ -237,7 +237,7 @@ void Manhandla_804A2FB0::fn_801A9CF4() {
         break;
     case 8:
         if (field_0x250 == 0) {
-            s32 parentSerial = field_0x268;
+            s32 parentSerial = getField_0x268();
             if (parentSerial >= 0) {
                 Manhandla_804A2FB0* parent = static_cast<Manhandla_804A2FB0*>(getActorManager_801F856C()->findActorBySerial_801F666C(parentSerial));
                 if (parent != 0) {
@@ -289,19 +289,19 @@ void Manhandla_804A2FB0::fn_801A9CF4() {
     fn_801AA8F4();
 }
 
-// FIXME(shotgun): 95.03 %, scheduling+regalloc; behaviour clean.
+// FIXME(shotgun): 95.09 %, scheduling+regalloc; behaviour clean.
 void Manhandla_804A2FB0::fn_801A96B4() {
     f32 speed = 0.0f;
     gGameRoot2_8053AB10->field_0x24->addFocusPoint_8030C210(&mPos);
     mMapBox_0x80.set(-40.0f, -40.0f, 40.0f, 40.0f);
-    if (field_0x240 != field_0x250 && field_0x250 > 0) {
+    if (field_0x240 != getField_0x250() && getField_0x250() > 0) {
         field_0x234[1] = 50;
-        field_0x240 = field_0x250;
+        field_0x240 = getField_0x250();
         deleteEmitter(&field_0x2b8);
-        field_0x2b8 = spawnEmitter_8013CC50(mLayer_0x4, &mPos, lbl_8053A108[4 - field_0x250], 0, 0, 0, 0, true, 1.0f);
+        field_0x2b8 = spawnEmitter_8013CC50(mLayer_0x4, &mPos, lbl_8053A108[4 - getField_0x250()], 0, 0, 0, 0, true, 1.0f);
     }
     setEmitterPos_8013CB44(field_0x2b8, &mPos, 0, 0, true);
-    switch (field_0x250) {
+    switch (getField_0x250()) {
     case 4:
         field_0x248 = 0x100;
         break;
@@ -349,7 +349,7 @@ void Manhandla_804A2FB0::fn_801A96B4() {
                     child->mPos = field_0x280[i];
                 }
             }
-            switch (field_0x250) {
+            switch (getField_0x250()) {
             case 4:
                 speed = 0.5f;
                 break;
