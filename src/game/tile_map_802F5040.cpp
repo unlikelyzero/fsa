@@ -1042,7 +1042,7 @@ void TileMap_804AA858::fn_802FC80C() {
     }
 }
 
-// FIXME: 98.23 %, regalloc-only; behaviour clean.
+// FIXME: 99.00 %, regalloc-only; behaviour clean.
 // Only register allocation differs in the draw loop's quad emission.
 // Draws the tile grid `grid` of `layer` (2 x 2 blocks of 16 x 16 tiles, up to
 // the mHeightGridCellsX_0x2380 x mHeightGridCellsY_0x2384 cells of the height grid) at origin, raised
@@ -1111,28 +1111,27 @@ void TileMap_804AA858::fn_802FC268(const JGeometry::TVec3f* origin, s32 layer, u
                                     if (((entry >> 12) & 0xF) == palette) {
                                         s32 cx = bx * 32 + x * 2 + i;
                                         s32 cy = by * 32 + y * 2 + j;
-                                        int corner = entry & 0xFFF;
                                         u16 v0 = cx + cy * 65;
                                         f32 s = (origin->x + cx * 8) / 128.0f;
                                         f32 t = (origin->y + cy * 8) / 128.0f;
                                         GXPosition1x16(v0);
                                         GXColor1x16(v0);
-                                        GXTexCoord1x16(corner);
+                                        GXTexCoord1x16(entry & 0xFFF);
                                         GXTexCoord2f32(s, t);
                                         u16 v1 = v0 + 1;
                                         GXPosition1x16(v1);
                                         GXColor1x16(v1);
-                                        GXTexCoord1x16(corner ^ 0x400);
+                                        GXTexCoord1x16((entry & 0xFFF) ^ 0x400);
                                         GXTexCoord2f32(0.0625f + s, t);
                                         u16 v2 = v1 + 65;
                                         GXPosition1x16(v2);
                                         GXColor1x16(v2);
-                                        GXTexCoord1x16(corner ^ 0xC00);
+                                        GXTexCoord1x16((entry & 0xFFF) ^ 0xC00);
                                         GXTexCoord2f32(0.0625f + s, 0.0625f + t);
                                         u16 v3 = v2 - 1;
                                         GXPosition1x16(v3);
                                         GXColor1x16(v3);
-                                        GXTexCoord1x16(corner ^ 0x800);
+                                        GXTexCoord1x16((entry & 0xFFF) ^ 0x800);
                                         GXTexCoord2f32(s, 0.0625f + t);
                                     }
                                 }
