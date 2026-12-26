@@ -152,7 +152,14 @@ u8 OpeningNarration_8049E500::vfunc_0x5C() {
     return field_0x230 == 10;
 }
 
-// FIXME(shotgun): 99.89 %, different; behaviour drift.
+inline void OpeningNarration_8049E500::spawnCenterEffects() {
+    JGeometry::TVec3f pos;
+    setCenter(pos, getGameView_802D6A9C()->mVisibleBox);
+    spawnEmitter_8013CC50(getField_0x4(), &pos, 0x33C, 1, 2, NULL, NULL, true, 1.0f);
+    spawnEmitter_8013CC50(getField_0x4(), &pos, 0x33D, 1, 2, NULL, NULL, true, 1.0f);
+}
+
+// FIXME(shotgun): 99.95 %, different; behaviour drift.
 // case 4's locals sit lower in the frame in the original; cases 5 / 7 schedule the by-value copy of pos differently.
 void OpeningNarration_8049E500::fn_80128728(int state) {
     switch (state) {
@@ -172,10 +179,7 @@ void OpeningNarration_8049E500::fn_80128728(int state) {
     case 4: {
         gAudioMgr_8053AF80->stopBgm_80458F9C(0x3C);
         fn_80119DD0()->setField_0x1(0);
-        JGeometry::TVec3f pos;
-        setCenter(pos, getGameView_802D6A9C()->mVisibleBox);
-        spawnEmitter_8013CC50(getField_0x4(), &pos, 0x33C, 1, 2, NULL, NULL, true, 1.0f);
-        spawnEmitter_8013CC50(getField_0x4(), &pos, 0x33D, 1, 2, NULL, NULL, true, 1.0f);
+        spawnCenterEffects();
         break;
     }
     case 5: {
