@@ -103,7 +103,7 @@ void Link2Ending_804AE338::init() {
     }
 }
 
-// FIXME(shotgun): 98.09 %, scheduling+regalloc + reloc-name; behaviour drift.
+// FIXME(shotgun): 99.00 %, scheduling+regalloc + reloc-name; behaviour drift.
 void Link2Ending_804AE338::update() {
     if (field_0x234 != 0) {
         field_0x234--;
@@ -252,10 +252,11 @@ void Link2Ending_804AE338::update() {
 }
 
 inline bool Link2Ending_804AE338::spawnSparkles(JGeometry::TVec3f pos) {
+    s32 i;
     s32 slots[3];
     slots[0] = slots[1] = slots[2] = 0;
     s32 n = 0;
-    for (s32 i = 0; i < 20; i++) {
+    for (i = 0; i < 20; i++) {
         if (field_0x258[i] == NULL) {
             slots[n] = i;
             n++;
@@ -283,10 +284,11 @@ inline bool Link2Ending_804AE338::spawnSparkles(JGeometry::TVec3f pos) {
 }
 
 inline bool Link2Ending_804AE338::spawnSparkles2(JGeometry::TVec3f pos, s32 kind) {
+    s32 i;
     s32 slots[2];
     slots[0] = slots[1] = 0;
     s32 n = 0;
-    for (s32 i = 0; i < 20; i++) {
+    for (i = 0; i < 20; i++) {
         if (field_0x258[i] == NULL) {
             slots[n] = i;
             n++;
